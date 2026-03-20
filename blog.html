@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Automation Resources &amp; Guides for Switzerland | MEK LAB Blog</title>
+  <meta name="description" content="Practical AI automation guides, tutorials, and insights for Swiss businesses. Learn how to build AI agents, automate workflows, and integrate LLMs into your operations." />
+  <meta name="keywords" content="AI automation guide Switzerland, how to build AI agent, workflow automation tutorial, LLM integration guide, AI automation blog Switzerland, KI Automatisierung Leitfaden" />
+  <link rel="canonical" href="https://meklab.ai/blog.html" />
+  <link rel="alternate" hreflang="en-CH" href="https://meklab.ai/blog.html" />
+  <link rel="alternate" hreflang="de-CH" href="https://meklab.ai/de/blog.html" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "MEK LAB — AI Automation Resources",
+    "description": "Practical AI automation guides and tutorials for Swiss businesses",
+    "url": "https://meklab.ai/blog.html",
+    "inLanguage": ["en-CH", "de-CH"],
+    "author": {"@type": "Organization", "name": "MEK LAB"}
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/mek.css" />
+  <style>
+    .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .blog-card { background: var(--bg); padding: 40px; cursor: none; transition: background .3s; text-decoration: none; color: inherit; display: block; position: relative; overflow: hidden; }
+    .blog-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--amber-dim) 0%,transparent 60%); opacity:0; transition:opacity .3s; pointer-events:none; }
+    .blog-card:hover { background: var(--bg-3); }
+    .blog-card:hover::before { opacity: 1; }
+    .blog-cat { font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); background:var(--amber-dim); border:1px solid rgba(245,166,35,.2); padding:4px 10px; border-radius:100px; display:inline-block; margin-bottom:20px; }
+    .blog-title { font-family:var(--font-display); font-size:20px; font-weight:800; letter-spacing:-.03em; line-height:1.15; margin-bottom:14px; }
+    .blog-excerpt { font-family:var(--font-mono); font-size:12px; color:var(--muted); line-height:1.75; margin-bottom:24px; }
+    .blog-meta { display:flex; align-items:center; justify-content:space-between; font-family:var(--font-mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); }
+    .blog-read { color:var(--amber); }
+    .blog-card:hover .blog-title { color:var(--amber); }
+
+    .featured-post { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--radius-lg); padding:60px; margin-bottom:1px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; cursor:none; transition:background .3s; position:relative; overflow:hidden; }
+    .featured-post::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--amber-dim) 0%,transparent 50%); opacity:.5; pointer-events:none; }
+    .featured-post:hover { background:var(--bg-3); }
+    .featured-badge { font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); background:var(--amber-dim); border:1px solid rgba(245,166,35,.3); padding:5px 12px; border-radius:100px; display:inline-block; margin-bottom:20px; }
+    .featured-title { font-family:var(--font-display); font-size:clamp(24px,3vw,40px); font-weight:800; letter-spacing:-.04em; line-height:.95; margin-bottom:20px; }
+    .featured-title em { font-family:var(--font-serif); font-style:italic; font-weight:400; color:var(--amber); }
+    .featured-excerpt { font-family:var(--font-mono); font-size:13px; color:var(--muted); line-height:1.8; }
+    .featured-preview { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:28px; font-family:var(--font-mono); font-size:12px; color:var(--muted); line-height:1.7; position:relative; z-index:1; }
+    .featured-preview h4 { font-family:var(--font-display); font-size:14px; font-weight:700; color:var(--white); margin-bottom:12px; }
+    .featured-preview ol { padding-left:20px; display:flex; flex-direction:column; gap:8px; }
+
+    .topics-list { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:48px; }
+    .topic-btn { font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); border:1px solid var(--border); padding:8px 16px; border-radius:var(--radius); cursor:none; transition:color .2s, border-color .2s, background .2s; background:none; }
+    .topic-btn:hover, .topic-btn.active { color:var(--amber); border-color:rgba(245,166,35,.4); background:var(--amber-dim); }
+
+    @media(max-width:960px){.blog-grid{grid-template-columns:1fr}.featured-post{grid-template-columns:1fr;padding:32px}}
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+  <nav id="nav">
+    <a href="/" class="nav-logo"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>MEK<span>LAB</span></a>
+    <ul class="nav-links">
+      <li><a href="/services.html">Services</a></li>
+      <li><a href="/agents.html">Agents</a></li>
+      <li><a href="/use-cases.html">Use Cases</a></li>
+      <li><a href="/blog.html" class="active">Resources</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><div class="lang-switch"><a href="/blog.html" class="active">EN</a><span class="lang-sep">|</span><a href="/de/blog.html">DE</a></div></li>
+      <li><a href="#cta" class="nav-cta">Book a Call</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-glow"></div>
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a><span>→</span><span>Resources</span></div>
+      <div class="page-hero-tag">Guides &amp; Insights</div>
+      <h1 class="page-hero-h1">AI automation<br/><em>knowledge base</em></h1>
+      <p class="page-hero-sub">Practical guides, tutorials, and case studies on building AI agents and automating business workflows — written specifically for Swiss businesses.</p>
+    </div>
+  </div>
+
+  <section style="padding:80px 0">
+    <div class="container">
+
+      <!-- Topic filter -->
+      <div class="topics-list">
+        <button class="topic-btn active">All Topics</button>
+        <button class="topic-btn">AI Agents</button>
+        <button class="topic-btn">Workflow Automation</button>
+        <button class="topic-btn">LLM Engineering</button>
+        <button class="topic-btn">Accounting Automation</button>
+        <button class="topic-btn">Switzerland</button>
+        <button class="topic-btn">Tutorials</button>
+      </div>
+
+      <!-- Featured post -->
+      <div class="featured-post reveal">
+        <div>
+          <span class="featured-badge">Featured Guide</span>
+          <h2 class="featured-title">The Complete Guide to<br/><em>AI Automation</em><br/>for Swiss SMEs</h2>
+          <p class="featured-excerpt" style="margin-bottom:28px">Everything a Swiss business owner or CTO needs to know about AI automation in 2025: what agents can actually do, what they cost in CHF, how to evaluate ROI, and how to get started without a technical team.</p>
+          <a href="#" class="btn-primary magnetic">Read the Guide <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></a>
+        </div>
+        <div class="featured-preview">
+          <h4>In this guide</h4>
+          <ol>
+            <li>What AI agents can and can't do in 2025</li>
+            <li>The 5 highest-ROI automation types for Swiss businesses</li>
+            <li>How to calculate ROI before you commit a CHF</li>
+            <li>How to choose: AI agent vs. workflow automation vs. no-code</li>
+            <li>Real Swiss case studies with before/after metrics</li>
+            <li>How to brief an AI engineering partner</li>
+            <li>Pricing benchmarks in CHF for 2025</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Blog grid -->
+      <div style="margin-top:1px">
+        <div class="section-header reveal" style="margin-top:60px">
+          <div class="section-num">Latest Articles</div>
+        </div>
+        <div class="blog-grid">
+          <a href="#" class="blog-card reveal">
+            <span class="blog-cat">AI Agents</span>
+            <h3 class="blog-title">What is an AI Agent? Plain-English Explanation for Business Leaders</h3>
+            <p class="blog-excerpt">An AI agent is not a chatbot. It's an autonomous system that reasons, plans, and acts. Here's exactly what that means — and what it doesn't — in 2025.</p>
+            <div class="blog-meta"><span>March 2026 · 8 min read</span><span class="blog-read">Read →</span></div>
+          </a>
+
+          <a href="#" class="blog-card reveal reveal-delay-1">
+            <span class="blog-cat">Accounting Automation</span>
+            <h3 class="blog-title">How Swiss CPAs Can Save 15+ Hours Per Client with AI (MekQuick Deep Dive)</h3>
+            <p class="blog-excerpt">A step-by-step breakdown of how MEK LAB's MekQuick agent automates the full QuickBooks workflow — invoice intake, categorization, reconciliation — via Telegram.</p>
+            <div class="blog-meta"><span>March 2026 · 12 min read</span><span class="blog-read">Read →</span></div>
+          </a>
+
+          <a href="#" class="blog-card reveal reveal-delay-2">
+            <span class="blog-cat">LLM Engineering</span>
+            <h3 class="blog-title">n8n vs. Make vs. Custom Python Agent: Which Should You Choose?</h3>
+            <p class="blog-excerpt">A practical decision framework for Swiss businesses choosing between no-code automation tools and custom AI agent engineering. Cost, speed, and capability compared.</p>
+            <div class="blog-meta"><span>February 2026 · 10 min read</span><span class="blog-read">Read →</span></div>
+          </a>
+
+          <a href="#" class="blog-card reveal">
+            <span class="blog-cat">Switzerland</span>
+            <h3 class="blog-title">AI Automation ROI for Swiss SMEs: Real Numbers from 3 Projects</h3>
+            <p class="blog-excerpt">Three real MEK LAB client projects with before/after metrics: time saved, cost reduced, and ROI achieved. Invoice processing, lead generation, and customer support.</p>
+            <div class="blog-meta"><span>February 2026 · 7 min read</span><span class="blog-read">Read →</span></div>
+          </a>
+
+          <a href="#" class="blog-card reveal reveal-delay-1">
+            <span class="blog-cat">Workflow Automation</span>
+            <h3 class="blog-title">5 Workflow Automations Every Swiss Finance Team Should Have in 2025</h3>
+            <p class="blog-excerpt">From invoice processing to bank reconciliation to report generation — the five automations that Swiss CFOs and finance directors are implementing first, and why.</p>
+            <div class="blog-meta"><span>January 2026 · 9 min read</span><span class="blog-read">Read →</span></div>
+          </a>
+
+          <a href="#" class="blog-card reveal reveal-delay-2">
+            <span class="blog-cat">Tutorials</span>
+            <h3 class="blog-title">How to Brief an AI Engineering Partner: Template + Examples</h3>
+            <p class="blog-excerpt">A practical brief template for commissioning custom AI agents and automations — what to include, what to leave out, and how to set scope to avoid budget overruns.</p>
+            <div class="blog-meta"><span>January 2026 · 6 min read</span><span class="blog-read">Read →</span></div>
+          </a>
+
+          <a href="#" class="blog-card reveal">
+            <span class="blog-cat">AI Agents</span>
+            <h3 class="blog-title">LangGraph vs. CrewAI vs. AutoGen: Which Multi-Agent Framework in 2025?</h3>
+            <p class="blog-excerpt">A technical comparison of the three leading multi-agent orchestration frameworks — with real benchmarks, pros/cons, and MEK LAB's recommendation for production use.</p>
+            <div class="blog-meta"><span>January 2026 · 14 min read</span><span class="blog-read">Read →</span></div>
+          </a>
+
+          <a href="#" class="blog-card reveal reveal-delay-1">
+            <span class="blog-cat">Switzerland</span>
+            <h3 class="blog-title">Swiss Data Residency &amp; AI: What You Need to Know Before Deploying</h3>
+            <p class="blog-excerpt">GDPR, nDSG (Swiss Data Protection Act), and cloud data residency requirements for AI systems deployed in Switzerland. What's required, what's recommended, and how MEK LAB handles this.</p>
+            <div class="blog-meta"><span>December 2025 · 8 min read</span><span class="blog-read">Read →</span></div>
+          </a>
+
+          <a href="#" class="blog-card reveal reveal-delay-2">
+            <span class="blog-cat">LLM Engineering</span>
+            <h3 class="blog-title">Building a RAG System for Swiss Legal Documents: A Technical Guide</h3>
+            <p class="blog-excerpt">How to build a Retrieval Augmented Generation system that searches and answers questions over Swiss legal documents — including handling German, French, and Italian.</p>
+            <div class="blog-meta"><span>December 2025 · 16 min read</span><span class="blog-read">Read →</span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter CTA -->
+  <section id="cta" class="cta-band">
+    <div class="container">
+      <div class="cta-band-inner reveal">
+        <div class="cta-label">// Stay sharp</div>
+        <h2 class="cta-h2">Get the<br/><em>AI automation digest</em></h2>
+        <p class="cta-sub">Monthly roundup of the most actionable AI automation insights for Swiss businesses. No fluff. Practical guides, case studies, and new tools — direct to your inbox.</p>
+        <form class="cta-form">
+          <input type="email" class="cta-input" placeholder="your@company.ch" required />
+          <button type="submit" class="btn-primary magnetic">Subscribe <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></button>
+        </form>
+        <p class="cta-note">Monthly · No spam · Unsubscribe anytime 🇨🇭</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand"><a href="/" class="nav-logo" style="display:inline-flex"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>MEK<span>LAB</span></a><p>AI automation knowledge base for Swiss businesses.</p></div>
+        <div class="footer-col"><div class="footer-col-title">Topics</div><ul><li><a href="/blog.html">AI Agents</a></li><li><a href="/blog.html">Workflow Automation</a></li><li><a href="/blog.html">Switzerland</a></li><li><a href="/blog.html">Tutorials</a></li></ul></div>
+        <div class="footer-col"><div class="footer-col-title">Services</div><ul><li><a href="/services.html">All Services</a></li><li><a href="/use-cases.html">Use Cases</a></li></ul></div>
+        <div class="footer-col"><div class="footer-col-title">Language</div><ul><li><a href="/de/blog.html">🇨🇭 Deutsch</a></li><li><a href="#cta">Newsletter</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span class="footer-copy">© 2026 MEK LAB · AI Automation Blog Switzerland · KI Automatisierung Blog Schweiz</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/mek.js"></script>
+  <script>
+    // Topic filter (visual only for now)
+    document.querySelectorAll('.topic-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

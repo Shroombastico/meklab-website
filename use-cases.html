@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Automation Use Cases — What's Actually Possible in 2025 | MEK LAB Switzerland</title>
+  <meta name="description" content="Concrete AI automation use cases for Swiss businesses: finance, sales, HR, legal, operations, customer support. Real workflows, real results. This is what AI agents actually do." />
+  <meta name="keywords" content="AI automation use cases Switzerland, AI agent examples business, what can AI agents do, AI workflow automation examples, AI for SME Switzerland, AI for enterprise Switzerland, AI agent real world examples, KI Automatisierung Beispiele Schweiz" />
+  <link rel="canonical" href="https://meklab.ai/use-cases.html" />
+  <link rel="alternate" hreflang="en-CH" href="https://meklab.ai/use-cases.html" />
+  <link rel="alternate" hreflang="de-CH" href="https://meklab.ai/de/use-cases.html" />
+
+  <!-- GEO: Dense FAQ + HowTo schema for AI search citation -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What can AI agents actually do for a business in 2025?",
+        "acceptedAnswer": {"@type": "Answer", "text": "AI agents in 2025 can autonomously handle multi-step business tasks including: processing and posting invoices, researching and qualifying sales leads, answering and routing customer support tickets, reviewing contracts for key clauses, generating reports from raw data, monitoring supplier performance, onboarding new employees, and scheduling across complex calendars — all without a human in the loop. The key difference from a chatbot is that an AI agent takes real actions in real systems: it reads emails, writes to databases, calls APIs, and sends messages."}
+      },
+      {
+        "@type": "Question",
+        "name": "Which business functions benefit most from AI automation?",
+        "acceptedAnswer": {"@type": "Answer", "text": "The business functions with the highest ROI from AI automation are: (1) Finance & Accounting — invoice processing, reconciliation, expense management; (2) Sales — lead research, CRM enrichment, outreach personalization; (3) Customer Support — ticket classification, response drafting, escalation routing; (4) HR & Recruiting — CV screening, interview scheduling, onboarding workflows; (5) Legal & Compliance — contract review, clause extraction, deadline tracking; (6) Operations — supplier monitoring, inventory alerts, report generation."}
+      },
+      {
+        "@type": "Question",
+        "name": "Is AI automation only for large enterprises or also for SMEs?",
+        "acceptedAnswer": {"@type": "Answer", "text": "AI automation delivers some of its highest ROI in Swiss SMEs (KMUs), where a single employee may handle 3-4 roles and every hour saved has outsized impact. A Swiss SME with 20 employees can implement a focused AI agent for CHF 4'000–8'000 and recover that investment within 4–6 weeks through time savings alone. Typical first projects: invoice processing automation, weekly report generation, or customer email classification."}
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between AI automation and traditional workflow automation?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Traditional workflow automation (Zapier, Make, n8n) follows fixed if-then rules: if an email arrives, copy it to a spreadsheet. It breaks when inputs are unexpected. AI automation uses a large language model (LLM) to reason about variable inputs — it can read an unstructured invoice PDF, understand what it means, decide how to categorize it, and handle exceptions. AI automation handles the messy, variable real world that rules-based automation cannot."}
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/mek.css" />
+
+  <style>
+    /* ── Intro callout ── */
+    .reality-check {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--radius-lg);
+      padding: 40px 48px;
+      margin-bottom: 80px;
+    }
+    .reality-check h2 {
+      font-family: var(--font-display); font-size: 22px; font-weight: 800;
+      letter-spacing: -.03em; margin-bottom: 16px; color: var(--amber);
+    }
+    .reality-check p {
+      font-family: var(--font-mono); font-size: 14px; color: var(--muted);
+      line-height: 1.85; max-width: 780px;
+    }
+    .reality-check p + p { margin-top: 12px; }
+
+    /* ── Function nav ── */
+    .function-nav {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 64px; position: sticky;
+      top: 72px; z-index: 10;
+      background: var(--bg); padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .fn-btn {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--dim);
+      border: 1px solid var(--border); padding: 8px 18px;
+      border-radius: 100px; cursor: none; background: none;
+      transition: color .2s, border-color .2s, background .2s;
+      white-space: nowrap;
+    }
+    .fn-btn:hover { color: var(--white); border-color: var(--border-h); }
+    .fn-btn.active { color: var(--amber); border-color: var(--amber); background: var(--amber-dim); }
+
+    /* ── Function sections ── */
+    .function-section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .function-section:last-child { border-bottom: none; }
+
+    .function-header {
+      display: grid; grid-template-columns: 280px 1fr;
+      gap: 60px; align-items: start; margin-bottom: 56px;
+    }
+    .function-sidebar { position: sticky; top: 140px; }
+    .function-icon {
+      width: 56px; height: 56px;
+      background: var(--amber-dim); border: 1px solid rgba(245,166,35,.25);
+      border-radius: var(--radius-lg); display: grid; place-items: center;
+      margin-bottom: 20px;
+    }
+    .function-icon svg { width: 26px; height: 26px; fill: var(--amber); }
+    .function-num {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--dim); margin-bottom: 10px;
+    }
+    .function-title {
+      font-family: var(--font-display); font-size: 32px; font-weight: 800;
+      letter-spacing: -.04em; line-height: .95; margin-bottom: 16px;
+    }
+    .function-title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--amber); }
+    .function-summary {
+      font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+      line-height: 1.75; margin-bottom: 24px;
+    }
+    .function-saving {
+      background: var(--bg-3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 20px;
+    }
+    .saving-num {
+      font-family: var(--font-display); font-size: 32px; font-weight: 800;
+      color: var(--amber); line-height: 1;
+    }
+    .saving-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--dim); margin-top: 4px;
+    }
+
+    /* ── Use case cards ── */
+    .usecase-list {
+      display: flex; flex-direction: column; gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .usecase-item {
+      background: var(--bg); padding: 0;
+      position: relative; overflow: hidden;
+      transition: background .2s;
+    }
+    .usecase-item:hover { background: var(--bg-3); }
+    .usecase-item::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; background: var(--amber);
+      transform: scaleY(0); transition: transform .25s var(--ease);
+    }
+    .usecase-item:hover::before { transform: scaleY(1); }
+
+    .usecase-trigger {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px; align-items: center;
+      padding: 28px 32px; cursor: none;
+    }
+    .usecase-name {
+      font-family: var(--font-display); font-size: 17px; font-weight: 700;
+      letter-spacing: -.02em; margin-bottom: 6px;
+    }
+    .usecase-hook {
+      font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.5;
+    }
+    .usecase-meta {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0;
+    }
+    .usecase-saving {
+      font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--amber);
+    }
+    .usecase-size {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--dim);
+      border: 1px solid var(--border); padding: 3px 8px; border-radius: 2px;
+    }
+    .usecase-expand {
+      display: none; padding: 0 32px 32px;
+      grid-template-columns: 1fr 1fr; gap: 40px;
+    }
+    .usecase-item.open .usecase-expand { display: grid; }
+    .usecase-expand-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--dim); margin-bottom: 14px;
+    }
+    .usecase-expand p {
+      font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.8;
+    }
+    .flow-steps {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .flow-step {
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .flow-n {
+      width: 22px; height: 22px; flex-shrink: 0;
+      background: var(--amber-dim); border: 1px solid rgba(245,166,35,.3);
+      border-radius: 50%; display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--amber);
+    }
+    .flow-text {
+      font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+      line-height: 1.6; padding-top: 2px;
+    }
+    .expand-icon {
+      color: var(--amber); font-size: 18px; flex-shrink: 0;
+      transition: transform .25s var(--ease); align-self: flex-start; padding-top: 4px;
+    }
+    .usecase-item.open .expand-icon { transform: rotate(45deg); }
+
+    /* ── Big insight banner ── */
+    .insight-banner {
+      background: var(--amber);
+      border-radius: var(--radius-lg);
+      padding: 48px 56px;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 40px; align-items: center;
+      margin: 80px 0;
+    }
+    .insight-banner h3 {
+      font-family: var(--font-display); font-size: 28px; font-weight: 800;
+      letter-spacing: -.04em; color: var(--bg); line-height: 1.1;
+    }
+    .insight-banner p {
+      font-family: var(--font-mono); font-size: 13px; color: rgba(8,8,8,.7);
+      line-height: 1.75; margin-top: 12px; max-width: 520px;
+    }
+
+    /* ── Before / After ── */
+    .before-after {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+      margin-top: 56px;
+    }
+    .ba-side { padding: 36px 40px; background: var(--bg); }
+    .ba-side.after { background: var(--bg-3); }
+    .ba-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
+      text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+    }
+    .ba-label.before { color: var(--dim); }
+    .ba-label.after { color: var(--green); }
+    .ba-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .before .ba-dot { background: var(--dim); }
+    .after .ba-dot { background: var(--green); }
+    .ba-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .ba-list li { font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: flex; gap: 10px; line-height: 1.5; }
+    .ba-list.before li::before { content: '✗'; color: var(--dim); flex-shrink: 0; }
+    .ba-list.after li::before { content: '✓'; color: var(--green); flex-shrink: 0; font-weight: 700; }
+
+    /* ── Stats strip ── */
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+      margin: 80px 0;
+    }
+    .strip-stat { background: var(--bg-2); padding: 32px 24px; text-align: center; }
+    .strip-num {
+      font-family: var(--font-display); font-size: 36px; font-weight: 800;
+      color: var(--amber); line-height: 1; margin-bottom: 8px;
+    }
+    .strip-label {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--dim); line-height: 1.4;
+    }
+
+    @media(max-width: 960px) {
+      .function-header { grid-template-columns: 1fr; gap: 32px; }
+      .function-sidebar { position: static; }
+      .function-nav { top: 60px; }
+      .usecase-expand { grid-template-columns: 1fr; }
+      .before-after { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .insight-banner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+  <nav id="nav">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>
+      MEK<span>LAB</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/services.html">Services</a></li>
+      <li><a href="/agents.html">Agents</a></li>
+      <li><a href="/use-cases.html" class="active">Use Cases</a></li>
+      <li><a href="/blog.html">Resources</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><div class="lang-switch"><a href="/use-cases.html" class="active">EN</a><span class="lang-sep">|</span><a href="/de/use-cases.html">DE</a></div></li>
+      <li><a href="#cta" class="nav-cta">Book a Call</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-glow"></div>
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a><span>→</span><span>Use Cases</span></div>
+      <div class="page-hero-tag">What AI agents actually do</div>
+      <h1 class="page-hero-h1">AI is not a<br/><em>chat interface.</em></h1>
+      <p class="page-hero-sub">Most business leaders have seen ChatGPT. What they haven't seen is an AI agent that opens your inbox at 6am, processes 80 invoices, reconciles your bank account, and sends you a Slack summary before you've had coffee. That's what this page is about.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px">
+        <a href="#finance" class="btn-primary magnetic">Explore Use Cases <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></a>
+        <a href="#cta" class="btn-ghost"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg> Get a free audit</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:80px 0 0">
+    <div class="container">
+
+      <!-- Reality check callout -->
+      <div class="reality-check reveal">
+        <h2>The gap most companies are missing</h2>
+        <p>When executives think of AI, they picture a chat box. Ask it a question, get an answer. Useful, but limited. What they're not seeing yet is the second layer: <strong style="color:var(--white)">AI agents that operate autonomously inside your business</strong> — reading documents, making decisions, calling APIs, writing to databases, sending messages — without a human clicking anything.</p>
+        <p>A Swiss SME with 25 employees likely has 60–80 hours per week of work that is purely mechanical: copy this from email to spreadsheet, look up this customer record, send this recurring report, check if this invoice matches the PO. Every one of those hours is a candidate for automation. The question is not whether to automate — it's which ones to start with.</p>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="stats-strip reveal">
+        <div class="strip-stat"><div class="strip-num">80%</div><div class="strip-label">of repetitive<br/>tasks automatable</div></div>
+        <div class="strip-stat"><div class="strip-num">CHF 0</div><div class="strip-label">marginal cost<br/>after deployment</div></div>
+        <div class="strip-stat"><div class="strip-num">24/7</div><div class="strip-label">agent runs while<br/>your team sleeps</div></div>
+        <div class="strip-stat"><div class="strip-num">2–3w</div><div class="strip-label">from brief to<br/>first live agent</div></div>
+        <div class="strip-stat"><div class="strip-num">4–6w</div><div class="strip-label">typical<br/>payback period</div></div>
+      </div>
+
+      <!-- Function nav -->
+      <div class="function-nav" id="fn-nav">
+        <button class="fn-btn active" data-target="finance">Finance &amp; Accounting</button>
+        <button class="fn-btn" data-target="sales">Sales &amp; CRM</button>
+        <button class="fn-btn" data-target="support">Customer Support</button>
+        <button class="fn-btn" data-target="hr">HR &amp; Recruiting</button>
+        <button class="fn-btn" data-target="legal">Legal &amp; Compliance</button>
+        <button class="fn-btn" data-target="ops">Operations</button>
+        <button class="fn-btn" data-target="marketing">Marketing</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       FINANCE & ACCOUNTING
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="finance">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"/></svg></div>
+          <div class="function-num">Function 01</div>
+          <h2 class="function-title">Finance &amp;<br/><em>Accounting</em></h2>
+          <p class="function-summary">Every CHF that flows through your business touches a human at least once. Most of those touches are mechanical — reading a number, typing it somewhere else. That's the first thing to automate.</p>
+          <div class="function-saving">
+            <div class="saving-num">15–25h</div>
+            <div class="saving-label">saved per week, typical finance team</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Invoice Processing &amp; Posting</div>
+                  <div class="usecase-hook">An agent reads every incoming invoice — PDF, email, scan — extracts all fields, matches to POs, posts to your accounting software, and flags exceptions. No human opens a single PDF.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">3h/day</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Agent monitors email inbox and shared folders for new invoices (PDF, image, forwarded email)</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">OCR + LLM extracts: vendor name, IBAN, amount, VAT rate, line items, due date, cost center</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Cross-references open purchase orders and supplier master data</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Posts matched invoices to QuickBooks / ABACUS / SAP via API. Flags mismatches for human review</div></div>
+                    <div class="flow-step"><div class="flow-n">5</div><div class="flow-text">Sends daily digest: X invoices processed, Y exceptions, upcoming due dates</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Typical results</div>
+                  <p>A Zürich-based trading company processing 80 invoices/week reduced finance admin from 15 hours to under 2 hours weekly. Error rate dropped from ~4% to &lt;0.5%. ROI achieved in week 3 of deployment.</p>
+                  <p style="margin-top:12px">Works with: QuickBooks, ABACUS, SAP, Xero, Bexio, any accounting system with an API.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Bank Reconciliation</div>
+                  <div class="usecase-hook">Agent pulls your bank statement daily, matches transactions against posted invoices and payments, and gives you a clean reconciliation report — in minutes, not hours.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">2h/day</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Pulls daily bank statement via Open Banking API (Swiss banks: PostFinance, UBS, ZKB, Raiffeisen)</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Matches each transaction against open invoices using fuzzy matching (amount ± tolerance, IBAN, reference)</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Marks matched items as reconciled in accounting software automatically</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Reports unmatched items with suggested matches for one-click human approval</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Why this matters</div>
+                  <p>Swiss SMEs lose an average of 6–8 hours per month on manual bank reconciliation. An AI agent reduces this to a 15-minute review of exceptions. For Treuhand firms, this multiplies across every client mandate.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Expense Report Processing</div>
+                  <div class="usecase-hook">Employees submit receipts via photo, email, or app. The agent reads them, categorizes by policy, checks against limits, flags violations, and prepares the reimbursement file — no accountant involved.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">5h/week</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Employee sends receipt photo via Telegram, Slack, or email — any channel</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent extracts merchant, date, amount, VAT using OCR + LLM</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Classifies against company expense categories and checks policy limits</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Compiles weekly reimbursement batch, submits for manager approval, posts to accounting</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Real world impact</div>
+                  <p>A professional services firm with 40 employees eliminated 3 full days of monthly admin work from their finance team. Expense policy compliance improved to 99% because the AI flags violations immediately rather than letting them slip through.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Financial Report Generation</div>
+                  <div class="usecase-hook">Weekly P&amp;L summaries, budget vs. actuals, cash flow forecasts — generated automatically from your accounting data and delivered to your inbox every Monday at 7am.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">4h/week</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Agent connects to accounting software and pulls current period data on schedule</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">LLM generates narrative commentary explaining variance from budget</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Formats into branded PDF or Google Slides and emails to distribution list</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Sends Slack alert with key headline numbers for quick mobile review</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Who uses this</div>
+                  <p>CFOs and board members who want clean weekly visibility without waiting for a finance analyst to compile it. Also used by Treuhand firms who produce monthly client reports — one agent handles all clients simultaneously.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Before / After: Finance -->
+      <div class="before-after reveal">
+        <div class="ba-side before">
+          <div class="ba-label before"><div class="ba-dot"></div>Before AI automation</div>
+          <ul class="ba-list before">
+            <li>Finance assistant spends 3h/day opening PDFs and typing numbers</li>
+            <li>Reconciliation done weekly, always behind — surprises at month end</li>
+            <li>Expense reports pile up and get processed monthly in batches</li>
+            <li>Management report compiled manually every Friday afternoon</li>
+            <li>Errors caught days or weeks later when it's harder to fix</li>
+            <li>Staff overtime at quarter end to close the books</li>
+          </ul>
+        </div>
+        <div class="ba-side after">
+          <div class="ba-label after"><div class="ba-dot"></div>After AI automation</div>
+          <ul class="ba-list after">
+            <li>Every invoice processed within 60 seconds of arrival, 24/7</li>
+            <li>Reconciliation runs nightly — always current, no backlog</li>
+            <li>Expenses processed same-day, policy violations flagged instantly</li>
+            <li>Management report in your inbox Monday 7am, automatically</li>
+            <li>Exceptions surfaced immediately with context for fast resolution</li>
+            <li>Quarter-end close takes hours, not days</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       SALES & CRM
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="sales">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+          <div class="function-num">Function 02</div>
+          <h2 class="function-title">Sales &amp;<br/><em>CRM</em></h2>
+          <p class="function-summary">Sales teams spend less than 35% of their time actually selling. The rest is research, data entry, follow-up scheduling, and CRM maintenance. AI agents reclaim that time.</p>
+          <div class="function-saving">
+            <div class="saving-num">10–15h</div>
+            <div class="saving-label">saved per sales rep per week</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Lead Research &amp; CRM Enrichment</div>
+                  <div class="usecase-hook">Give the agent your ICP. It searches LinkedIn, Crunchbase, company websites, and news — finds matching prospects, qualifies them, extracts contact data, and pushes structured records to your CRM while you sleep.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">40+ leads/day</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">You define ICP: industry, employee range, location, tech stack, revenue signals</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent queries LinkedIn Sales Navigator, Crunchbase, Apollo, company websites</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">LLM qualifies each prospect against ICP, scores fit 1–10, extracts decision-maker contacts</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Deduplicates against existing CRM records, pushes new leads with full enrichment</div></div>
+                    <div class="flow-step"><div class="flow-n">5</div><div class="flow-text">Daily Slack report: new leads added, top 5 highest-fit accounts to prioritize today</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Real results</div>
+                  <p>A B2B SaaS company targeting Swiss CFOs deployed MekScout and went from 5 manually-researched leads per day to 40+ qualified leads per day. Sales team now spends 100% of research time on outreach and calls instead of list-building.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Personalised Outreach at Scale</div>
+                  <div class="usecase-hook">Agent reads each prospect's LinkedIn, website, recent news, and job postings — then writes a genuinely personalized first email for each one. Your sales rep reviews and sends in 10 seconds per lead.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">3× reply rate</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">For each new lead, agent researches: recent company news, LinkedIn activity, job postings, tech stack</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Identifies a relevant hook: hiring signal, funding round, product launch, pain point indicator</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Drafts personalized first email referencing the specific hook — not a template</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Queues in CRM for one-click review and send by sales rep</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Why personalisation works</div>
+                  <p>Generic cold email reply rates run 1–3%. Genuinely personalized emails referencing specific context achieve 8–15%. The agent does the research work that makes personalization possible at scale — what a human could do for 5 leads per day, the agent does for 50.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">CRM Hygiene &amp; Data Entry</div>
+                  <div class="usecase-hook">After every call or meeting, the agent reads the notes, extracts action items, updates CRM fields, schedules follow-up tasks, and drafts the follow-up email. Zero manual CRM entry.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">1h/rep/day</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Sales rep sends meeting notes or call transcript to agent via Slack</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent extracts: deal stage, next steps, objections raised, stakeholders mentioned, timeline</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Updates CRM record, creates follow-up tasks with due dates, moves deal to correct stage</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Drafts follow-up email for rep approval — pre-filled with context from the call</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">The compounding effect</div>
+                  <p>CRM data quality directly determines forecast accuracy. When reps manually enter data, fields get skipped. When an AI agent handles it after every interaction, your CRM becomes a live, accurate picture of your pipeline — making weekly pipeline reviews and revenue forecasting actually reliable.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       CUSTOMER SUPPORT
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="support">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg></div>
+          <div class="function-num">Function 03</div>
+          <h2 class="function-title">Customer<br/><em>Support</em></h2>
+          <p class="function-summary">70% of support tickets are variations of the same 20 questions. An AI agent handles those 70% instantly, around the clock, in any language — and only escalates what genuinely needs a human.</p>
+          <div class="function-saving">
+            <div class="saving-num">70%</div>
+            <div class="saving-label">tickets auto-resolved, no human needed</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Tier-1 Support Automation</div>
+                  <div class="usecase-hook">Agent reads incoming tickets, looks up customer account and order history, drafts and sends a resolution for standard issues, and escalates complex cases with full context already written up.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">&lt;60s response</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Ticket arrives via email, chat, or helpdesk (Zendesk, Freshdesk, Intercom)</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent classifies intent and urgency, looks up customer record and relevant history</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">For standard issues: drafts and sends resolution, closes ticket, logs outcome</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">For complex issues: writes escalation summary with context, routes to correct human agent</div></div>
+                    <div class="flow-step"><div class="flow-n">5</div><div class="flow-text">Learns from resolutions — improves response quality over time</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Multilingual for Switzerland</div>
+                  <p>MekDesk handles German, French, English, and Italian natively — critical for Swiss businesses serving customers across all language regions. One agent, four languages, no additional staffing.</p>
+                  <p style="margin-top:12px">An e-commerce company reduced their support team's ticket load by 68% in the first month. CSAT scores went up, not down — customers got instant responses instead of waiting hours.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Returns &amp; Refund Processing</div>
+                  <div class="usecase-hook">Agent processes return requests end-to-end: validates eligibility, initiates the return, updates order management system, triggers refund, and confirms with customer — no human involvement for standard cases.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">100% automated</div>
+                  <span class="usecase-size">E-Commerce</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Customer submits return request via email or chat</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent checks: order date, return window, reason, item condition policy</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">If eligible: generates return label, updates OMS, initiates refund in payment system</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Sends confirmation with tracking and timeline. Logs everything in helpdesk.</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">The numbers</div>
+                  <p>Returns are one of the highest-volume, most rule-based support workflows. A Swiss online retailer processing 50 returns per week eliminated 8 hours of weekly support work and reduced customer wait time from 4 hours to 3 minutes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       HR & RECRUITING
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="hr">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+          <div class="function-num">Function 04</div>
+          <h2 class="function-title">HR &amp;<br/><em>Recruiting</em></h2>
+          <p class="function-summary">Hiring a single employee touches a dozen manual steps. AI agents handle the mechanical ones — screening, scheduling, follow-ups — so your HR team focuses on the conversations that actually matter.</p>
+          <div class="function-saving">
+            <div class="saving-num">60%</div>
+            <div class="saving-label">reduction in time-to-hire</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">CV Screening &amp; Candidate Ranking</div>
+                  <div class="usecase-hook">100 applications arrive. The agent reads every CV, scores candidates against your job requirements, writes a summary of each, and presents your HR team with a ranked shortlist of the top 10.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">8h → 20min</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">HR defines scoring criteria: required skills, experience level, language, location</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent reads every CV (PDF, Word, LinkedIn export), extracts structured profile</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Scores each candidate 1–100 against criteria, flags green/yellow/red for each requirement</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Delivers ranked shortlist with one-paragraph summary per candidate to ATS or email</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">What this changes</div>
+                  <p>Manual CV screening is one of HR's biggest time sinks and most inconsistently applied processes. Humans get tired and apply different standards to CV #1 vs CV #87. An AI agent applies identical criteria to every candidate and never gets fatigued — producing a fairer, faster shortlist.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Interview Scheduling &amp; Coordination</div>
+                  <div class="usecase-hook">The back-and-forth of scheduling interviews across multiple interviewers and candidates — handled entirely by an agent. It checks calendars, proposes times, confirms, sends prep materials, and handles rescheduling.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">3h/hire saved</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">HR confirms candidate moves to interview stage — triggers agent workflow</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent reads interviewer calendars (Google/Outlook), finds available 3 slots across all participants</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Emails candidate with options, processes reply, sends calendar invites to all parties</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">24h before: sends candidate prep email with company info, interviewer bios, agenda</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">The hidden cost of bad scheduling</div>
+                  <p>Every day a strong candidate waits for an interview, your competitor might be moving faster. AI-automated scheduling eliminates the 3–5 day email back-and-forth and gets candidates booked within hours of moving them forward.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Employee Onboarding Automation</div>
+                  <div class="usecase-hook">New hire accepts offer. Agent triggers the full onboarding sequence: IT provisioning requests, document collection, welcome emails, 30/60/90 day check-in scheduling — all automated and tracked.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">5h/hire saved</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Offer accepted → agent starts onboarding workflow automatically</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Sends document checklist to new hire, collects contract, ID, bank details</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Submits IT provisioning requests, orders equipment, books first-day lunch with manager</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Sends daily reminders for outstanding items, escalates blockers to HR manager</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">First impressions matter</div>
+                  <p>Poor onboarding is one of the top reasons employees leave within the first 90 days. An AI-orchestrated onboarding ensures nothing falls through the cracks — every step happens on time, every document gets collected, every system gets set up before day one.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       LEGAL & COMPLIANCE
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="legal">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div>
+          <div class="function-num">Function 05</div>
+          <h2 class="function-title">Legal &amp;<br/><em>Compliance</em></h2>
+          <p class="function-summary">Legal review is expensive precisely because it's slow and manual. AI agents don't replace lawyers — they eliminate the mechanical reading work so lawyers spend their time on judgment, not extraction.</p>
+          <div class="function-saving">
+            <div class="saving-num">70%</div>
+            <div class="saving-label">faster contract review cycle</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Contract Review &amp; Clause Extraction</div>
+                  <div class="usecase-hook">Agent reads contracts and NDAs, extracts payment terms, liability caps, termination clauses, IP ownership, governing law — flags anything unusual vs. your standard template. Lawyer reviews the flags, not the whole document.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">3h → 20min</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Contract uploaded or emailed to agent</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent extracts: parties, effective date, payment terms, termination notice, liability, IP clauses, auto-renewal</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Compares each clause against your standard positions — flags deviations</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Delivers structured summary + risk flags. Lawyer reviews in 20 minutes vs. 3 hours.</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Swiss law considerations</div>
+                  <p>All data stays within Switzerland (Swiss-hosted deployment available). The agent is trained on Swiss contract terminology in German and French. It does not provide legal advice — it extracts and flags, leaving legal judgment to qualified counsel.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Deadline &amp; Obligation Tracking</div>
+                  <div class="usecase-hook">Agent reads all active contracts, extracts every deadline, notice period, and renewal date, adds them to a central calendar, and sends alerts 30/60/90 days in advance. Never miss a renewal or notice window again.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">Zero missed deadlines</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Agent processes all existing and new contracts, extracts dates and obligations</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Builds a structured obligations register (Google Sheets, Notion, or custom database)</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Sends Slack/email alerts at 90, 60, 30, 14 days before each deadline</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Auto-renews or flags for decision depending on your configured policy per contract type</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">The cost of missing a notice window</div>
+                  <p>Missing a 3-month termination notice on a CHF 60'000/year software contract means paying another year you didn't want. One prevented miss pays for the entire automation many times over. For companies with 20+ vendor contracts, this is critical infrastructure.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       OPERATIONS
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="ops">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></div>
+          <div class="function-num">Function 06</div>
+          <h2 class="function-title">Operations &amp;<br/><em>Supply Chain</em></h2>
+          <p class="function-summary">Operations teams are buried in monitoring, reporting, and coordination work that adds no value — it just keeps the lights on. AI agents watch the systems, surface the exceptions, and automate the routine responses.</p>
+          <div class="function-saving">
+            <div class="saving-num">12h</div>
+            <div class="saving-label">saved per week in ops reporting alone</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Supplier Performance Monitoring</div>
+                  <div class="usecase-hook">Agent tracks delivery performance, quality data, and pricing across all suppliers. Flags deviations, generates weekly scorecards, and alerts procurement when a supplier's performance drops below threshold.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">Real-time alerts</div>
+                  <span class="usecase-size">Manufacturing · Retail</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Agent connects to ERP, reads delivery confirmations, quality inspection reports, invoices</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Calculates KPIs per supplier: on-time delivery %, defect rate, price variance</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Weekly automated scorecard emailed to procurement team</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Immediate alert if any metric drops below threshold — with root cause analysis drafted</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">The visibility problem</div>
+                  <p>Most procurement teams only discover supplier performance issues when something goes wrong. An AI monitoring agent provides continuous visibility — catching degradation early, before it becomes a production stoppage or customer complaint.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Automated Operational Reporting</div>
+                  <div class="usecase-hook">Daily/weekly ops reports — production output, inventory levels, order fulfilment rates, SLA compliance — generated automatically from your systems and delivered to the right people at the right time.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">8h/week saved</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Agent pulls data from ERP, WMS, or operational databases on schedule</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Calculates all KPIs, compares to targets and prior periods</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">LLM writes the narrative: "Fulfilment rate dropped 3% vs last week due to supplier X delay"</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Formatted report delivered by email or Slack at configured time, every time</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">The value of consistency</div>
+                  <p>When reports are generated manually, they come late, in different formats, with different levels of detail. Automated reports are identical in structure every time — making trend-spotting and exception detection dramatically easier for management.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       MARKETING
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="marketing">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></div>
+          <div class="function-num">Function 07</div>
+          <h2 class="function-title">Marketing &amp;<br/><em>Content</em></h2>
+          <p class="function-summary">Marketing is content at scale. AI agents don't replace creative strategy — they eliminate the production bottleneck so your team ships 10× more with the same headcount.</p>
+          <div class="function-saving">
+            <div class="saving-num">10×</div>
+            <div class="saving-label">content output, same team size</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Competitor &amp; Market Monitoring</div>
+                  <div class="usecase-hook">Agent monitors competitor websites, LinkedIn, job postings, press releases, and pricing pages weekly. Delivers a briefing: what changed, what it signals, what you should know.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">5h/week saved</div>
+                  <span class="usecase-size">SME + Enterprise</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">You define: which competitors, which signals matter (pricing, hiring, product, messaging)</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent scrapes defined sources weekly, compares against prior state</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">LLM writes analysis: what changed, what it likely means, recommended response</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Delivers Monday morning briefing to marketing and product leadership</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Why this matters</div>
+                  <p>Most teams do competitive monitoring inconsistently — someone checks a competitor's site once a month when they remember. An automated agent tracks every change and delivers a structured briefing. You stop being surprised and start being informed.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Multilingual Content Production</div>
+                  <div class="usecase-hook">Create once in your primary language. Agent adapts for German, French, Italian, and English — not just translation, but cultural and regional localization. For Swiss businesses serving all language regions.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">4 languages at once</div>
+                  <span class="usecase-size">Swiss Market</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">How it works</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Content created in primary language (DE, EN, or FR)</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent adapts for each target language: correct register, regional vocabulary, cultural context</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Formats for each channel (website, email, LinkedIn, print) with appropriate length and tone</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Human editor reviews and approves — effort drops from 4 hours to 30 minutes</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">The Swiss market opportunity</div>
+                  <p>Most Swiss businesses publish primarily in German and leave French and Italian markets underserved. An AI content agent that properly localizes across all four languages can expand your addressable market with minimal additional cost.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insight banner -->
+  <div style="padding:0 0 80px">
+    <div class="container">
+      <div class="insight-banner reveal">
+        <div>
+          <h3>The question isn't "should we automate?" — it's "which 3 things do we start with?"</h3>
+          <p>Every Swiss business has between 40–80 hours per week of work that is purely mechanical. Our free workflow audit identifies your highest-ROI automation opportunities and gives you a concrete plan with fixed CHF pricing.</p>
+        </div>
+        <div style="flex-shrink:0">
+          <a href="#cta" class="btn-primary magnetic" style="background:var(--bg);color:var(--amber);border:1px solid rgba(8,8,8,0.2)">Get Free Audit <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section id="cta" class="cta-band">
+    <div class="container">
+      <div class="cta-band-inner reveal">
+        <div class="cta-label">// Your turn</div>
+        <h2 class="cta-h2">Which of these is<br/><em>your biggest bottleneck?</em></h2>
+        <p class="cta-sub">Tell us your function and biggest manual pain point. We'll map out the exact automation approach and deliver a fixed CHF quote within 24 hours. No sales call required.</p>
+        <form class="cta-form">
+          <input type="email" class="cta-input" placeholder="your@company.ch" required />
+          <button type="submit" class="btn-primary magnetic">Get Free Audit <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></button>
+        </form>
+        <p class="cta-note">Free audit · Fixed CHF quote in 24h · No commitment 🇨🇭</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo" style="display:inline-flex"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>MEK<span>LAB</span></a>
+          <p>AI automation for every business function. Built for Swiss businesses.</p>
+        </div>
+        <div class="footer-col"><div class="footer-col-title">By Function</div><ul><li><a href="#finance">Finance &amp; Accounting</a></li><li><a href="#sales">Sales &amp; CRM</a></li><li><a href="#support">Customer Support</a></li><li><a href="#hr">HR &amp; Recruiting</a></li><li><a href="#legal">Legal &amp; Compliance</a></li><li><a href="#ops">Operations</a></li></ul></div>
+        <div class="footer-col"><div class="footer-col-title">Services</div><ul><li><a href="/services.html">All Services</a></li><li><a href="/agents.html">Our Agents</a></li><li><a href="/blog.html">Resources</a></li></ul></div>
+        <div class="footer-col"><div class="footer-col-title">Language</div><ul><li><a href="/de/use-cases.html">🇨🇭 Deutsch</a></li><li><a href="#cta">Free Audit</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 MEK LAB · AI Automation Use Cases · KI Anwendungsfälle Schweiz</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/mek.js"></script>
+  <script>
+    // Function nav active state on scroll
+    const sections = ['finance','sales','support','hr','legal','ops','marketing'];
+    const btns = document.querySelectorAll('.fn-btn');
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          btns.forEach(b => b.classList.remove('active'));
+          const btn = document.querySelector(`[data-target="${e.target.id}"]`);
+          if (btn) btn.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+
+    // Smooth scroll on nav click
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Expand/collapse use case items
+    document.querySelectorAll('.usecase-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.usecase-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.usecase-item.open').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>

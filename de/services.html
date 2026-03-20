@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KI-Automatisierung Leistungen &amp; Preise | MEK LAB Schweiz</title>
+  <meta name="description" content="MEK LAB's KI-Automatisierungsleistungen für Schweizer Unternehmen: KI-Agent Engineering, Workflow-Automatisierung, Software KI-Integration und LLM-Pipelines. Festpreise in CHF." />
+  <meta name="keywords" content="KI Automatisierung Kosten Schweiz, KI Agent bauen Schweiz, Workflow Automatisierung Preis CHF, LLM Integration Schweiz, KI Beratung Zürich Preis, KI Agentur Schweiz Kosten, Prozessautomatisierung CHF" />
+  <link rel="canonical" href="https://meklab.ai/de/services.html" />
+  <link rel="alternate" hreflang="de-CH" href="https://meklab.ai/de/services.html" />
+  <link rel="alternate" hreflang="en-CH" href="https://meklab.ai/services.html" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Was kostet KI-Automatisierung in der Schweiz?", "acceptedAnswer": {"@type": "Answer", "text": "MEK LAB berechnet alle Projekte in CHF mit Festpreisen. Eine fokussierte Einzelagenten-Automatisierung beginnt bei CHF 4'000–8'000. Komplexe Multi-Agenten-Systeme kosten CHF 12'000–40'000+. Sie erhalten im Voraus ein vollständiges Angebot — keine Stunden-Überraschungen."}},
+      {"@type": "Question", "name": "Was ist der Unterschied zwischen einem KI-Agenten und Workflow-Automatisierung?", "acceptedAnswer": {"@type": "Answer", "text": "Workflow-Automatisierung (n8n, Make, Zapier) verbindet Tools mit vordefinierter Logik. Ein KI-Agent nutzt ein LLM um zu denken, unerwartete Eingaben zu verarbeiten und Entscheidungen zu treffen. Agenten eignen sich für komplexe, variable Aufgaben; Workflow-Automatisierung für vorhersehbare, regelbasierte Prozesse. MEK LAB baut beides."}},
+      {"@type": "Question", "name": "Gehört uns der Code nach dem Projekt?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, zu 100%. Sie erhalten den vollständigen Quellcode, Deployment-Konfigurationen und die gesamte Dokumentation. Kein Vendor Lock-in, keine laufenden Plattformgebühren."}}
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/mek.css" />
+  <style>
+    .services-deep { padding: 80px 0; }
+    .service-deep-card { margin-bottom: 1px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 16px; }
+    .service-deep-header { padding: 40px 48px; display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; }
+    .service-num-big { font-family: var(--font-display); font-size: 64px; font-weight: 800; color: var(--border-h); line-height: 1; letter-spacing: -.04em; }
+    .service-deep-title { font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 8px; }
+    .service-deep-tagline { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+    .service-price { text-align: right; }
+    .price-from { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+    .price-amount { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--amber); }
+    .service-deep-body { padding: 40px 48px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; border-top: 1px solid var(--border); }
+    .service-deep-body h4 { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    .service-deep-body p { font-family: var(--font-mono); font-size: 13px; color: var(--muted); line-height: 1.8; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .check-list li { font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: flex; gap: 10px; }
+    .check-list li::before { content: '✓'; color: var(--amber); flex-shrink: 0; font-weight: 700; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .pricing-card { background: var(--bg); padding: 40px 32px; position: relative; }
+    .pricing-card.featured { background: var(--bg-3); }
+    .pricing-card.featured::before { content: 'Beliebteste Wahl'; position: absolute; top: 16px; right: 16px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); background: var(--amber-dim); border: 1px solid rgba(245,166,35,.3); padding: 4px 10px; border-radius: 100px; }
+    .pricing-tier { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    .pricing-name { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 8px; }
+    .pricing-price { font-family: var(--font-display); font-size: 40px; font-weight: 800; color: var(--amber); letter-spacing: -.04em; line-height: 1; margin-bottom: 4px; }
+    .pricing-note { font-family: var(--font-mono); font-size: 11px; color: var(--dim); margin-bottom: 32px; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .pricing-features li { font-family: var(--font-mono); font-size: 12px; color: var(--muted); display: flex; gap: 10px; }
+    .pricing-features li::before { content: '—'; color: var(--amber); flex-shrink: 0; }
+    .pricing-features li.dim::before { color: var(--dim); }
+    .pricing-features li.dim { color: var(--dim); }
+    @media(max-width:960px){
+      .service-deep-header{grid-template-columns:1fr;padding:24px}.service-num-big{display:none}.service-price{text-align:left}.service-deep-body{grid-template-columns:1fr;padding:24px}.pricing-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+  <nav id="nav">
+    <a href="/de/" class="nav-logo"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>MEK<span>LAB</span></a>
+    <ul class="nav-links">
+      <li><a href="/de/services.html" class="active">Leistungen</a></li>
+      <li><a href="/de/agents.html">Agenten</a></li>
+      <li><a href="/de/use-cases.html">Anwendungsfälle</a></li>
+      <li><a href="/de/blog.html">Ressourcen</a></li>
+      <li><a href="/de/about.html">Über uns</a></li>
+      <li><div class="lang-switch"><a href="/services.html">EN</a><span class="lang-sep">|</span><a href="/de/services.html" class="active">DE</a></div></li>
+      <li><a href="#cta" class="nav-cta">Gespräch buchen</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-glow"></div>
+    <div class="container">
+      <div class="breadcrumb"><a href="/de/">Startseite</a><span>→</span><span>Leistungen</span></div>
+      <div class="page-hero-tag">Leistungen &amp; Preise</div>
+      <h1 class="page-hero-h1">KI-Leistungen für<br/><em>Schweizer Unternehmen</em></h1>
+      <p class="page-hero-sub">Jede Leistung wird individuell bepreist, in CHF abgerechnet und mit vollständiger Dokumentation geliefert. Keine Stunden-Abrechnung. Keine Überraschungen. Schweizer Präzision für KI-Engineering.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="#pricing" class="btn-primary magnetic">Preise ansehen <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></a>
+        <a href="#cta" class="btn-outline">Kostenloses Audit</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="services-deep">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-num">01 — Was wir bauen</div>
+        <h2 class="section-h2">Vier Leistungs-<br/><em>bereiche</em></h2>
+      </div>
+
+      <div class="service-deep-card reveal">
+        <div class="service-deep-header">
+          <div class="service-num-big">01</div>
+          <div><div class="service-deep-title">KI-Agent Engineering</div><div class="service-deep-tagline">Autonome Agenten, die denken, handeln und Aufgaben vollständig erledigen</div></div>
+          <div class="service-price"><div class="price-from">Ab</div><div class="price-amount">CHF 4'000</div></div>
+        </div>
+        <div class="service-deep-body">
+          <div><h4>Was ist das</h4><p>Ein KI-Agent ist ein autonomes Softwaresystem, das ein LLM (Claude, GPT-4) nutzt, um mehrstufige Aufgaben zu planen und auszuführen — APIs aufrufen, Dateien lesen, Nachrichten senden, Datenbanken aktualisieren — ohne menschliches Eingreifen. Wir bauen produktionsreife Agenten mit LangGraph, LangChain und Anthropics Tool-Use-APIs.</p></div>
+          <div><h4>Inbegriffen</h4><ul class="check-list"><li>Agentenarchitektur &amp; Blueprint</li><li>LLM-Auswahl &amp; Prompt Engineering</li><li>Tool-Integration (APIs, Datenbanken, Dateien)</li><li>Memory &amp; State Management</li><li>Fehlerbehandlung &amp; Fallback-Logik</li><li>Railway-Deployment &amp; Monitoring</li><li>Vollständige Dokumentation &amp; Betriebsanleitung</li><li>2-wöchiger Support nach Launch</li></ul></div>
+        </div>
+      </div>
+
+      <div class="service-deep-card reveal reveal-delay-1">
+        <div class="service-deep-header">
+          <div class="service-num-big">02</div>
+          <div><div class="service-deep-title">Workflow-Automatisierung</div><div class="service-deep-tagline">Manuelle Prozesse durch intelligente, immer verfügbare Pipelines ersetzen</div></div>
+          <div class="service-price"><div class="price-from">Ab</div><div class="price-amount">CHF 2'500</div></div>
+        </div>
+        <div class="service-deep-body">
+          <div><h4>Was ist das</h4><p>Workflow-Automatisierung verbindet Ihre Tools mit intelligenten Trigger-Aktion-Pipelines. Wenn in System A etwas passiert, passiert automatisch etwas in System B — bei Bedarf mit KI angereichert. Wir bauen diese mit n8n, Make.com, Zapier oder individuellen Python-Skripten.</p></div>
+          <div><h4>Inbegriffen</h4><ul class="check-list"><li>Prozessanalyse &amp; Automatisierungs-Blueprint</li><li>Plattformauswahl (n8n / Make / Custom)</li><li>Workflow-Entwicklung &amp; Testing</li><li>KI/LLM-Anreicherungsschritte bei Bedarf</li><li>Fehlerbehandlung &amp; Retry-Logik</li><li>Deployment &amp; Monitoring-Setup</li><li>Dokumentation &amp; Übergabe-Schulung</li></ul></div>
+        </div>
+      </div>
+
+      <div class="service-deep-card reveal reveal-delay-2">
+        <div class="service-deep-header">
+          <div class="service-num-big">03</div>
+          <div><div class="service-deep-title">Software KI-Integration</div><div class="service-deep-tagline">KI-Intelligenz in bestehende Tools einbinden — ohne Ersatz</div></div>
+          <div class="service-price"><div class="price-from">Ab</div><div class="price-amount">CHF 3'000</div></div>
+        </div>
+        <div class="service-deep-body">
+          <div><h4>Was ist das</h4><p>Sie haben Software, die funktioniert — ERP, CRM, Buchhaltungstools, Kommunikationsplattformen. Statt sie zu ersetzen, fügen wir KI-Fähigkeiten über APIs, Webhooks und individuelle Konnektoren hinzu. Ihre bestehenden Tools werden intelligent: ABACUS, das Transaktionen auto-kategorisiert; Slack, das Support-Anfragen weiterleitet.</p></div>
+          <div><h4>Integriert mit</h4><ul class="check-list"><li>QuickBooks / Xero / ABACUS (Buchhaltung)</li><li>Salesforce / HubSpot / Pipedrive (CRM)</li><li>SAP / Microsoft Dynamics (ERP)</li><li>Slack / Teams / Telegram</li><li>Notion / Confluence / Google Workspace</li><li>Jedes Tool mit REST-API</li></ul></div>
+        </div>
+      </div>
+
+      <div class="service-deep-card reveal reveal-delay-3">
+        <div class="service-deep-header">
+          <div class="service-num-big">04</div>
+          <div><div class="service-deep-title">Massgeschneiderte LLM-Pipelines</div><div class="service-deep-tagline">Datenpipelines, die analysieren, extrahieren und strukturierten Output liefern</div></div>
+          <div class="service-price"><div class="price-from">Ab</div><div class="price-amount">CHF 4'000</div></div>
+        </div>
+        <div class="service-deep-body">
+          <div><h4>Was ist das</h4><p>LLM-Pipelines verarbeiten grosse Mengen unstrukturierter Daten — Dokumente, E-Mails, PDFs, Webseiten — und liefern strukturierten, verwertbaren Output. Wir bauen RAG-Systeme, Dokumentenextraktions-Pipelines, Batch-Klassifizierungssysteme und individuelle Wissensdatenbanken.</p></div>
+          <div><h4>Häufige Anwendungsfälle</h4><ul class="check-list"><li>Rechnungs- &amp; Vertragsdaten-Extraktion</li><li>Dokumentenklassifizierung im grossen Massstab</li><li>Interne Wissensdatenbank (RAG)</li><li>Automatisierte Berichtserstellung</li><li>Lead-Anreicherung &amp; Qualifizierung</li><li>E-Mail-Klassifizierung &amp; Weiterleitung</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div style="padding:80px 0;border-top:1px solid var(--border)" id="pricing">
+    <div class="container">
+      <div class="section-header reveal" style="text-align:center">
+        <div class="section-num" style="justify-content:center">02 — Preise</div>
+        <h2 class="section-h2">Festpreis.<br/><em>Keine Überraschungen.</em></h2>
+        <p style="font-family:var(--font-mono);font-size:14px;color:var(--muted);margin-top:20px;max-width:480px;margin-left:auto;margin-right:auto">Alle Projekte in CHF bepreist. Sie erhalten ein vollständiges Festpreisangebot bevor wir starten. Keine Stunden-Abrechnung.</p>
+      </div>
+      <div class="pricing-grid reveal">
+        <div class="pricing-card">
+          <div class="pricing-tier">Einstieg</div>
+          <div class="pricing-name">Einzelagent</div>
+          <div class="pricing-price">CHF 4'000</div>
+          <div class="pricing-note">– 8'000 je nach Komplexität</div>
+          <ul class="pricing-features">
+            <li>1 fokussierter KI-Agent</li>
+            <li>Bis zu 3 Tool-Integrationen</li>
+            <li>Railway-Deployment</li>
+            <li>Dokumentation &amp; Betriebsanleitung</li>
+            <li>2-wöchiger Support</li>
+            <li class="dim">Kein Multi-Agenten-System</li>
+            <li class="dim">Kein Custom-UI</li>
+          </ul>
+          <a href="#cta" class="btn-outline" style="width:100%;justify-content:center">Angebot anfragen</a>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-tier">Professional</div>
+          <div class="pricing-name">Multi-Agenten-System</div>
+          <div class="pricing-price">CHF 12'000</div>
+          <div class="pricing-note">– 25'000 je nach Umfang</div>
+          <ul class="pricing-features">
+            <li>2–4 koordinierte Agenten</li>
+            <li>Unbegrenzte Tool-Integrationen</li>
+            <li>Memory &amp; State Management</li>
+            <li>Custom Streamlit oder Web-UI</li>
+            <li>Railway-Deployment &amp; Monitoring</li>
+            <li>Vollständige Doku &amp; Team-Schulung</li>
+            <li>4-wöchiger Support</li>
+          </ul>
+          <a href="#cta" class="btn-primary magnetic" style="width:100%;justify-content:center">Angebot anfragen <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></a>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-name">Vollständige KI-Infrastruktur</div>
+          <div class="pricing-price">CHF 25'000</div>
+          <div class="pricing-note">– 40'000+ individueller Umfang</div>
+          <ul class="pricing-features">
+            <li>Vollständiges Agenten-Ökosystem</li>
+            <li>Multi-Tenant SaaS-Architektur</li>
+            <li>Stripe-Billing-Integration</li>
+            <li>Individuelles Branding</li>
+            <li>CI/CD &amp; vollständiges DevOps</li>
+            <li>Optionaler monatlicher Retainer</li>
+            <li>Dedizierter Support-Kanal</li>
+          </ul>
+          <a href="#cta" class="btn-outline" style="width:100%;justify-content:center">Gespräch buchen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding:80px 0;border-top:1px solid var(--border)">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px">
+        <div class="reveal"><div class="section-num">03 — FAQ</div><h2 class="section-h2">Leistungs-<br/><em>FAQ</em></h2></div>
+        <div class="reveal reveal-delay-1">
+          <div class="faq-item"><div class="faq-q">Was ist der Unterschied zwischen KI-Agent und Workflow-Automatisierung? <span class="faq-icon">+</span></div><div class="faq-a">Workflow-Automatisierung (n8n, Make, Zapier) verbindet Tools mit vordefinierter Logik. Ein KI-Agent nutzt ein LLM, um zu denken, unerwartete Eingaben zu verarbeiten und Entscheidungen zu treffen. Agenten eignen sich für komplexe, variable Aufgaben; Workflow-Automatisierung für vorhersehbare Prozesse. MEK LAB baut beides.</div></div>
+          <div class="faq-item"><div class="faq-q">Was kostet KI-Automatisierung in der Schweiz? <span class="faq-icon">+</span></div><div class="faq-a">MEK LAB berechnet alle Projekte in CHF mit Festpreisen. Eine fokussierte Einzelagenten-Automatisierung beginnt bei CHF 4'000–8'000. Komplexe Multi-Agenten-Systeme kosten CHF 12'000–40'000+. Sie erhalten im Voraus ein vollständiges Angebot — keine Stunden-Überraschungen.</div></div>
+          <div class="faq-item"><div class="faq-q">Können Sie KI in unsere bestehende Software integrieren? <span class="faq-icon">+</span></div><div class="faq-a">Ja. Wir sind spezialisiert auf die Ergänzung bestehender Stacks — QuickBooks, SAP, Salesforce, ABACUS, Slack, Notion — über REST-APIs, Webhooks und individuelle Konnektoren. Sie behalten Ihre bestehende Software; wir machen sie intelligent.</div></div>
+          <div class="faq-item"><div class="faq-q">Gehört uns der Code nach dem Projekt? <span class="faq-icon">+</span></div><div class="faq-a">Ja, zu 100%. Sie erhalten den vollständigen Quellcode, Deployment-Konfigurationen und die gesamte Dokumentation. Kein Vendor Lock-in, keine laufenden Plattformgebühren.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" class="cta-band">
+    <div class="container">
+      <div class="cta-band-inner reveal">
+        <div class="cta-label">// Projekt starten</div>
+        <h2 class="cta-h2">Kostenloses<br/><em>Workflow-Audit</em></h2>
+        <p class="cta-sub">Beschreiben Sie Ihr grösstes operatives Problem. Wir analysieren die Top 3 Automatisierungen und senden Ihnen innerhalb von 24 Stunden ein Festpreisangebot in CHF.</p>
+        <form class="cta-form">
+          <input type="email" class="cta-input" placeholder="ihre@firma.ch" required />
+          <button type="submit" class="btn-primary magnetic">Kostenloses Audit <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></button>
+        </form>
+        <p class="cta-note">Kein Verkaufsgespräch nötig · Angebot in CHF innerhalb 24h 🇨🇭</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand"><a href="/de/" class="nav-logo" style="display:inline-flex"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>MEK<span>LAB</span></a><p>KI-Agenten für Schweizer Unternehmen. Abrechnung in CHF.</p></div>
+        <div class="footer-col"><div class="footer-col-title">Leistungen</div><ul><li><a href="/de/services.html">KI-Agent Engineering</a></li><li><a href="/de/services.html">Workflow-Automatisierung</a></li><li><a href="/de/services.html">Software KI-Integration</a></li></ul></div>
+        <div class="footer-col"><div class="footer-col-title">Seiten</div><ul><li><a href="/de/">Startseite</a></li><li><a href="/de/use-cases.html">Anwendungsfälle</a></li><li><a href="/de/blog.html">Blog</a></li></ul></div>
+        <div class="footer-col"><div class="footer-col-title">Kontakt</div><ul><li><a href="#cta">Kostenloses Audit</a></li><li><a href="/services.html">English</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span class="footer-copy">© 2026 MEK LAB · Schweiz · KI Automatisierung · Preise in CHF</span></div>
+    </div>
+  </footer>
+  <script src="../assets/mek.js"></script>
+</body>
+</html>

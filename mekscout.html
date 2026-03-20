@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MekScout — Autonomous Lead Research AI</title>
+<meta name="description" content="Drop in a company name. Get back everything worth knowing. MekScout autonomously researches leads, validates from multiple sources, and returns confidence-scored profiles ready for your CRM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg-2: #0f0f0f;
+    --bg-3: #141414;
+    --surface: #1a1a1a;
+    --border: rgba(255,255,255,.08);
+    --white: #f5f5f0;
+    --muted: #888;
+    --dim: #444;
+    --accent: #aaff00;
+    --accent-dim: rgba(170,255,0,0.08);
+    --accent-glow: rgba(170,255,0,0.35);
+    --green: #4ade80;
+    --red: #f87171;
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-serif: 'Instrument Serif', serif;
+    --ease: cubic-bezier(.16,1,.3,1);
+    --radius: 8px;
+    --radius-lg: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: rgba(170,255,0,0.25); color: var(--white); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 3px; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,10,.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-logo-mark {
+    width: 28px; height: 28px;
+    background: var(--accent); border-radius: 6px;
+    display: grid; place-items: center; margin-right: 6px;
+  }
+  .nav-logo-mark svg { width: 16px; height: 16px; fill: #0a0a0a; }
+
+  .nav-product {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: .04em;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 1.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: #0a0a0a; background: var(--accent);
+    padding: 10px 20px; border-radius: var(--radius); text-decoration: none;
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px var(--accent-glow); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.2rem;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+    text-decoration: none;
+    border: none;
+    white-space: nowrap;
+  }
+
+  .btn-amber {
+    background: var(--accent);
+    color: #0a0a0a;
+  }
+  .btn-amber:hover {
+    background: #5fffb0;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 24px rgba(170,255,0,0.35);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover {
+    border-color: rgba(255,255,255,.2);
+    background: rgba(255,255,255,.04);
+    transform: translateY(-1px);
+  }
+
+  .btn-lg {
+    padding: 0.85rem 1.8rem;
+    font-size: 0.95rem;
+  }
+
+  #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .grid-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%); }
+  #cursor-dot { position: fixed; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); }
+  #cursor-ring { position: fixed; width: 32px; height: 32px; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all .12s var(--ease); opacity: .6; }
+
+  /* GLOW ORBS */
+  .orbs {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: orb-drift 20s ease-in-out infinite;
+  }
+
+  .orb-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--accent);
+    top: -200px;
+    left: -100px;
+    animation-delay: 0s;
+  }
+
+  .orb-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--green);
+    top: 100px;
+    right: -100px;
+    opacity: 0.08;
+    animation-delay: -7s;
+  }
+
+  .orb-3 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent);
+    bottom: 100px;
+    left: 40%;
+    opacity: 0.06;
+    animation-delay: -14s;
+  }
+
+  @keyframes orb-drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -40px) scale(1.05); }
+    66% { transform: translate(-20px, 20px) scale(0.95); }
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 64px;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding: 5rem 0;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    background: var(--accent-dim);
+    border: 1px solid rgba(170,255,0,0.2);
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-h1 .italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-sub {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* HERO CARD */
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(170,255,0,0.4), transparent);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .card-dot.red { background: #ff5f57; }
+  .card-dot.yellow { background: #febc2e; }
+  .card-dot.green { background: #28c840; }
+
+  .card-title {
+    margin-left: 0.5rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .card-company {
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .card-field {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.4s var(--ease);
+  }
+
+  .card-field.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .field-icon { color: var(--green); flex-shrink: 0; }
+  .field-icon.searching { color: var(--accent); animation: spin 1s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .field-label { color: var(--muted); flex-shrink: 0; min-width: 80px; }
+  .field-value { color: var(--white); flex: 1; }
+
+  .confidence-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .conf-blocks {
+    display: flex;
+    gap: 2px;
+  }
+
+  .conf-block {
+    width: 6px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--dim);
+  }
+  .conf-block.filled.high { background: var(--green); }
+  .conf-block.filled.med { background: var(--accent); }
+
+  .conf-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+  .fade-up-delay-4 { transition-delay: 0.4s; }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 2rem;
+  }
+
+  /* HOW IT WORKS */
+  #how {
+    padding: 8rem 0;
+    background: var(--bg-2);
+  }
+
+  .how-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .how-header .section-sub {
+    margin: 0 auto;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .step {
+    background: var(--bg-2);
+    padding: 3rem 2.5rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .step:hover { background: var(--bg-3); }
+
+  .step-number {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 4rem;
+    color: rgba(170,255,0,0.12);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.05em;
+  }
+
+  .step-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(170,255,0,0.2);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .step-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .step-desc {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* PIPELINE */
+  #pipeline {
+    padding: 8rem 0;
+    background: var(--bg);
+  }
+
+  .pipeline-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .pipeline-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    position: relative;
+    padding: 3rem 2rem;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .pipeline-flow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(170,255,0,0.3), transparent);
+  }
+
+  .pipe-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--white);
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+
+  .pipe-node:hover {
+    border-color: rgba(170,255,0,0.3);
+    box-shadow: 0 0 20px rgba(170,255,0,0.1);
+  }
+
+  .pipe-node .node-icon { font-size: 1rem; }
+  .pipe-node.amber { border-color: rgba(170,255,0,0.3); background: var(--accent-dim); color: var(--accent); }
+
+  .pipe-arrow {
+    color: var(--dim);
+    font-size: 0.9rem;
+    padding: 0 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .pipe-arrow.amber { color: var(--accent); }
+
+  .pipe-loop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    position: relative;
+  }
+
+  .pipe-loop-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(170,255,0,0.2);
+    border-radius: 100px;
+    padding: 0.2rem 0.6rem;
+    white-space: nowrap;
+  }
+
+  /* BATCH MODE */
+  #batch {
+    padding: 8rem 0;
+    background: var(--bg-3);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .batch-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .batch-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 1.25rem;
+  }
+
+  .batch-title .accent { color: var(--accent); }
+
+  .batch-desc {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .resume-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(74,222,128,.06);
+    border: 1px solid rgba(74,222,128,.2);
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--green);
+  }
+
+  /* BATCH UI */
+  .batch-ui {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  }
+
+  .batch-ui-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .batch-ui-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .batch-workers {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--dim);
+  }
+
+  .batch-progress-wrap {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .progress-bar-bg {
+    height: 6px;
+    background: var(--bg);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #5fffb0);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 2s var(--ease);
+    box-shadow: 0 0 10px rgba(170,255,0,0.4);
+  }
+
+  .batch-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .batch-table th {
+    padding: 0.65rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-3);
+  }
+
+  .batch-table td {
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+  }
+
+  .status-badge.complete {
+    background: rgba(74,222,128,.08);
+    color: var(--green);
+  }
+
+  .status-badge.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .status-badge.queued {
+    background: rgba(255,255,255,.04);
+    color: var(--dim);
+  }
+
+  .conf-score {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .conf-score.high { color: var(--green); }
+  .conf-score.med { color: var(--accent); }
+  .conf-score.none { color: var(--dim); }
+
+  /* FEATURES */
+  #features {
+    padding: 8rem 0;
+    background: var(--bg);
+  }
+
+  .features-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .feature-card {
+    background: var(--bg);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .feature-card:hover { background: var(--bg-3); }
+  .feature-card:hover::after { opacity: 1; }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(170,255,0,0.15);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .feature-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.02em;
+  }
+
+  .feature-desc {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* SAMPLE OUTPUT */
+  #output {
+    padding: 8rem 0;
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+  }
+
+  .output-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .code-block {
+    background: #0d0d0d;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .code-header {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg-3);
+  }
+
+  .code-dots { display: flex; gap: 6px; }
+  .code-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .code-dot.r { background: #ff5f57; }
+  .code-dot.y { background: #febc2e; }
+  .code-dot.g { background: #28c840; }
+
+  .code-file {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-left: 0.5rem;
+  }
+
+  .code-body {
+    padding: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.9;
+    overflow-x: auto;
+  }
+
+  .tok-brace { color: var(--dim); }
+  .tok-key { color: var(--accent); }
+  .tok-str { color: #a8d8a0; }
+  .tok-num { color: #79c0ff; }
+  .tok-arr { color: var(--muted); }
+  .tok-high { color: var(--green); }
+  .tok-med { color: var(--accent); }
+  .tok-url { color: #5a9fd4; }
+  .tok-comment { color: var(--dim); font-style: italic; }
+
+  /* PRICING / CTA */
+  #cta {
+    padding: 8rem 0;
+    background: var(--bg);
+    text-align: center;
+  }
+
+  .cta-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .cta-h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+
+  .cta-sub {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .cta-self-hosted {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .self-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .email-form {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 480px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .email-input {
+    flex: 1;
+    padding: 0.85rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .email-input::placeholder { color: var(--dim); }
+  .email-input:focus { border-color: rgba(170,255,0,0.4); box-shadow: 0 0 0 3px rgba(170,255,0,0.08); }
+
+  .form-success {
+    display: none;
+    padding: 1rem;
+    background: rgba(74,222,128,.06);
+    border: 1px solid rgba(74,222,128,.2);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--green);
+    max-width: 480px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .trust-line {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--dim);
+  }
+
+  .trust-line span { color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .footer-brand .amber { color: var(--accent); }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .footer-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--muted); }
+
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--dim);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .steps { grid-template-columns: 1fr; }
+    .batch-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .pipeline-flow { gap: 0.5rem; }
+    .nav-links { display: none; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 1.25rem; }
+    .hero-h1 { font-size: 2.8rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .email-form { flex-direction: column; }
+    .cta-self-hosted { flex-direction: column; gap: 0.5rem; align-items: center; }
+    nav { padding: 0 1.25rem; }
+    .batch-table th:last-child,
+    .batch-table td:last-child { display: none; }
+  }
+
+  /* STAT TICKER */
+  .stat-strip {
+    padding: 1.5rem 0;
+    background: var(--bg-3);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .stat-ticker {
+    display: flex;
+    gap: 4rem;
+    width: max-content;
+    animation: ticker 30s linear infinite;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .stat-val {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--white);
+  }
+
+  .stat-dot { color: var(--accent); }
+
+  /* SPINNING LOADING DOTS FOR SEARCHING */
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .blink { animation: blink 1.2s ease-in-out infinite; }
+</style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>
+    MEK<span>LAB</span>
+  </a>
+  <div class="nav-product">/ <span style="color:#aaff00">MekScout</span></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/agents.html">All Agents</a></li>
+    <li><a href="https://github.com/Shroombastico/MekScout" target="_blank">GitHub</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Start Scouting</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <div class="badge-dot"></div>
+          Autonomous · Lead Intelligence
+        </div>
+        <h1 class="hero-h1">
+          Know your leads<br>
+          <span class="italic">before</span><br>
+          you call them.
+        </h1>
+        <p class="hero-sub">
+          Type a company name. MekScout searches the web, validates from multiple sources, and returns a confidence-scored profile — ready for your CRM. Run 500 at once.
+        </p>
+        <div class="hero-ctas">
+          <a href="#cta" class="btn btn-amber btn-lg">Get MekScout — Free</a>
+          <a href="#pipeline" class="btn btn-ghost btn-lg">Watch a Research Run →</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="card-header">
+            <div class="card-dot red"></div>
+            <div class="card-dot yellow"></div>
+            <div class="card-dot green"></div>
+            <span class="card-title">mekscout — research session</span>
+          </div>
+          <div class="card-company">⟳ Researching: <strong>Stripe Inc.</strong></div>
+          <div id="card-fields">
+            <div class="card-field" id="cf-1">
+              <span class="field-icon">✓</span>
+              <span class="field-label">Founded</span>
+              <span class="field-value">2010</span>
+              <div class="confidence-bar">
+                <div class="conf-blocks">
+                  <div class="conf-block filled high"></div>
+                  <div class="conf-block filled high"></div>
+                  <div class="conf-block filled high"></div>
+                  <div class="conf-block filled high"></div>
+                </div>
+                <span class="conf-label">high</span>
+              </div>
+            </div>
+            <div class="card-field" id="cf-2">
+              <span class="field-icon">✓</span>
+              <span class="field-label">Funding</span>
+              <span class="field-value">$8.7B Series I</span>
+              <div class="confidence-bar">
+                <div class="conf-blocks">
+                  <div class="conf-block filled high"></div>
+                  <div class="conf-block filled high"></div>
+                  <div class="conf-block filled high"></div>
+                  <div class="conf-block"></div>
+                </div>
+                <span class="conf-label">high</span>
+              </div>
+            </div>
+            <div class="card-field" id="cf-3">
+              <span class="field-icon">✓</span>
+              <span class="field-label">CEO</span>
+              <span class="field-value">Patrick Collison</span>
+              <div class="confidence-bar">
+                <div class="conf-blocks">
+                  <div class="conf-block filled high"></div>
+                  <div class="conf-block filled high"></div>
+                  <div class="conf-block filled high"></div>
+                  <div class="conf-block filled high"></div>
+                </div>
+                <span class="conf-label">high</span>
+              </div>
+            </div>
+            <div class="card-field" id="cf-4">
+              <span class="field-icon">✓</span>
+              <span class="field-label">Employees</span>
+              <span class="field-value">~8,000</span>
+              <div class="confidence-bar">
+                <div class="conf-blocks">
+                  <div class="conf-block filled med"></div>
+                  <div class="conf-block filled med"></div>
+                  <div class="conf-block"></div>
+                  <div class="conf-block"></div>
+                </div>
+                <span class="conf-label">medium</span>
+              </div>
+            </div>
+            <div class="card-field" id="cf-5">
+              <span class="field-icon searching">⟳</span>
+              <span class="field-label">Competitors</span>
+              <span class="field-value" style="color:var(--muted)">searching<span class="blink">...</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div class="stat-ticker" id="ticker">
+    <div class="stat-item"><span class="stat-dot">●</span> <span class="stat-val">7</span> output fields per profile</div>
+    <div class="stat-item"><span class="stat-dot">●</span> <span class="stat-val">500+</span> companies per batch run</div>
+    <div class="stat-item"><span class="stat-dot">●</span> <span class="stat-val">5</span> concurrent research workers</div>
+    <div class="stat-item"><span class="stat-dot">●</span> Confidence-scored every field</div>
+    <div class="stat-item"><span class="stat-dot">●</span> <span class="stat-val">0</span> per-search pricing</div>
+    <div class="stat-item"><span class="stat-dot">●</span> Self-hosted · Your keys · Your data</div>
+    <div class="stat-item"><span class="stat-dot">●</span> Resumable from crash</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="stat-item"><span class="stat-dot">●</span> <span class="stat-val">7</span> output fields per profile</div>
+    <div class="stat-item"><span class="stat-dot">●</span> <span class="stat-val">500+</span> companies per batch run</div>
+    <div class="stat-item"><span class="stat-dot">●</span> <span class="stat-val">5</span> concurrent research workers</div>
+    <div class="stat-item"><span class="stat-dot">●</span> Confidence-scored every field</div>
+    <div class="stat-item"><span class="stat-dot">●</span> <span class="stat-val">0</span> per-search pricing</div>
+    <div class="stat-item"><span class="stat-dot">●</span> Self-hosted · Your keys · Your data</div>
+    <div class="stat-item"><span class="stat-dot">●</span> Resumable from crash</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="how-header fade-up">
+      <div class="section-label">How it works</div>
+      <h2 class="section-h2">Three steps. Zero busywork.</h2>
+      <p class="section-sub">MekScout handles the entire research loop — question generation, web search, extraction, validation, and final assembly. You get the answer.</p>
+    </div>
+    <div class="steps">
+      <div class="step fade-up fade-up-delay-1">
+        <div class="step-number">01</div>
+        <div class="step-icon">🎯</div>
+        <div class="step-title">Give it a target</div>
+        <p class="step-desc">Type a company name or upload a CSV of hundreds. Single company or full batch — MekScout queues, tracks, and manages the whole list without you touching it again.</p>
+      </div>
+      <div class="step fade-up fade-up-delay-2">
+        <div class="step-number">02</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-title">Claude researches the web</div>
+        <p class="step-desc">Tavily searches, Claude extracts facts, cross-validates across sources, detects conflicts, and fires follow-up searches wherever confidence is low. No hallucinations — every claim needs corroboration.</p>
+      </div>
+      <div class="step fade-up fade-up-delay-3">
+        <div class="step-number">03</div>
+        <div class="step-icon">📊</div>
+        <div class="step-title">Get a confidence-scored profile</div>
+        <p class="step-desc">Every field rated 0.0–1.0. Every claim sourced to a URL. Export to enriched CSV or drop into your CRM as structured JSON. Green means trust it. Yellow means verify it. Red means dig deeper.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section id="pipeline">
+  <div class="container">
+    <div class="pipeline-header fade-up">
+      <div class="section-label">Research Architecture</div>
+      <h2 class="section-h2">The full research loop</h2>
+      <p class="section-sub" style="margin:0 auto;">Every company goes through the same rigorous pipeline — with automatic gap detection that loops back until confidence thresholds are met.</p>
+    </div>
+    <div class="pipeline-flow fade-up fade-up-delay-1">
+      <div class="pipe-node">
+        <span class="node-icon">💬</span>
+        Generate Questions
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node">
+        <span class="node-icon">🌐</span>
+        Web Search
+        <span style="font-size:0.6rem;color:var(--accent)">(Tavily)</span>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node">
+        <span class="node-icon">🧠</span>
+        Extract Facts
+        <span style="font-size:0.6rem;color:var(--accent)">(Claude)</span>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node">
+        <span class="node-icon">📏</span>
+        Assess Confidence
+      </div>
+      <div class="pipe-arrow amber">→</div>
+      <div class="pipe-loop">
+        <div class="pipe-node amber">
+          <span class="node-icon">⚠️</span>
+          Gap Detected?
+        </div>
+        <div class="pipe-loop-label">↺ follow-up search</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node">
+        <span class="node-icon">⚖️</span>
+        Cross-Validate
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node" style="border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.04);">
+        <span class="node-icon">✅</span>
+        Assemble Profile
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:1.5rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--dim);">
+      Green path triggers automatically when any field confidence falls below threshold · Loops until resolved or max iterations reached
+    </div>
+  </div>
+</section>
+
+<!-- BATCH MODE -->
+<section id="batch">
+  <div class="container">
+    <div class="batch-inner">
+      <div class="batch-left fade-up">
+        <div class="section-label">Batch Mode</div>
+        <h2 class="batch-title">500 companies.<br>One CSV.<br><span class="accent">Done.</span></h2>
+        <p class="batch-desc">
+          Upload a CSV with 500 company names. MekScout spins up to 5 concurrent research workers using ThreadPoolExecutor, tracks every result in SQLite, and shows you live progress as profiles roll in.
+        </p>
+        <div class="resume-tag">
+          ✓ Resumable — crash or close the tab. MekScout picks up exactly where it left off.
+        </div>
+      </div>
+      <div class="batch-right fade-up fade-up-delay-2">
+        <div class="batch-ui">
+          <div class="batch-ui-header">
+            <span class="batch-ui-title">mekscout / batch_run_2024_q4.csv</span>
+            <span class="batch-workers">workers: 5 · sqlite: active</span>
+          </div>
+          <div class="batch-progress-wrap">
+            <div class="progress-header">
+              <span>Overall Progress</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <table class="batch-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Avg Confidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--white)">Stripe Inc.</td>
+                <td><span class="status-badge complete">✅ Complete</span></td>
+                <td><span class="conf-score high">0.87</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--white)">Notion Labs</td>
+                <td><span class="status-badge complete">✅ Complete</span></td>
+                <td><span class="conf-score high">0.91</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--white)">Linear App</td>
+                <td><span class="status-badge active">⟳ Researching...</span></td>
+                <td><span class="conf-score none">—</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--muted)">Figma Inc.</td>
+                <td><span class="status-badge queued">⏳ Queued</span></td>
+                <td><span class="conf-score none">—</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES GRID -->
+<section id="features">
+  <div class="container">
+    <div class="features-header fade-up">
+      <div class="section-label">Capabilities</div>
+      <h2 class="section-h2">Built for reliability at scale</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-up fade-up-delay-1">
+        <div class="feature-icon">🔁</div>
+        <div class="feature-title">Multi-Source Validation</div>
+        <p class="feature-desc">Facts only count when corroborated. Single-source claims get confidence penalties automatically. MekScout triangulates across Tavily results before trusting anything.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-delay-2">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Confidence Per Field</div>
+        <p class="feature-desc">Every field scored 0.0–1.0. Green, yellow, red at a glance. Know exactly what to trust before it hits your CRM. No more garbage-in, garbage-out pipelines.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-delay-3">
+        <div class="feature-icon">🔎</div>
+        <div class="feature-title">Gap Detection</div>
+        <p class="feature-desc">Low confidence triggers follow-up searches automatically. MekScout keeps digging, generating new search queries, until it finds the answer or exhausts its search budget.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-delay-1">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Batch Mode</div>
+        <p class="feature-desc">ThreadPoolExecutor with 1–5 configurable concurrent workers. Live progress bar. Download enriched CSV when the run completes. Scale up or down by changing one variable.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-delay-2">
+        <div class="feature-icon">💾</div>
+        <div class="feature-title">Resumable State</div>
+        <p class="feature-desc">Crash, restart, continue. Every profile state persisted to SQLite on disk. Never lose progress on a 500-company run. Pick up mid-batch exactly where you stopped.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-delay-3">
+        <div class="feature-icon">🔗</div>
+        <div class="feature-title">CRM-Ready Output</div>
+        <p class="feature-desc">Enriched CSV for your spreadsheet workflows. Full JSON with confidence scores and source URLs per field for programmatic ingestion. Drop straight into HubSpot, Salesforce, or anywhere else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE OUTPUT -->
+<section id="output">
+  <div class="container">
+    <div class="output-header fade-up">
+      <div class="section-label">Sample Output</div>
+      <h2 class="section-h2">Exactly what you get back</h2>
+      <p class="section-sub" style="margin:0 auto 3rem;">Every field. Every confidence score. Every source URL. Structured JSON ready to pipe anywhere.</p>
+    </div>
+    <div class="code-block fade-up fade-up-delay-1">
+      <div class="code-header">
+        <div class="code-dots">
+          <div class="code-dot r"></div>
+          <div class="code-dot y"></div>
+          <div class="code-dot g"></div>
+        </div>
+        <span class="code-file">stripe_inc_profile.json</span>
+      </div>
+      <div class="code-body">
+<span class="tok-brace">{</span><br>
+&nbsp;&nbsp;<span class="tok-key">"company"</span><span class="tok-brace">:</span> <span class="tok-str">"Stripe Inc."</span><span class="tok-brace">,</span><br>
+&nbsp;&nbsp;<span class="tok-key">"founded"</span><span class="tok-brace">: {</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"value"</span><span class="tok-brace">:</span> <span class="tok-str">"2010"</span><span class="tok-brace">,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"confidence"</span><span class="tok-brace">:</span> <span class="tok-high">0.97</span><span class="tok-brace">,</span> <span class="tok-comment">// ████ high — 4 sources agree</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"sources"</span><span class="tok-brace">:</span> <span class="tok-arr">[</span><span class="tok-url">"crunchbase.com"</span><span class="tok-brace">,</span> <span class="tok-url">"stripe.com/about"</span><span class="tok-arr">]</span><br>
+&nbsp;&nbsp;<span class="tok-brace">},</span><br>
+&nbsp;&nbsp;<span class="tok-key">"funding_total"</span><span class="tok-brace">: {</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"value"</span><span class="tok-brace">:</span> <span class="tok-str">"$8.7B"</span><span class="tok-brace">,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"confidence"</span><span class="tok-brace">:</span> <span class="tok-high">0.94</span><span class="tok-brace">,</span> <span class="tok-comment">// ███ high — cross-validated</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"sources"</span><span class="tok-brace">:</span> <span class="tok-arr">[</span><span class="tok-url">"techcrunch.com"</span><span class="tok-brace">,</span> <span class="tok-url">"bloomberg.com"</span><span class="tok-arr">]</span><br>
+&nbsp;&nbsp;<span class="tok-brace">},</span><br>
+&nbsp;&nbsp;<span class="tok-key">"ceo"</span><span class="tok-brace">: {</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"value"</span><span class="tok-brace">:</span> <span class="tok-str">"Patrick Collison"</span><span class="tok-brace">,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"confidence"</span><span class="tok-brace">:</span> <span class="tok-high">0.99</span><span class="tok-brace">,</span> <span class="tok-comment">// ████ high — official sources</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"sources"</span><span class="tok-brace">:</span> <span class="tok-arr">[</span><span class="tok-url">"linkedin.com"</span><span class="tok-brace">,</span> <span class="tok-url">"stripe.com"</span><span class="tok-arr">]</span><br>
+&nbsp;&nbsp;<span class="tok-brace">},</span><br>
+&nbsp;&nbsp;<span class="tok-key">"employees"</span><span class="tok-brace">: {</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"value"</span><span class="tok-brace">:</span> <span class="tok-str">"~8,000"</span><span class="tok-brace">,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"confidence"</span><span class="tok-brace">:</span> <span class="tok-med">0.72</span><span class="tok-brace">,</span> <span class="tok-comment">// ██░░ medium — single source</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"sources"</span><span class="tok-brace">:</span> <span class="tok-arr">[</span><span class="tok-url">"linkedin.com"</span><span class="tok-arr">]</span><br>
+&nbsp;&nbsp;<span class="tok-brace">},</span><br>
+&nbsp;&nbsp;<span class="tok-key">"competitors"</span><span class="tok-brace">: {</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"value"</span><span class="tok-brace">:</span> <span class="tok-arr">[</span><span class="tok-str">"Adyen"</span><span class="tok-brace">,</span> <span class="tok-str">"Braintree"</span><span class="tok-brace">,</span> <span class="tok-str">"Square"</span><span class="tok-arr">]</span><span class="tok-brace">,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"confidence"</span><span class="tok-brace">:</span> <span class="tok-med">0.81</span><span class="tok-brace">,</span> <span class="tok-comment">// ███░ high — multi-source</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-key">"sources"</span><span class="tok-brace">:</span> <span class="tok-arr">[</span><span class="tok-url">"g2.com"</span><span class="tok-brace">,</span> <span class="tok-url">"capterra.com"</span><span class="tok-arr">]</span><br>
+&nbsp;&nbsp;<span class="tok-brace">}</span><br>
+<span class="tok-brace">}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / PRICING -->
+<section id="cta">
+  <div class="orbs" style="opacity:0.5">
+    <div class="orb" style="width:500px;height:500px;background:var(--accent);top:-200px;left:50%;transform:translateX(-50%);opacity:0.08;filter:blur(100px);animation:none;"></div>
+  </div>
+  <div class="container">
+    <div class="cta-inner">
+      <div class="fade-up">
+        <div class="section-label" style="justify-content:center;display:flex;">Pricing</div>
+        <h2 class="cta-h2">Research at scale.<br>Own the infrastructure.</h2>
+        <p class="cta-sub">
+          Self-hosted. No per-search pricing. No API rate limits imposed by us.<br>
+          Your Tavily key, your Claude key, your data.
+        </p>
+        <div class="cta-self-hosted">
+          <div class="self-tag">🔑 Your API keys</div>
+          <div class="self-tag">🏠 Self-hosted</div>
+          <div class="self-tag">📦 SQLite · no infra</div>
+          <div class="self-tag">🐍 Python · Streamlit</div>
+        </div>
+        <form class="email-form" id="access-form" onsubmit="handleSubmit(event)">
+          <input type="email" class="email-input" placeholder="your@email.com" required id="email-input">
+          <button type="submit" class="btn btn-amber btn-lg">Request Access</button>
+        </form>
+        <div class="form-success" id="form-success">
+          ✓ You're on the list. We'll send setup instructions within 24 hours.
+        </div>
+        <div class="trust-line">
+          <span>No credit card.</span> &nbsp;·&nbsp; <span>Deploy in an hour.</span> &nbsp;·&nbsp; <span>Run 500 companies today.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="https://meklab.ai" class="footer-brand">
+        MEK LAB <span class="amber">/ MekScout</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://github.com" class="footer-link" target="_blank">GitHub ↗</a>
+        <a href="https://meklab.ai" class="footer-link">meklab.ai ↗</a>
+        <a href="#how" class="footer-link">Docs</a>
+      </div>
+      <div class="footer-copy">© 2024 MEK LAB. Built with Claude + Tavily.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // SCROLL ANIMATIONS
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // HERO CARD ANIMATION
+  const fields = ['cf-1', 'cf-2', 'cf-3', 'cf-4', 'cf-5'];
+  let fieldIndex = 0;
+
+  function showNextField() {
+    if (fieldIndex < fields.length) {
+      const el = document.getElementById(fields[fieldIndex]);
+      if (el) el.classList.add('visible');
+      fieldIndex++;
+      if (fieldIndex < fields.length) {
+        setTimeout(showNextField, 900);
+      }
+    }
+  }
+
+  // Start card animation after a short delay
+  setTimeout(showNextField, 800);
+
+  // Reset and loop the card animation
+  function resetCardAnimation() {
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('visible');
+    });
+    fieldIndex = 0;
+    setTimeout(showNextField, 500);
+  }
+
+  setInterval(resetCardAnimation, 8000);
+
+  // BATCH PROGRESS BAR ANIMATION
+  function animateProgress() {
+    const fill = document.getElementById('progress-fill');
+    const pct = document.getElementById('progress-pct');
+    if (!fill || !pct) return;
+
+    let current = 0;
+    const target = 68;
+    const duration = 2500;
+    const startTime = performance.now();
+
+    function update(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      current = Math.round(eased * target);
+      fill.style.width = current + '%';
+      pct.textContent = current + '%';
+      if (progress < 1) requestAnimationFrame(update);
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  // Trigger progress bar when section is visible
+  const batchObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateProgress();
+        batchObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const batchSection = document.getElementById('batch');
+  if (batchSection) batchObserver.observe(batchSection);
+
+  // FORM SUBMIT
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = document.getElementById('access-form');
+    const success = document.getElementById('form-success');
+    form.style.display = 'none';
+    success.style.display = 'block';
+  }
+
+  // NAV SCROLL EFFECT
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      nav.style.background = 'rgba(10,10,10,0.92)';
+    } else {
+      nav.style.background = 'rgba(10,10,10,0.7)';
+    }
+  }, { passive: true });
+
+  // PIPELINE NODE HOVER GLOW
+  document.querySelectorAll('.pipe-node').forEach(node => {
+    node.addEventListener('mouseenter', () => {
+      node.style.boxShadow = '0 0 24px rgba(170,255,0,0.15)';
+    });
+    node.addEventListener('mouseleave', () => {
+      node.style.boxShadow = '';
+    });
+  });
+
+  // SEARCHING DOTS ANIMATION (for the card)
+  let dotCount = 0;
+  setInterval(() => {
+    // handled by CSS blink animation
+  }, 500);
+</script>
+<script>
+  /* Patch canvas stroke/fill to swap amber → green for particles */
+  (function() {
+    const proto = CanvasRenderingContext2D.prototype;
+    const _fill = Object.getOwnPropertyDescriptor(proto, 'fillStyle');
+    const _stroke = Object.getOwnPropertyDescriptor(proto, 'strokeStyle');
+    const FROM = '#f5a623', TO = '#aaff00';
+    Object.defineProperty(proto, 'fillStyle', { set(v) { _fill.set.call(this, v === FROM ? TO : v); }, get() { return _fill.get.call(this); } });
+    Object.defineProperty(proto, 'strokeStyle', { set(v) { _stroke.set.call(this, v === FROM ? TO : v); }, get() { return _stroke.get.call(this); } });
+  })();
+</script>
+<script src="assets/mek.js"></script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEK LAB Agents — Five Purpose-Built AI Agents | Switzerland</title>
+  <meta name="description" content="Five production-ready AI agents built by MEK LAB. MekDocs, MekDesk, MekScout, MekQuick, and MekOrchestrator — deploy one or all." />
+  <meta name="author" content="MEK LAB" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://meklab.ai/agents.html" />
+  <link rel="stylesheet" href="assets/mek.css" />
+
+  <style>
+    /* ── Hero ── */
+    #hero {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 160px 48px 100px;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .glow-orb { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; opacity: .2; animation: orb-drift 12s ease-in-out infinite alternate; }
+    .glow-orb-1 { width: 600px; height: 600px; background: var(--amber); top: -200px; right: -100px; }
+    .glow-orb-2 { width: 300px; height: 300px; background: #00d4ff; bottom: -80px; left: -60px; opacity: .1; animation-delay: -6s; }
+    @keyframes orb-drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,30px) scale(1.08); } }
+
+    .hero-inner { position: relative; z-index: 2; max-width: 860px; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--amber);
+      background: var(--amber-dim); border: 1px solid rgba(245,166,35,.25);
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 36px;
+      opacity: 0; animation: fade-up .8s var(--ease) .2s forwards;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(44px, 6.5vw, 92px); line-height: 1;
+      letter-spacing: -.04em; margin-bottom: 32px;
+      opacity: 0; animation: fade-up .8s var(--ease) .4s forwards;
+    }
+    .hero-h1 em {
+      font-family: var(--font-serif); font-style: italic; font-weight: 400;
+      color: var(--amber); font-size: 1.1em;
+    }
+
+    .hero-sub {
+      font-family: var(--font-mono); font-size: 14px; color: var(--muted);
+      max-width: 560px; line-height: 1.8; margin-bottom: 48px;
+      opacity: 0; animation: fade-up .8s var(--ease) .6s forwards;
+    }
+
+    .hero-stats-row {
+      display: flex; align-items: center; gap: 40px;
+      opacity: 0; animation: fade-up .8s var(--ease) .8s forwards;
+    }
+    .hero-stat-item { display: flex; flex-direction: column; gap: 4px; }
+    .hero-stat-num {
+      font-family: var(--font-display); font-size: 32px; font-weight: 800;
+      color: var(--white); line-height: 1;
+    }
+    .hero-stat-num span { color: var(--amber); font-size: 1em; }
+    .hero-stat-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--dim);
+    }
+    .hero-stat-divider { width: 1px; height: 40px; background: var(--border); }
+
+    /* ── Agents Grid ── */
+    #agents-grid {
+      padding: 100px 0 120px;
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .agents-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: 64px;
+    }
+
+    /* Last card spans full width if odd count */
+    .agent-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .agent-card {
+      background: var(--bg);
+      padding: 40px;
+      position: relative;
+      cursor: none;
+      transition: background .3s var(--ease);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Top accent edge line */
+    .agent-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: var(--accent-color);
+      opacity: 0;
+      transition: opacity .3s var(--ease);
+    }
+    .agent-card:hover::before { opacity: 1; }
+
+    /* Accent glow on hover */
+    .agent-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse 60% 40% at 50% 0%, var(--accent-glow, rgba(245,166,35,0.08)) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity .4s var(--ease);
+      pointer-events: none;
+    }
+    .agent-card:hover::after { opacity: 1; }
+    .agent-card:hover { background: var(--bg-3); transform: translateY(-2px); }
+
+    .agent-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .agent-badge-wrap { display: flex; align-items: center; gap: 12px; }
+
+    .agent-accent-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent-color);
+      box-shadow: 0 0 8px var(--accent-color);
+      flex-shrink: 0;
+    }
+
+    .agent-badge-initials {
+      width: 44px; height: 44px;
+      border-radius: var(--radius);
+      display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-color);
+      flex-shrink: 0;
+    }
+
+    .agent-status-badge {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 100px;
+      border: 1px solid; white-space: nowrap; flex-shrink: 0;
+    }
+    .status-live {
+      color: var(--green); border-color: rgba(61,255,160,.3);
+      background: var(--green-dim);
+    }
+    .status-soon {
+      color: var(--amber); border-color: rgba(245,166,35,.3);
+      background: var(--amber-dim);
+    }
+
+    .agent-card-body { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+    .agent-name {
+      font-family: var(--font-display); font-size: 22px; font-weight: 700;
+      letter-spacing: -.02em; line-height: 1.2;
+    }
+
+    .agent-desc {
+      font-family: var(--font-mono); font-size: 13px;
+      color: var(--muted); line-height: 1.7;
+    }
+
+    .agent-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .stack-tag {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em;
+      color: var(--dim); background: var(--surface);
+      border: 1px solid var(--border); border-radius: 3px;
+      padding: 3px 8px;
+    }
+
+    .agent-card-footer {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .agent-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+      letter-spacing: .06em; text-transform: uppercase;
+      text-decoration: none;
+      color: var(--accent-color);
+      border: 1px solid var(--accent-border);
+      padding: 9px 18px; border-radius: var(--radius);
+      transition: background .2s var(--ease), transform .2s var(--ease);
+    }
+    .agent-link:hover {
+      background: var(--accent-bg);
+      transform: translateX(2px);
+    }
+    .agent-link svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 1.5;
+      transition: transform .2s var(--ease);
+    }
+    .agent-link:hover svg { transform: translateX(3px); }
+
+    .agent-link-disabled {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+      letter-spacing: .06em; text-transform: uppercase;
+      color: var(--dim);
+      border: 1px solid var(--border);
+      padding: 9px 18px; border-radius: var(--radius);
+      cursor: default;
+    }
+
+    /* ── CTA Section ── */
+    #cta-custom {
+      padding: 120px 0;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+    .cta-custom-inner {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .cta-custom-label {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 24px;
+    }
+    .cta-custom-h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px);
+      font-weight: 800; letter-spacing: -.03em; line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .cta-custom-h2 em {
+      font-family: var(--font-serif); font-style: italic;
+      font-weight: 400; color: var(--amber);
+    }
+    .cta-custom-sub {
+      font-family: var(--font-mono); font-size: 14px;
+      color: var(--muted); line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    /* ── Footer ── */
+    .agents-footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .agents-footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-copy {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: .06em; color: var(--dim);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 960px) {
+      #hero { padding: 120px 24px 80px; }
+      .agents-cards { grid-template-columns: 1fr; }
+      .agent-card:last-child:nth-child(odd) { grid-column: auto; }
+      .hero-stats-row { gap: 24px; }
+    }
+    @media (max-width: 640px) {
+      .hero-stats-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .hero-stat-divider { display: none; }
+      .agent-card { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>
+      MEK<span>LAB</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/services.html">Services</a></li>
+      <li><a href="/agents.html" class="active">Agents</a></li>
+      <li><a href="/use-cases.html">Use Cases</a></li>
+      <li><a href="/blog.html">Resources</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="#cta" class="nav-cta">Book a Call</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="hero-inner">
+      <div class="hero-tag">// MEK LAB AGENTS</div>
+      <h1 class="hero-h1"><em>Five</em> agents. One studio.</h1>
+      <p class="hero-sub">Each agent is purpose-built, self-contained, and production-ready. Deploy one or deploy all — they're engineered to run independently or together.</p>
+      <div class="hero-stats-row">
+        <div class="hero-stat-item">
+          <div class="hero-stat-num"><span>5</span></div>
+          <div class="hero-stat-label">Agents Total</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num"><span>3</span> Live</div>
+          <div class="hero-stat-label">With landing pages</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTS GRID -->
+  <section id="agents-grid">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-num">01 — The Agents</div>
+        <h2 class="section-h2">Purpose-built.<br/><em>Production-ready.</em></h2>
+      </div>
+
+      <div class="agents-cards">
+
+        <!-- MekDocs -->
+        <div class="agent-card reveal reveal-delay-1"
+          style="
+            --accent-color: #00d4ff;
+            --accent-bg: rgba(0,212,255,0.06);
+            --accent-border: rgba(0,212,255,0.18);
+            --accent-glow: rgba(0,212,255,0.08);
+          ">
+          <div class="agent-card-top">
+            <div class="agent-badge-wrap">
+              <div class="agent-accent-dot"></div>
+              <div class="agent-badge-initials">MD</div>
+            </div>
+            <span class="agent-status-badge status-live">Live</span>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-name">MekDocs</div>
+            <p class="agent-desc">Autonomous document processing. PDF/invoice OCR, confidence scoring, anomaly detection.</p>
+            <div class="agent-stack">
+              <span class="stack-tag">Claude Vision</span>
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">SQLite</span>
+              <span class="stack-tag">Streamlit</span>
+            </div>
+          </div>
+          <div class="agent-card-footer">
+            <a href="/mekdocs.html" class="agent-link">
+              View Agent
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- MekDesk -->
+        <div class="agent-card reveal reveal-delay-2"
+          style="
+            --accent-color: #a78bfa;
+            --accent-bg: rgba(167,139,250,0.06);
+            --accent-border: rgba(167,139,250,0.18);
+            --accent-glow: rgba(167,139,250,0.08);
+          ">
+          <div class="agent-card-top">
+            <div class="agent-badge-wrap">
+              <div class="agent-accent-dot"></div>
+              <div class="agent-badge-initials">MK</div>
+            </div>
+            <span class="agent-status-badge status-live">Live</span>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-name">MekDesk</div>
+            <p class="agent-desc">Customer support agent with LangGraph, persistent memory, sentiment tracking, and smart escalation.</p>
+            <div class="agent-stack">
+              <span class="stack-tag">LangGraph</span>
+              <span class="stack-tag">ChromaDB</span>
+              <span class="stack-tag">SQLite</span>
+              <span class="stack-tag">Claude</span>
+              <span class="stack-tag">Streamlit</span>
+            </div>
+          </div>
+          <div class="agent-card-footer">
+            <a href="/mekdesk.html" class="agent-link">
+              View Agent
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- MekScout -->
+        <div class="agent-card reveal reveal-delay-3"
+          style="
+            --accent-color: #aaff00;
+            --accent-bg: rgba(170,255,0,0.06);
+            --accent-border: rgba(170,255,0,0.18);
+            --accent-glow: rgba(170,255,0,0.08);
+          ">
+          <div class="agent-card-top">
+            <div class="agent-badge-wrap">
+              <div class="agent-accent-dot"></div>
+              <div class="agent-badge-initials">MS</div>
+            </div>
+            <span class="agent-status-badge status-live">Live</span>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-name">MekScout</div>
+            <p class="agent-desc">Autonomous lead research and batch CRM enrichment. Confidence-scored CompanyProfiles at scale.</p>
+            <div class="agent-stack">
+              <span class="stack-tag">Claude</span>
+              <span class="stack-tag">Tavily</span>
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">SQLite</span>
+              <span class="stack-tag">Streamlit</span>
+            </div>
+          </div>
+          <div class="agent-card-footer">
+            <a href="/mekscout.html" class="agent-link">
+              View Agent
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- MekQuick -->
+        <div class="agent-card reveal reveal-delay-4"
+          style="
+            --accent-color: #f5a623;
+            --accent-bg: rgba(245,166,35,0.06);
+            --accent-border: rgba(245,166,35,0.18);
+            --accent-glow: rgba(245,166,35,0.08);
+          ">
+          <div class="agent-card-top">
+            <div class="agent-badge-wrap">
+              <div class="agent-accent-dot"></div>
+              <div class="agent-badge-initials">MQ</div>
+            </div>
+            <span class="agent-status-badge status-soon">Coming Soon</span>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-name">MekQuick</div>
+            <p class="agent-desc">QuickBooks automation for CPAs via Telegram, Slack, or Email. Multi-tenant, Stripe-ready.</p>
+            <div class="agent-stack">
+              <span class="stack-tag">QuickBooks API</span>
+              <span class="stack-tag">Telegram</span>
+              <span class="stack-tag">Slack</span>
+              <span class="stack-tag">Claude</span>
+              <span class="stack-tag">Railway</span>
+            </div>
+          </div>
+          <div class="agent-card-footer">
+            <span class="agent-link-disabled">Coming Soon</span>
+          </div>
+        </div>
+
+        <!-- MekOrchestrator -->
+        <div class="agent-card reveal reveal-delay-1"
+          style="
+            --accent-color: #f5a623;
+            --accent-bg: rgba(245,166,35,0.06);
+            --accent-border: rgba(245,166,35,0.18);
+            --accent-glow: rgba(245,166,35,0.08);
+          ">
+          <div class="agent-card-top">
+            <div class="agent-badge-wrap">
+              <div class="agent-accent-dot"></div>
+              <div class="agent-badge-initials">MO</div>
+            </div>
+            <span class="agent-status-badge status-soon">Coming Soon</span>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-name">MekOrchestrator</div>
+            <p class="agent-desc">Diamond-pattern multi-agent orchestrator. Parallel sub-agents, synthesis, built on Next.js + Supabase.</p>
+            <div class="agent-stack">
+              <span class="stack-tag">Next.js</span>
+              <span class="stack-tag">Supabase</span>
+              <span class="stack-tag">Claude Max</span>
+              <span class="stack-tag">TypeScript</span>
+            </div>
+          </div>
+          <div class="agent-card-footer">
+            <span class="agent-link-disabled">Coming Soon</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta-custom">
+    <div class="container">
+      <div class="cta-custom-inner reveal">
+        <div class="cta-custom-label">// Need something different?</div>
+        <h2 class="cta-custom-h2">Need a <em>custom agent?</em></h2>
+        <p class="cta-custom-sub">These are our showcase builds. Every client engagement starts with a brief — we scope, design, and deploy something built exactly for your workflow.</p>
+        <a href="#cta" class="btn-primary magnetic">Start a Project <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="agents-footer">
+    <div class="container">
+      <div class="agents-footer-inner">
+        <a href="/" class="nav-logo" style="display:inline-flex">
+          <div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>
+          MEK<span>LAB</span>
+        </a>
+        <span class="footer-copy">© 2026 MEK LAB · Switzerland · AI Automation</span>
+        <a href="/" class="footer-copy" style="color:var(--dim);text-decoration:none">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/mek.js"></script>
+</body>
+</html>

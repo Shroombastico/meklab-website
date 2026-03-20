@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MekDesk — AI Customer Support Agent | MEK LAB</title>
+  <meta name="description" content="LangGraph-powered customer support agent with persistent memory, live sentiment tracking, and smart human escalation. Deploy in an afternoon." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0a; --bg-2: #0f0f0f; --bg-3: #141414; --surface: #1a1a1a;
+      --border: rgba(255,255,255,.08); --white: #f5f5f0; --muted: #888; --dim: #444;
+      --accent: #a78bfa; --accent-dim: rgba(167,139,250,0.08); --accent-glow: rgba(167,139,250,0.35);
+      --green: #4ade80; --green-dim: rgba(74,222,128,.08);
+      --red: #f87171; --red-dim: rgba(248,113,113,.08);
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-serif: 'Instrument Serif', serif;
+      --ease: cubic-bezier(.16,1,.3,1);
+      --radius: 8px; --radius-lg: 16px;
+    }
+    ::selection { background: rgba(167,139,250,0.35); color: var(--white); }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-mono);
+      line-height: 1.6;
+      overflow-x: hidden;
+      cursor: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; }
+
+    /* ── Custom Cursor ── */
+    #cursor-dot {
+      position: fixed; top: 0; left: 0;
+      width: 6px; height: 6px;
+      background: var(--accent); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform .1s;
+    }
+    #cursor-ring {
+      position: fixed; top: 0; left: 0;
+      width: 32px; height: 32px;
+      border: 1px solid rgba(167,139,250,0.4);
+      border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform .18s var(--ease), width .18s, height .18s, border-color .18s;
+    }
+
+    /* ── Grid Background ── */
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* ── Animations ── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes orb-drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(40px,30px) scale(1.08); }
+    }
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .4; transform: scale(.7); }
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; } 50% { opacity: 0; }
+    }
+    @keyframes line-reveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scan-line {
+      0%   { left: -100%; }
+      100% { left: 100%; }
+    }
+    @keyframes sentiment-pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(248,113,113,.4); }
+      50%      { box-shadow: 0 0 0 6px rgba(248,113,113,0); }
+    }
+    @keyframes typing-cursor {
+      0%,100% { opacity: 1; } 50% { opacity: 0; }
+    }
+    @keyframes flow-pulse {
+      0%,100% { opacity: .4; } 50% { opacity: 1; }
+    }
+    @keyframes slide-in-right {
+      from { opacity: 0; transform: translateX(20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+
+    /* ── Utilities ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    .section-label {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: .16em; text-transform: uppercase; color: var(--accent);
+      display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    }
+    .section-label::before {
+      content: ''; width: 32px; height: 1px; background: var(--accent);
+    }
+    .section-title {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(32px, 4vw, 52px); letter-spacing: -.03em;
+      line-height: 1.05; margin-bottom: 20px;
+    }
+    .section-sub {
+      font-family: var(--font-mono); font-size: 14px;
+      color: var(--muted); line-height: 1.8; max-width: 560px;
+    }
+    .tag {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--dim); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 100px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+      letter-spacing: .04em; padding: 14px 28px; border-radius: var(--radius);
+      border: none; cursor: none; transition: all .25s var(--ease);
+      text-decoration: none;
+    }
+    .btn-accent {
+      background: var(--accent); color: #0a0a0a; font-weight: 700;
+    }
+    .btn-accent:hover { background: #c4b5fd; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(167,139,250,0.25); }
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: rgba(167,139,250,0.4); color: var(--accent); transform: translateY(-2px); }
+    .divider { height: 1px; background: var(--border); }
+
+    /* ──────────────────────────────────────
+       NAV
+    ────────────────────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 48px; height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(10,10,10,.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display); font-weight: 800;
+      font-size: 15px; letter-spacing: .02em;
+    }
+    .nav-logo-mark {
+      width: 28px; height: 28px; background: var(--accent);
+      border-radius: 6px; display: grid; place-items: center;
+    }
+    .nav-logo-mark svg { width: 16px; height: 16px; fill: #0a0a0a; }
+    .nav-product {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 24px; list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--muted); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+      letter-spacing: .06em; text-transform: uppercase;
+      color: #0a0a0a; background: var(--accent);
+      padding: 10px 20px; border-radius: var(--radius); text-decoration: none;
+      transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px var(--accent-glow); }
+
+    /* ──────────────────────────────────────
+       HERO
+    ────────────────────────────────────── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 120px 48px 80px;
+      position: relative; overflow: hidden; z-index: 1;
+    }
+    .hero-orb-1 {
+      position: absolute; width: 700px; height: 700px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      border-radius: 50%; filter: blur(120px); opacity: .15;
+      top: -200px; right: -100px; pointer-events: none;
+      animation: orb-drift 14s ease-in-out infinite alternate;
+    }
+    .hero-orb-2 {
+      position: absolute; width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--green) 0%, transparent 70%);
+      border-radius: 50%; filter: blur(120px); opacity: .08;
+      bottom: -100px; left: -100px; pointer-events: none;
+      animation: orb-drift 18s ease-in-out infinite alternate-reverse;
+    }
+    .hero-grid {
+      position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+      background: var(--accent-dim); border: 1px solid rgba(167,139,250,0.25);
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 36px;
+      opacity: 0; animation: fade-up .8s var(--ease) .2s forwards;
+    }
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px; background: var(--accent);
+      border-radius: 50%; animation: pulse-dot 2s ease-in-out infinite;
+    }
+    .hero-h1 {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(52px, 6.5vw, 96px); line-height: .92;
+      letter-spacing: -.04em; margin-bottom: 32px;
+    }
+    .hero-h1 .line { display: block; overflow: hidden; }
+    .hero-h1 .line-inner {
+      display: block; opacity: 0; transform: translateY(100%);
+      animation: line-reveal .9s var(--ease) forwards;
+    }
+    .hero-h1 .line:nth-child(1) .line-inner { animation-delay: .35s; }
+    .hero-h1 .line:nth-child(2) .line-inner { animation-delay: .5s; }
+    .hero-h1 .line:nth-child(3) .line-inner { animation-delay: .65s; }
+    .hero-h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--accent); }
+    .hero-sub {
+      font-family: var(--font-mono); font-size: 15px; color: var(--muted);
+      max-width: 500px; line-height: 1.8; margin-bottom: 48px;
+      opacity: 0; animation: fade-up .8s var(--ease) .9s forwards;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      opacity: 0; animation: fade-up .8s var(--ease) 1.05s forwards;
+    }
+    .hero-right { opacity: 0; animation: fade-up .9s var(--ease) .8s forwards; }
+
+    /* Chat Mockup */
+    .chat-mockup {
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: 0 40px 120px rgba(0,0,0,.6), 0 0 0 1px var(--border);
+    }
+    .chat-topbar {
+      background: var(--surface); padding: 14px 20px;
+      display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chat-dots { display: flex; gap: 6px; }
+    .chat-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .chat-dot-r { background: #ff5f57; }
+    .chat-dot-y { background: #febc2e; }
+    .chat-dot-g { background: #28c840; }
+    .chat-agent-info {
+      margin-left: 8px; display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+    }
+    .chat-agent-dot {
+      width: 6px; height: 6px; background: var(--green); border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+    .chat-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .chat-msg { display: flex; flex-direction: column; gap: 6px; max-width: 88%; }
+    .chat-msg.customer { align-self: flex-end; align-items: flex-end; }
+    .chat-msg.agent { align-self: flex-start; align-items: flex-start; }
+    .chat-bubble {
+      padding: 12px 16px; border-radius: 12px;
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.6;
+    }
+    .customer .chat-bubble { background: var(--surface); color: var(--white); border-radius: 12px 12px 2px 12px; }
+    .agent .chat-bubble { background: var(--accent-dim); border: 1px solid rgba(167,139,250,0.2); color: var(--white); border-radius: 12px 12px 12px 2px; }
+    .sentiment-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em;
+      padding: 3px 8px; border-radius: 100px;
+      text-transform: uppercase; font-weight: 500;
+    }
+    .sentiment-hostile { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,113,113,.25); animation: sentiment-pulse 2s infinite; }
+    .sentiment-neutral { background: rgba(255,255,255,.04); color: var(--muted); border: 1px solid var(--border); }
+    .chat-system {
+      background: rgba(248,113,113,.06); border: 1px solid rgba(248,113,113,.2);
+      border-radius: var(--radius); padding: 10px 14px;
+      font-family: var(--font-mono); font-size: 11px; color: var(--red);
+      display: flex; align-items: center; gap: 8px; margin: 4px 0;
+    }
+    .chat-meta { font-family: var(--font-mono); font-size: 10px; color: var(--dim); }
+
+    /* ──────────────────────────────────────
+       HOW IT WORKS
+    ────────────────────────────────────── */
+    #how { padding: 120px 0; background: var(--bg-2); border-top: 1px solid var(--border); }
+    .steps-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      overflow: hidden; margin-top: 72px;
+    }
+    .step-card {
+      background: var(--bg); padding: 48px 40px;
+      position: relative; overflow: hidden;
+      transition: background .3s var(--ease);
+    }
+    .step-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--accent-dim) 0%, transparent 60%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .step-card:hover { background: var(--bg-3); }
+    .step-card:hover::before { opacity: 1; }
+    .step-num-large {
+      font-family: var(--font-display); font-size: 72px; font-weight: 800;
+      color: var(--border); line-height: 1; margin-bottom: 28px;
+      position: relative; z-index: 1;
+      transition: color .3s;
+    }
+    .step-card:hover .step-num-large { color: rgba(167,139,250,0.15); }
+    .step-icon {
+      width: 44px; height: 44px; background: var(--accent-dim);
+      border: 1px solid rgba(167,139,250,0.2); border-radius: var(--radius);
+      display: grid; place-items: center; margin-bottom: 24px;
+      position: relative; z-index: 1;
+      transition: transform .3s var(--ease), background .3s;
+    }
+    .step-card:hover .step-icon { transform: scale(1.1) rotate(-3deg); background: var(--accent); }
+    .step-icon svg { width: 20px; height: 20px; fill: var(--accent); transition: fill .3s; }
+    .step-card:hover .step-icon svg { fill: #0a0a0a; }
+    .step-title {
+      font-family: var(--font-display); font-size: 18px; font-weight: 700;
+      letter-spacing: -.02em; margin-bottom: 12px; position: relative; z-index: 1;
+    }
+    .step-desc {
+      font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+      line-height: 1.7; position: relative; z-index: 1;
+    }
+
+    /* ──────────────────────────────────────
+       LANGGRAPH PIPELINE
+    ────────────────────────────────────── */
+    #pipeline { padding: 120px 0; background: var(--bg); border-top: 1px solid var(--border); }
+    .pipeline-wrapper { margin-top: 64px; }
+    .pipeline-flow {
+      display: flex; align-items: center; gap: 0;
+      overflow-x: auto; padding-bottom: 8px;
+      scrollbar-width: thin; scrollbar-color: var(--surface) transparent;
+    }
+    .pipeline-flow::-webkit-scrollbar { height: 4px; }
+    .pipeline-flow::-webkit-scrollbar-track { background: transparent; }
+    .pipeline-flow::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 2px; }
+    .pipeline-node {
+      flex-shrink: 0; background: var(--bg-2);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px 20px; min-width: 148px;
+      position: relative; transition: border-color .3s, background .3s;
+      cursor: none;
+    }
+    .pipeline-node:hover { border-color: rgba(167,139,250,0.3); background: var(--bg-3); }
+    .pipeline-node.accent-node {
+      border-color: rgba(167,139,250,0.3); background: var(--accent-dim);
+    }
+    .pipeline-node.accent-node:hover { border-color: var(--accent); background: rgba(167,139,250,0.12); }
+    .node-index {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--dim); margin-bottom: 8px;
+    }
+    .accent-node .node-index { color: var(--accent); opacity: .7; }
+    .node-name {
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+      color: var(--white); margin-bottom: 6px; white-space: nowrap;
+    }
+    .accent-node .node-name { color: var(--accent); }
+    .node-desc {
+      font-family: var(--font-mono); font-size: 10px; color: var(--dim); line-height: 1.5;
+    }
+    .pipeline-arrow {
+      flex-shrink: 0; display: flex; align-items: center; padding: 0 4px;
+      color: var(--dim); font-size: 14px; animation: flow-pulse 2s infinite;
+    }
+    .pipeline-arrow svg { width: 24px; height: 12px; fill: none; stroke: var(--dim); stroke-width: 1.5; }
+    .pipeline-arrow.accent-arrow svg { stroke: var(--accent); animation: flow-pulse 1.5s infinite; }
+
+    .pipeline-branch {
+      margin-top: 24px; display: flex; align-items: flex-start; gap: 0;
+      padding-left: calc(148px * 6 + 32px * 6 + 8px);
+    }
+    .branch-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .branch-label::before { content: '↳'; font-size: 12px; }
+    .branch-node {
+      background: rgba(167,139,250,0.06); border: 1px solid rgba(167,139,250,0.3);
+      border-radius: var(--radius); padding: 16px 20px; min-width: 160px;
+      position: relative;
+    }
+    .branch-node::before {
+      content: ''; position: absolute; top: -24px; left: 24px;
+      width: 1px; height: 24px; background: rgba(167,139,250,0.3);
+    }
+
+    /* ──────────────────────────────────────
+       FEATURES GRID
+    ────────────────────────────────────── */
+    #features { padding: 120px 0; background: var(--bg-2); border-top: 1px solid var(--border); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      overflow: hidden; margin-top: 72px;
+    }
+    .feature-card {
+      background: var(--bg); padding: 40px;
+      position: relative; overflow: hidden;
+      transition: background .3s var(--ease);
+    }
+    .feature-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      transform: scaleX(0); transition: transform .4s var(--ease);
+    }
+    .feature-card:hover { background: var(--bg-3); }
+    .feature-card:hover::after { transform: scaleX(1); }
+    .feature-icon {
+      width: 44px; height: 44px; background: var(--accent-dim);
+      border: 1px solid rgba(167,139,250,0.2); border-radius: var(--radius);
+      display: grid; place-items: center; margin-bottom: 24px;
+      transition: transform .3s var(--ease), background .3s;
+    }
+    .feature-card:hover .feature-icon { transform: scale(1.1) rotate(-3deg); background: var(--accent); }
+    .feature-icon svg { width: 20px; height: 20px; fill: var(--accent); transition: fill .3s; }
+    .feature-card:hover .feature-icon svg { fill: #0a0a0a; }
+    .feature-title {
+      font-family: var(--font-display); font-size: 16px; font-weight: 700;
+      letter-spacing: -.02em; margin-bottom: 12px;
+    }
+    .feature-desc {
+      font-family: var(--font-mono); font-size: 13px; color: var(--muted); line-height: 1.7;
+    }
+
+    /* ──────────────────────────────────────
+       LIVE UI MOCKUP
+    ────────────────────────────────────── */
+    #ui-demo { padding: 120px 0; background: var(--bg); border-top: 1px solid var(--border); }
+    .demo-wrapper {
+      margin-top: 64px; background: var(--bg-2);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 40px 120px rgba(0,0,0,.5);
+    }
+    .demo-topbar {
+      background: var(--surface); padding: 14px 20px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .demo-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .demo-dot:nth-child(1) { background: #ff5f57; }
+    .demo-dot:nth-child(2) { background: #febc2e; }
+    .demo-dot:nth-child(3) { background: #28c840; }
+    .demo-title {
+      margin-left: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--dim);
+    }
+    .demo-body { display: grid; grid-template-columns: 1fr 300px; min-height: 520px; }
+    .demo-chat { border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+    .demo-chat-header {
+      padding: 16px 24px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .demo-session {
+      font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+    }
+    .demo-session strong { color: var(--white); }
+    .demo-escalation-badge {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--red-dim); border: 1px solid rgba(248,113,113,.25);
+      border-radius: 100px; padding: 4px 12px;
+      font-family: var(--font-mono); font-size: 10px; color: var(--red);
+      letter-spacing: .06em; text-transform: uppercase;
+      animation: sentiment-pulse 2s infinite;
+    }
+    .demo-messages { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+    .demo-msg { display: flex; gap: 10px; align-items: flex-start; }
+    .demo-msg.customer-msg { flex-direction: row-reverse; }
+    .demo-avatar {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 10px; font-weight: 700;
+    }
+    .avatar-customer { background: var(--surface); color: var(--muted); }
+    .avatar-agent { background: var(--accent-dim); border: 1px solid rgba(167,139,250,0.2); color: var(--accent); }
+    .demo-bubble {
+      max-width: 72%; padding: 10px 14px; border-radius: 10px;
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.6;
+    }
+    .customer-msg .demo-bubble {
+      background: var(--surface); color: var(--white);
+      border-radius: 10px 10px 2px 10px;
+    }
+    .agent-msg .demo-bubble {
+      background: var(--accent-dim); border: 1px solid rgba(167,139,250,0.15); color: var(--white);
+      border-radius: 10px 10px 10px 2px;
+    }
+    .demo-sent-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; color: var(--dim); margin-top: 4px;
+      font-family: var(--font-mono);
+    }
+    .sent-hostile { color: var(--red); }
+    .sent-neutral { color: var(--muted); }
+    .sent-positive { color: var(--green); }
+    .demo-system-msg {
+      background: rgba(248,113,113,.06); border: 1px solid rgba(248,113,113,.2);
+      border-radius: var(--radius); padding: 10px 14px;
+      font-family: var(--font-mono); font-size: 11px; color: var(--red);
+      display: flex; align-items: center; gap: 8px;
+      align-self: center; width: 100%;
+    }
+    .demo-sidebar { display: flex; flex-direction: column; }
+    .sidebar-section { padding: 20px; border-bottom: 1px solid var(--border); }
+    .sidebar-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--dim); margin-bottom: 14px;
+    }
+    .sidebar-stat { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .stat-key { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .stat-val { font-family: var(--font-mono); font-size: 11px; color: var(--white); font-weight: 500; }
+    .stat-val.red { color: var(--red); }
+    .stat-val.green { color: var(--green); }
+    .stat-val.accent { color: var(--accent); }
+    .sentiment-bar {
+      height: 4px; background: var(--surface); border-radius: 2px; margin-bottom: 12px; overflow: hidden;
+    }
+    .sentiment-fill { height: 100%; border-radius: 2px; background: var(--red); width: 70%; }
+    .briefing-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; font-family: var(--font-mono); font-size: 11px; line-height: 1.7;
+    }
+    .briefing-line { margin-bottom: 6px; }
+    .briefing-line .bl-key { color: var(--dim); }
+    .briefing-line .bl-val { color: var(--white); }
+    .briefing-line .bl-val.accent { color: var(--accent); }
+    .briefing-line .bl-val.red { color: var(--red); }
+    .briefing-divider { height: 1px; background: var(--border); margin: 10px 0; }
+    .briefing-summary {
+      font-family: var(--font-mono); font-size: 11px; color: var(--muted); line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* ──────────────────────────────────────
+       PRICING / CTA
+    ────────────────────────────────────── */
+    #cta { padding: 160px 0; background: var(--bg-2); border-top: 1px solid var(--border); position: relative; overflow: hidden; }
+    .cta-orb {
+      position: absolute; width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      border-radius: 50%; filter: blur(150px); opacity: .1;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .cta-inner { text-align: center; position: relative; z-index: 2; }
+    .cta-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 24px;
+    }
+    .cta-h2 {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(36px, 5vw, 72px); letter-spacing: -.04em;
+      line-height: 1.0; margin-bottom: 24px;
+    }
+    .cta-sub {
+      font-family: var(--font-mono); font-size: 14px; color: var(--muted);
+      line-height: 1.8; max-width: 520px; margin: 0 auto 48px;
+    }
+    .cta-form {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .cta-input {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--white); font-family: var(--font-mono); font-size: 13px;
+      padding: 14px 20px; border-radius: var(--radius); outline: none;
+      width: 300px; transition: border-color .2s;
+    }
+    .cta-input::placeholder { color: var(--dim); }
+    .cta-input:focus { border-color: rgba(167,139,250,0.4); }
+    .cta-trust {
+      font-family: var(--font-mono); font-size: 12px; color: var(--dim);
+      display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+    }
+    .trust-dot { width: 3px; height: 3px; background: var(--dim); border-radius: 50%; }
+    .cta-success {
+      display: none; background: var(--green-dim); border: 1px solid rgba(74,222,128,.25);
+      border-radius: var(--radius); padding: 16px 28px;
+      font-family: var(--font-mono); font-size: 13px; color: var(--green);
+      display: none; align-items: center; gap: 10px; justify-content: center;
+      margin-top: 16px;
+    }
+
+    /* ──────────────────────────────────────
+       FOOTER
+    ────────────────────────────────────── */
+    #footer { padding: 48px 0; border-top: 1px solid var(--border); background: var(--bg); }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display); font-weight: 800;
+      font-size: 14px; letter-spacing: .02em; color: var(--muted);
+    }
+    .footer-logo-mark {
+      width: 24px; height: 24px; background: var(--surface);
+      border-radius: 5px; display: grid; place-items: center;
+    }
+    .footer-logo-mark svg { width: 14px; height: 14px; fill: var(--muted); }
+    .footer-links { display: flex; align-items: center; gap: 28px; }
+    .footer-link {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--dim); transition: color .2s;
+    }
+    .footer-link:hover { color: var(--white); }
+    .footer-copy { font-family: var(--font-mono); font-size: 11px; color: var(--dim); }
+
+    /* ──────────────────────────────────────
+       RESPONSIVE
+    ────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .container { padding: 0 24px; }
+      #hero { padding: 120px 24px 80px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-right { display: none; }
+      .steps-row { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .demo-body { grid-template-columns: 1fr; }
+      .demo-sidebar { display: none; }
+      #nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .pipeline-branch { padding-left: 0; margin-top: 16px; }
+    }
+    @media (max-width: 640px) {
+      .section-title { font-size: 28px; }
+      .cta-form { flex-direction: column; align-items: center; }
+      .cta-input { width: 100%; max-width: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- ── NAV ── -->
+  <nav id="nav">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>
+      MEK<span>LAB</span>
+    </a>
+    <div class="nav-product">/ <span style="color:#a78bfa">MekDesk</span></div>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/agents.html">All Agents</a></li>
+      <li><a href="https://github.com/Shroombastico/MekDesk" target="_blank">GitHub</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Deploy MekDesk</a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-orb-1"></div>
+    <div class="hero-orb-2"></div>
+    <div class="hero-grid container" style="max-width:1200px;margin:0 auto;width:100%;">
+      <div class="hero-left">
+        <div class="hero-badge">LangGraph · Customer Support AI</div>
+        <h1 class="hero-h1">
+          <span class="line"><span class="line-inner">Support that</span></span>
+          <span class="line"><span class="line-inner"><em>actually</em></span></span>
+          <span class="line"><span class="line-inner">understands.</span></span>
+        </h1>
+        <p class="hero-sub">LangGraph-powered support agent with real memory, live sentiment tracking, and human escalation that actually works. Drop it into your stack in an afternoon.</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-accent">Deploy MekDesk — Free</a>
+          <a href="#ui-demo" class="btn btn-ghost">See It In Action →</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="chat-mockup">
+          <div class="chat-topbar">
+            <div class="chat-dots">
+              <div class="chat-dot chat-dot-r"></div>
+              <div class="chat-dot chat-dot-y"></div>
+              <div class="chat-dot chat-dot-g"></div>
+            </div>
+            <div class="chat-agent-info">
+              <div class="chat-agent-dot"></div>
+              MekDesk — Session #47
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="chat-msg customer">
+              <div class="chat-bubble">I've been trying to get a refund for 3 weeks! This is absolutely ridiculous.</div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="chat-meta">2:14 PM</span>
+                <span class="sentiment-badge sentiment-hostile">🔴 Hostile</span>
+              </div>
+            </div>
+
+            <div class="chat-msg agent">
+              <div class="chat-bubble">I completely understand your frustration, and I'm going to fix this right now. Let me pull up your order and escalate this immediately...</div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="chat-meta">MekDesk · 2:14 PM</span>
+              </div>
+            </div>
+
+            <div class="chat-system">
+              ⚠️ Escalating to human agent — briefing generated
+            </div>
+
+            <div style="background:var(--accent-dim);border:1px solid rgba(167,139,250,0.2);border-radius:var(--radius);padding:12px 16px;font-family:var(--font-mono);font-size:11px;line-height:1.6;">
+              <div style="color:var(--accent);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">📋 Handoff Briefing</div>
+              <div style="color:var(--muted);"><span style="color:var(--dim);">Issue:</span> Refund pending 3 weeks</div>
+              <div style="color:var(--muted);"><span style="color:var(--dim);">Sentiment:</span> <span style="color:var(--red);">Hostile (↑ escalating)</span></div>
+              <div style="color:var(--muted);"><span style="color:var(--dim);">Action:</span> Immediate priority resolution</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section id="how">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">How It Works</div>
+        <h2 class="section-title">Three steps.<br/>One seamless loop.</h2>
+        <p class="section-sub">From first message to perfect resolution — or perfect handoff. Every time.</p>
+      </div>
+
+      <div class="steps-row">
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-num-large">01</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+          </div>
+          <div class="step-title">Customer sends a message</div>
+          <p class="step-desc">MekDesk classifies intent and reads emotional tone instantly — routing the conversation before a human even sees it. No delay, no triage queue.</p>
+        </div>
+
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-num-large">02</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93s3.06-7.44 7-7.93v15.86zm2-15.86c1.03.13 2 .45 2.87.93H13v-.93zM13 7h5.24c.25.31.48.65.68 1H13V7zm0 3h6.74c.08.33.15.66.19 1H13v-1zm0 9.93V19h2.87c-.87.48-1.84.8-2.87.93zM18.24 17H13v-1h5.92c-.2.35-.43.69-.68 1zm1.5-3H13v-1h6.93c-.04.34-.11.67-.19 1z"/></svg>
+          </div>
+          <div class="step-title">Claude searches your KB + memory</div>
+          <p class="step-desc">Retrieves relevant docs from ChromaDB and pulls full conversation history from SQLite. Your agent knows this customer's entire journey — not just today's message.</p>
+        </div>
+
+        <div class="step-card reveal reveal-delay-3">
+          <div class="step-num-large">03</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12V11c0 4.52-3.08 8.74-7 9.93-3.92-1.19-7-5.41-7-9.93V6.3l7-3.12zM10.5 14.5l-2-2-1.5 1.5 3.5 3.5 7-7-1.5-1.5z"/></svg>
+          </div>
+          <div class="step-title">Smart response or smart handoff</div>
+          <p class="step-desc">Either answers accurately from your KB, or escalates with a pre-written briefing — full history, issue summary, recommended action — so your human agent hits the ground running.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LANGGRAPH PIPELINE ── -->
+  <section id="pipeline">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">The Architecture</div>
+        <h2 class="section-title">The LangGraph Pipeline</h2>
+        <p class="section-sub">Seven nodes. One stateful graph. Every message traverses a deterministic flow — with intelligent branching when escalation is warranted.</p>
+      </div>
+
+      <div class="pipeline-wrapper">
+        <div class="pipeline-flow reveal reveal-delay-1">
+          <!-- Node 1 -->
+          <div class="pipeline-node">
+            <div class="node-index">01</div>
+            <div class="node-name">classify_intent</div>
+            <div class="node-desc">Route by topic &amp; urgency</div>
+          </div>
+
+          <div class="pipeline-arrow">
+            <svg viewBox="0 0 24 12"><path d="M0 6h20M14 1l6 5-6 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <!-- Node 2 -->
+          <div class="pipeline-node">
+            <div class="node-index">02</div>
+            <div class="node-name">sentiment_check</div>
+            <div class="node-desc">Score tone, track trend</div>
+          </div>
+
+          <div class="pipeline-arrow">
+            <svg viewBox="0 0 24 12"><path d="M0 6h20M14 1l6 5-6 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <!-- Node 3 -->
+          <div class="pipeline-node">
+            <div class="node-index">03</div>
+            <div class="node-name">retrieve_context</div>
+            <div class="node-desc">ChromaDB + SQLite history</div>
+          </div>
+
+          <div class="pipeline-arrow">
+            <svg viewBox="0 0 24 12"><path d="M0 6h20M14 1l6 5-6 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <!-- Node 4 -->
+          <div class="pipeline-node">
+            <div class="node-index">04</div>
+            <div class="node-name">generate_response</div>
+            <div class="node-desc">Claude crafts the reply</div>
+          </div>
+
+          <div class="pipeline-arrow">
+            <svg viewBox="0 0 24 12"><path d="M0 6h20M14 1l6 5-6 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <!-- Node 5 -->
+          <div class="pipeline-node">
+            <div class="node-index">05</div>
+            <div class="node-name">update_memory</div>
+            <div class="node-desc">Persist to SQLite</div>
+          </div>
+
+          <div class="pipeline-arrow">
+            <svg viewBox="0 0 24 12"><path d="M0 6h20M14 1l6 5-6 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <!-- Node 6 -->
+          <div class="pipeline-node accent-node">
+            <div class="node-index">06</div>
+            <div class="node-name">escalation_check</div>
+            <div class="node-desc">4 triggers evaluated</div>
+          </div>
+
+          <div class="pipeline-arrow accent-arrow">
+            <svg viewBox="0 0 24 12"><path d="M0 6h20M14 1l6 5-6 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <!-- Node 7 -->
+          <div class="pipeline-node accent-node">
+            <div class="node-index">07</div>
+            <div class="node-name">generate_handoff</div>
+            <div class="node-desc">Claude writes the briefing</div>
+          </div>
+        </div>
+
+        <!-- Branch explanation -->
+        <div class="reveal reveal-delay-2" style="margin-top:32px;display:flex;gap:24px;flex-wrap:wrap;">
+          <div style="background:var(--accent-dim);border:1px solid rgba(167,139,250,0.2);border-radius:var(--radius);padding:16px 20px;flex:1;min-width:200px;">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">↳ Escalation Triggers</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--muted);line-height:1.7;">
+              Consecutive negative sentiment<br/>
+              Repeated unanswered question<br/>
+              Explicit escalation request<br/>
+              Detected hostile tone
+            </div>
+          </div>
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;flex:1;min-width:200px;">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;">→ Standard Path</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--muted);line-height:1.7;">
+              No triggers met → response delivered<br/>
+              Memory updated<br/>
+              Session continues normally<br/>
+              Node 07 skipped entirely
+            </div>
+          </div>
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;flex:1;min-width:200px;">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;">Built With</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--muted);line-height:1.7;">
+              LangGraph · ChromaDB<br/>
+              SQLite · Anthropic Claude<br/>
+              Streamlit UI<br/>
+              Python 3.11+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES GRID ── -->
+  <section id="features">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">What's Inside</div>
+        <h2 class="section-title">Everything you need.<br/>Nothing you don't.</h2>
+        <p class="section-sub">Every feature is designed to make your support operation faster, smarter, and more human — even when the agent isn't.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1C5.9 1 1 5.9 1 12s4.9 11 11 11 11-4.9 11-11S18.1 1 12 1zm0 20c-5 0-9-4-9-9s4-9 9-9 9 4 9 9-4 9-9 9zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V8z"/></svg>
+          </div>
+          <div class="feature-title">Persistent Memory</div>
+          <p class="feature-desc">SQLite-backed conversation history. Every message, every session, every resolution — remembered and indexed. Full context on every interaction, always.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+          </div>
+          <div class="feature-title">Live Sentiment Tracking</div>
+          <p class="feature-desc">Every message scored in real time. Trends tracked across the session. Color-coded in the UI so you can see frustration building before it boils over.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <div class="feature-title">Smart Escalation</div>
+          <p class="feature-desc">Four configurable triggers: consecutive negative sentiment, repeated questions, explicit request, hostile tone. Each threshold is tunable to your business.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15h8v2H8zm0-4h8v2H8z"/></svg>
+          </div>
+          <div class="feature-title">Human Handoff Briefing</div>
+          <p class="feature-desc">When escalating, Claude writes the briefing: full history, issue summary, sentiment trajectory, and recommended next action. Your human agent is never starting cold.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          </div>
+          <div class="feature-title">KB Presets</div>
+          <p class="feature-desc">eCommerce and SaaS knowledge bases included out of the box. Swap in your own markdown files in minutes. ChromaDB handles the vector indexing automatically.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          </div>
+          <div class="feature-title">Dual Auth</div>
+          <p class="feature-desc">API key or Claude Max — choose your cost model. Both fully supported. Self-hosted means you control the spend, the data, and the deployment environment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LIVE UI MOCKUP ── -->
+  <section id="ui-demo">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">Live Demo</div>
+        <h2 class="section-title">See the full interface.</h2>
+        <p class="section-sub">Real-time chat, sentiment monitoring, and the escalation briefing panel — all in one Streamlit UI you deploy yourself.</p>
+      </div>
+
+      <div class="demo-wrapper reveal reveal-delay-1">
+        <div class="demo-topbar">
+          <div class="demo-dot"></div>
+          <div class="demo-dot"></div>
+          <div class="demo-dot"></div>
+          <div class="demo-title">MekDesk — Support Console · localhost:8501</div>
+        </div>
+
+        <div class="demo-body">
+          <!-- Chat Column -->
+          <div class="demo-chat">
+            <div class="demo-chat-header">
+              <div class="demo-session">
+                Session <strong>#3</strong> &nbsp;·&nbsp; <strong>12</strong> messages &nbsp;·&nbsp; Customer: <strong>Alex R.</strong>
+              </div>
+              <div class="demo-escalation-badge">
+                ⚠ Escalation Triggered
+              </div>
+            </div>
+
+            <div class="demo-messages">
+              <!-- Message 1 -->
+              <div class="demo-msg customer-msg">
+                <div class="avatar-customer demo-avatar">AR</div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                  <div class="demo-bubble customer-msg" style="background:var(--surface);border-radius:10px 10px 2px 10px;">
+                    Hi, I ordered 2 weeks ago and still nothing. Order #88432.
+                  </div>
+                  <div class="demo-sent-badge sent-neutral">● Neutral · 2:08 PM</div>
+                </div>
+              </div>
+
+              <!-- Message 2 - Agent -->
+              <div class="demo-msg agent-msg">
+                <div class="avatar-agent demo-avatar">MD</div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <div class="demo-bubble agent-msg">
+                    I found your order #88432 — it was dispatched on the 14th via DHL. Tracking shows it's at the regional hub. Expected delivery is tomorrow. Would you like the tracking link?
+                  </div>
+                  <div class="demo-sent-badge">MekDesk · 2:08 PM</div>
+                </div>
+              </div>
+
+              <!-- Message 3 -->
+              <div class="demo-msg customer-msg">
+                <div class="avatar-customer demo-avatar">AR</div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                  <div class="demo-bubble customer-msg" style="background:var(--surface);border-radius:10px 10px 2px 10px;">
+                    I've heard that before! It's been "in transit" for 5 days. I want a full refund RIGHT NOW. This is unacceptable.
+                  </div>
+                  <div class="demo-sent-badge sent-hostile">● Hostile · 2:11 PM</div>
+                </div>
+              </div>
+
+              <!-- Message 4 - Agent -->
+              <div class="demo-msg agent-msg">
+                <div class="avatar-agent demo-avatar">MD</div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <div class="demo-bubble agent-msg">
+                    I completely understand — that's genuinely frustrating and you deserve a real answer. I'm flagging this for immediate review and connecting you with a specialist who can authorize the refund directly.
+                  </div>
+                  <div class="demo-sent-badge">MekDesk · 2:11 PM</div>
+                </div>
+              </div>
+
+              <!-- System message -->
+              <div class="demo-system-msg">
+                ⚠️ Escalation triggered: hostile tone + repeated unresolved issue → human handoff initiated
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="demo-sidebar">
+            <div class="sidebar-section">
+              <div class="sidebar-label">Session Stats</div>
+              <div class="sidebar-stat"><span class="stat-key">Session</span><span class="stat-val">#3</span></div>
+              <div class="sidebar-stat"><span class="stat-key">Messages</span><span class="stat-val">12</span></div>
+              <div class="sidebar-stat"><span class="stat-key">Avg Sentiment</span><span class="stat-val red">Negative</span></div>
+              <div class="sidebar-stat"><span class="stat-key">Escalation</span><span class="stat-val red">Triggered</span></div>
+              <div class="sidebar-stat"><span class="stat-key">KB Hits</span><span class="stat-val green">4</span></div>
+              <div class="sidebar-label" style="margin-top:16px;">Sentiment Trend</div>
+              <div class="sentiment-bar"><div class="sentiment-fill"></div></div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--dim);">
+                <span>Positive</span><span style="color:var(--red);">Hostile</span>
+              </div>
+            </div>
+
+            <div class="sidebar-section" style="flex:1;">
+              <div class="sidebar-label">Handoff Briefing</div>
+              <div class="briefing-box">
+                <div class="briefing-line">
+                  <span class="bl-key">Customer: </span>
+                  <span class="bl-val">Alex R.</span>
+                </div>
+                <div class="briefing-line">
+                  <span class="bl-key">Order: </span>
+                  <span class="bl-val accent">#88432</span>
+                </div>
+                <div class="briefing-line">
+                  <span class="bl-key">Tone: </span>
+                  <span class="bl-val red">Hostile (↑)</span>
+                </div>
+                <div class="briefing-divider"></div>
+                <div class="briefing-summary">
+                  Customer reports 2-week delivery delay. DHL tracking shows 5-day transit stall. Customer is demanding immediate refund. Previous responses acknowledged delay but did not resolve. Recommend: authorize refund or provide direct carrier contact.
+                </div>
+                <div class="briefing-divider"></div>
+                <div class="briefing-line">
+                  <span class="bl-key">Action: </span>
+                  <span class="bl-val accent">Authorize refund</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING / CTA ── -->
+  <section id="cta">
+    <div class="cta-orb"></div>
+    <div class="container">
+      <div class="cta-inner">
+        <div class="reveal">
+          <div class="cta-eyebrow">Pricing</div>
+          <h2 class="cta-h2">One deployment.<br/>Infinite conversations.</h2>
+          <p class="cta-sub">Self-hosted. No per-message pricing. No SaaS subscription fees. No vendor lock-in. Deploy once, run forever — on your infrastructure, with your data.</p>
+        </div>
+
+        <div class="reveal reveal-delay-1" style="margin-bottom:48px;">
+          <div style="display:inline-flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 32px;margin-bottom:32px;">
+            <div style="text-align:center;padding:0 20px;border-right:1px solid var(--border);">
+              <div style="font-family:var(--font-display);font-size:36px;font-weight:800;color:var(--accent);">$0</div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:4px;">per message</div>
+            </div>
+            <div style="text-align:center;padding:0 20px;border-right:1px solid var(--border);">
+              <div style="font-family:var(--font-display);font-size:36px;font-weight:800;color:var(--white);">∞</div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:4px;">conversations</div>
+            </div>
+            <div style="text-align:center;padding:0 20px;">
+              <div style="font-family:var(--font-display);font-size:36px;font-weight:800;color:var(--green);">1</div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:4px;">afternoon to deploy</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <form class="cta-form" id="cta-form" onsubmit="handleSubmit(event)">
+            <input type="email" class="cta-input" placeholder="your@email.com" required />
+            <button type="submit" class="btn btn-accent">Request Access →</button>
+          </form>
+          <div class="cta-success" id="cta-success">
+            ✓ You're on the list — we'll be in touch shortly.
+          </div>
+          <div class="cta-trust">
+            <span>No credit card required</span>
+            <div class="trust-dot"></div>
+            <span>Yours to own</span>
+            <div class="trust-dot"></div>
+            <span>Deployed in hours</span>
+            <div class="trust-dot"></div>
+            <span>MIT Licensed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="/" class="footer-logo">
+          <div class="footer-logo-mark">
+            <svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg>
+          </div>
+          MEK LAB
+        </a>
+        <div class="footer-links">
+          <a href="https://meklab.ai" class="footer-link">meklab.ai</a>
+          <a href="#" class="footer-link">GitHub</a>
+          <a href="/" class="footer-link">← Back to MEK LAB</a>
+        </div>
+        <div class="footer-copy">© 2026 MEK LAB. MekDesk is open source.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Custom Cursor ──
+    const dot = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    });
+
+    function animateCursor() {
+      rx += (mx - rx) * 0.14;
+      ry += (my - ry) * 0.14;
+      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.querySelectorAll('a, button, .feature-card, .step-card, .pipeline-node, .service-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.style.width = '48px';
+        ring.style.height = '48px';
+        ring.style.borderColor = 'rgba(167,139,250,0.6)';
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.style.width = '32px';
+        ring.style.height = '32px';
+        ring.style.borderColor = 'rgba(167,139,250,0.4)';
+      });
+    });
+
+    // ── Scroll Reveal (Intersection Observer) ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Nav scroll state ──
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        nav.style.borderBottomColor = 'rgba(255,255,255,.08)';
+      } else {
+        nav.style.borderBottomColor = 'rgba(255,255,255,.04)';
+      }
+    });
+
+    // ── Form submit ──
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('cta-form');
+      const success = document.getElementById('cta-success');
+      form.style.display = 'none';
+      success.style.display = 'flex';
+    }
+
+    // ── Animate sentiment bar on scroll ──
+    const sentimentFill = document.querySelector('.sentiment-fill');
+    if (sentimentFill) {
+      const sentimentObserver = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+          sentimentFill.style.transition = 'width 1.2s cubic-bezier(.16,1,.3,1)';
+          sentimentFill.style.width = '70%';
+          sentimentObserver.disconnect();
+        }
+      }, { threshold: 0.5 });
+      if (sentimentFill.parentElement) sentimentObserver.observe(sentimentFill.parentElement);
+    }
+
+    // ── Stagger children on scroll ──
+    document.querySelectorAll('.features-grid, .steps-row').forEach(grid => {
+      const children = grid.querySelectorAll('.feature-card, .step-card');
+      const gridObserver = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+          children.forEach((child, i) => {
+            setTimeout(() => child.classList.add('visible'), i * 100);
+          });
+          gridObserver.disconnect();
+        }
+      }, { threshold: 0.1 });
+      gridObserver.observe(grid);
+    });
+
+    // ── Pipeline node stagger ──
+    const pipelineNodes = document.querySelectorAll('.pipeline-node');
+    const pipelineObserver = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        pipelineNodes.forEach((node, i) => {
+          node.style.opacity = '0';
+          node.style.transform = 'translateY(16px)';
+          node.style.transition = `opacity .5s var(--ease) ${i * 80}ms, transform .5s var(--ease) ${i * 80}ms`;
+          setTimeout(() => {
+            node.style.opacity = '1';
+            node.style.transform = 'translateY(0)';
+          }, i * 80 + 50);
+        });
+        pipelineObserver.disconnect();
+      }
+    }, { threshold: 0.2 });
+    if (pipelineNodes.length) pipelineObserver.observe(pipelineNodes[0].parentElement);
+  </script>
+  <script>
+    /* Patch canvas stroke/fill to swap amber → violet for particles */
+    (function() {
+      const proto = CanvasRenderingContext2D.prototype;
+      const _fill = Object.getOwnPropertyDescriptor(proto, 'fillStyle');
+      const _stroke = Object.getOwnPropertyDescriptor(proto, 'strokeStyle');
+      const FROM = '#f5a623', TO = '#a78bfa';
+      Object.defineProperty(proto, 'fillStyle', { set(v) { _fill.set.call(this, v === FROM ? TO : v); }, get() { return _fill.get.call(this); } });
+      Object.defineProperty(proto, 'strokeStyle', { set(v) { _stroke.set.call(this, v === FROM ? TO : v); }, get() { return _stroke.get.call(this); } });
+    })();
+  </script>
+  <script src="assets/mek.js"></script>
+</body>
+</html>

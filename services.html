@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Automation Services &amp; Pricing | MEK LAB Switzerland</title>
+  <meta name="description" content="MEK LAB's AI automation services for Swiss businesses: AI agent engineering, workflow automation, software AI integration, and custom LLM pipelines. Fixed pricing in CHF." />
+  <meta name="keywords" content="AI automation services Switzerland, AI agent engineering cost, workflow automation pricing CHF, LLM integration Switzerland, AI consulting Zürich pricing, custom AI agent Switzerland" />
+  <link rel="canonical" href="https://meklab.ai/services.html" />
+  <link rel="alternate" hreflang="en-CH" href="https://meklab.ai/services.html" />
+  <link rel="alternate" hreflang="de-CH" href="https://meklab.ai/de/services.html" />
+  <link rel="alternate" hreflang="x-default" href="https://meklab.ai/services.html" />
+  <meta property="og:title" content="AI Automation Services &amp; Pricing | MEK LAB Switzerland" />
+  <meta property="og:description" content="Fixed-price AI agent engineering, workflow automation, and LLM integrations for Swiss businesses. Priced in CHF." />
+  <meta property="og:url" content="https://meklab.ai/services.html" />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "MEK LAB AI Services",
+    "description": "AI automation and agent engineering services for Swiss businesses",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "AI Agent Engineering", "description": "Custom autonomous AI agents built with LangGraph, Claude, and production-grade tooling. From CHF 4'000."},
+      {"@type": "ListItem", "position": 2, "name": "Workflow Automation", "description": "Replace manual processes with intelligent pipelines using n8n, Make.com, and custom APIs. From CHF 2'500."},
+      {"@type": "ListItem", "position": 3, "name": "Software AI Integration", "description": "Plug AI into your existing ERP, CRM, or accounting software. From CHF 3'000."},
+      {"@type": "ListItem", "position": 4, "name": "Custom LLM Pipelines", "description": "RAG systems, document extraction, batch processing, structured output. From CHF 4'000."}
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "How much does AI automation cost in Switzerland?", "acceptedAnswer": {"@type": "Answer", "text": "MEK LAB prices all projects in CHF with fixed-scope pricing. A focused single-agent automation starts at CHF 4'000–8'000. Complex multi-agent systems range from CHF 12'000–40'000+. There are no hourly billing surprises — you receive a full quote upfront."}},
+      {"@type": "Question", "name": "What is the difference between an AI agent and workflow automation?", "acceptedAnswer": {"@type": "Answer", "text": "Workflow automation (n8n, Make, Zapier) connects tools with predefined logic — if X happens, do Y. An AI agent reasons with an LLM to handle unexpected inputs, make decisions, and adapt. Agents are better for complex, variable tasks; workflow automation is better for predictable, rule-based processes. MEK LAB builds both."}},
+      {"@type": "Question", "name": "Can MEK LAB integrate AI into our existing software?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We specialize in adding AI capabilities to existing software stacks — QuickBooks, SAP, Salesforce, Slack, Notion, and custom internal tools — via REST APIs, webhooks, and custom connectors. You keep your existing software; we make it intelligent."}}
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/mek.css" />
+  <style>
+    .services-deep { padding: 80px 0; background: var(--bg); }
+    .service-deep-card { margin-bottom: 1px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .service-deep-header { padding: 40px 48px; display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; cursor: none; transition: background .2s; }
+    .service-deep-header:hover { background: var(--bg-3); }
+    .service-num-big { font-family: var(--font-display); font-size: 64px; font-weight: 800; color: var(--border-h); line-height: 1; letter-spacing: -.04em; }
+    .service-deep-title { font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 8px; }
+    .service-deep-tagline { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+    .service-price { text-align: right; }
+    .price-from { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+    .price-amount { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--amber); }
+    .service-deep-body { padding: 0 48px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; border-top: 1px solid var(--border); padding-top: 40px; }
+    .service-deep-body h4 { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    .service-deep-body p { font-family: var(--font-mono); font-size: 13px; color: var(--muted); line-height: 1.8; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .check-list li { font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: flex; gap: 10px; }
+    .check-list li::before { content: '✓'; color: var(--amber); flex-shrink: 0; font-weight: 700; }
+
+    .pricing-table { margin: 80px 0; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .pricing-card { background: var(--bg); padding: 40px 32px; position: relative; }
+    .pricing-card.featured { background: var(--bg-3); }
+    .pricing-card.featured::before { content: 'Most Popular'; position: absolute; top: 16px; right: 16px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); background: var(--amber-dim); border: 1px solid rgba(245,166,35,.3); padding: 4px 10px; border-radius: 100px; }
+    .pricing-tier { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    .pricing-name { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 8px; }
+    .pricing-price { font-family: var(--font-display); font-size: 40px; font-weight: 800; color: var(--amber); letter-spacing: -.04em; line-height: 1; margin-bottom: 4px; }
+    .pricing-note { font-family: var(--font-mono); font-size: 11px; color: var(--dim); margin-bottom: 32px; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .pricing-features li { font-family: var(--font-mono); font-size: 12px; color: var(--muted); display: flex; gap: 10px; }
+    .pricing-features li::before { content: '—'; color: var(--amber); flex-shrink: 0; }
+    .pricing-features li.dim::before { color: var(--dim); }
+    .pricing-features li.dim { color: var(--dim); }
+
+    .compare-section { padding: 80px 0; border-top: 1px solid var(--border); }
+    .compare-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .compare-table th { background: var(--surface); font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding: 16px 24px; text-align: left; border-bottom: 1px solid var(--border); }
+    .compare-table td { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding: 16px 24px; border-bottom: 1px solid var(--border); }
+    .compare-table td:first-child { color: var(--white); font-weight: 500; }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table tr:hover td { background: var(--bg-3); }
+    .yes { color: var(--green) !important; font-weight: 700; }
+    .no { color: var(--dim) !important; }
+
+    @media(max-width:960px){
+      .service-deep-header { grid-template-columns: 1fr; gap: 16px; padding: 32px 24px; }
+      .service-num-big { display: none; }
+      .service-price { text-align: left; }
+      .service-deep-body { grid-template-columns: 1fr; padding: 24px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+  <nav id="nav">
+    <a href="/" class="nav-logo"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>MEK<span>LAB</span></a>
+    <ul class="nav-links">
+      <li><a href="/services.html" class="active">Services</a></li>
+      <li><a href="/agents.html">Agents</a></li>
+      <li><a href="/use-cases.html">Use Cases</a></li>
+      <li><a href="/blog.html">Resources</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><div class="lang-switch"><a href="/services.html" class="active">EN</a><span class="lang-sep">|</span><a href="/de/services.html">DE</a></div></li>
+      <li><a href="#cta" class="nav-cta">Book a Call</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-glow"></div>
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a><span>→</span><span>Services</span></div>
+      <div class="page-hero-tag">Services &amp; Pricing</div>
+      <h1 class="page-hero-h1">AI services built for<br/><em>Swiss businesses</em></h1>
+      <p class="page-hero-sub">Every service is scoped, priced in CHF, and delivered with full documentation. No hourly billing. No surprises. Swiss precision applied to AI engineering.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="#pricing" class="btn-primary magnetic">View Pricing <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></a>
+        <a href="#compare" class="btn-outline">Compare Options</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES DEEP DIVE -->
+  <div class="services-deep">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-num">01 — What We Build</div>
+        <h2 class="section-h2">Four core<br/><em>service areas</em></h2>
+      </div>
+
+      <!-- Service 1 -->
+      <div class="service-deep-card reveal">
+        <div class="service-deep-header">
+          <div class="service-num-big">01</div>
+          <div>
+            <div class="service-deep-title">AI Agent Engineering</div>
+            <div class="service-deep-tagline">Autonomous agents that think, act, and complete tasks end-to-end</div>
+          </div>
+          <div class="service-price"><div class="price-from">From</div><div class="price-amount">CHF 4'000</div></div>
+        </div>
+        <div class="service-deep-body">
+          <div>
+            <h4>What it is</h4>
+            <p>An AI agent is an autonomous software system that uses an LLM (Claude, GPT-4) to reason, plan, and execute multi-step tasks — calling APIs, reading files, sending messages, updating databases — without a human in the loop. We build production-grade agents using LangGraph, LangChain, and Anthropic's tool-use APIs.</p>
+            <p style="margin-top:16px">Unlike a simple chatbot, an AI agent can handle complex, branching workflows where each step depends on the previous result. Think: a lead research agent that searches LinkedIn, qualifies prospects, enriches data from 3 sources, and pushes to your CRM — fully automated.</p>
+          </div>
+          <div>
+            <h4>What's included</h4>
+            <ul class="check-list">
+              <li>Agent architecture design &amp; blueprint</li>
+              <li>LLM selection &amp; prompt engineering</li>
+              <li>Tool integration (APIs, databases, files)</li>
+              <li>Memory &amp; state management</li>
+              <li>Error handling &amp; fallback logic</li>
+              <li>Railway deployment &amp; monitoring</li>
+              <li>Full documentation &amp; runbook</li>
+              <li>2-week post-launch support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-deep-card reveal reveal-delay-1">
+        <div class="service-deep-header">
+          <div class="service-num-big">02</div>
+          <div>
+            <div class="service-deep-title">Workflow Automation</div>
+            <div class="service-deep-tagline">Replace manual processes with intelligent, always-on pipelines</div>
+          </div>
+          <div class="service-price"><div class="price-from">From</div><div class="price-amount">CHF 2'500</div></div>
+        </div>
+        <div class="service-deep-body">
+          <div>
+            <h4>What it is</h4>
+            <p>Workflow automation connects your tools with intelligent trigger-action pipelines. When something happens in system A, something automatically happens in system B — enriched with AI where needed. We build these using n8n (self-hosted), Make.com, Zapier, and custom Python scripts depending on your requirements.</p>
+            <p style="margin-top:16px">Common examples: auto-classify incoming emails and route to the right person; sync data between your CRM and accounting software; generate weekly performance reports and email them automatically; process form submissions through an LLM and create structured records.</p>
+          </div>
+          <div>
+            <h4>What's included</h4>
+            <ul class="check-list">
+              <li>Process mapping &amp; automation blueprint</li>
+              <li>Platform selection (n8n / Make / custom)</li>
+              <li>Workflow build &amp; testing</li>
+              <li>AI/LLM enrichment steps where needed</li>
+              <li>Error handling &amp; retry logic</li>
+              <li>Deployment &amp; monitoring setup</li>
+              <li>Documentation &amp; handoff training</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-deep-card reveal reveal-delay-2">
+        <div class="service-deep-header">
+          <div class="service-num-big">03</div>
+          <div>
+            <div class="service-deep-title">Software AI Integration</div>
+            <div class="service-deep-tagline">Add AI intelligence to your existing tools without replacing them</div>
+          </div>
+          <div class="service-price"><div class="price-from">From</div><div class="price-amount">CHF 3'000</div></div>
+        </div>
+        <div class="service-deep-body">
+          <div>
+            <h4>What it is</h4>
+            <p>You have software that works — ERP, CRM, accounting tools, communication platforms. Instead of replacing them, we add AI capabilities on top via APIs, webhooks, and custom connectors. The result: your existing tools become intelligent. QuickBooks that auto-categorizes transactions. Slack that routes support requests. Notion that writes its own summaries.</p>
+            <p style="margin-top:16px">This is the fastest way to capture AI value without disrupting existing operations. Average project delivers measurable ROI within the first week of deployment.</p>
+          </div>
+          <div>
+            <h4>Integrates with</h4>
+            <ul class="check-list">
+              <li>QuickBooks / Xero / ABACUS (accounting)</li>
+              <li>Salesforce / HubSpot / Pipedrive (CRM)</li>
+              <li>SAP / Microsoft Dynamics (ERP)</li>
+              <li>Slack / Teams / Telegram</li>
+              <li>Notion / Confluence / Google Workspace</li>
+              <li>Any tool with a REST API</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-deep-card reveal reveal-delay-3">
+        <div class="service-deep-header">
+          <div class="service-num-big">04</div>
+          <div>
+            <div class="service-deep-title">Custom LLM Pipelines</div>
+            <div class="service-deep-tagline">Data pipelines that reason, extract, and produce structured output at scale</div>
+          </div>
+          <div class="service-price"><div class="price-from">From</div><div class="price-amount">CHF 4'000</div></div>
+        </div>
+        <div class="service-deep-body">
+          <div>
+            <h4>What it is</h4>
+            <p>LLM pipelines process large volumes of unstructured data — documents, emails, PDFs, web pages — and produce structured, actionable output. We build RAG (Retrieval Augmented Generation) systems, document extraction pipelines, batch classification systems, and custom knowledge bases using Supabase vector storage, LangChain, and production Python.</p>
+          </div>
+          <div>
+            <h4>Common use cases</h4>
+            <ul class="check-list">
+              <li>Invoice &amp; contract data extraction</li>
+              <li>Document classification at scale</li>
+              <li>Internal knowledge base (RAG)</li>
+              <li>Automated report generation</li>
+              <li>Lead enrichment &amp; qualification</li>
+              <li>Email intent classification &amp; routing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing-table" id="pricing">
+    <div class="container">
+      <div class="section-header reveal" style="text-align:center">
+        <div class="section-num" style="justify-content:center">02 — Pricing</div>
+        <h2 class="section-h2">Fixed scope.<br/><em>No surprises.</em></h2>
+        <p style="font-family:var(--font-mono);font-size:14px;color:var(--muted);margin-top:20px;max-width:480px;margin-left:auto;margin-right:auto">All projects priced in CHF. You receive a full fixed quote before we start. No hourly billing, no scope creep charges.</p>
+      </div>
+      <div class="pricing-grid reveal">
+        <div class="pricing-card">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-name">Single Agent</div>
+          <div class="pricing-price">CHF 4'000</div>
+          <div class="pricing-note">– 8'000 depending on complexity</div>
+          <ul class="pricing-features">
+            <li>1 focused AI agent or automation</li>
+            <li>Up to 3 tool integrations</li>
+            <li>Railway deployment</li>
+            <li>Documentation &amp; runbook</li>
+            <li>2-week post-launch support</li>
+            <li class="dim">No multi-agent orchestration</li>
+            <li class="dim">No custom UI</li>
+          </ul>
+          <a href="#cta" class="btn-outline" style="width:100%;justify-content:center">Get a Quote</a>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-tier">Professional</div>
+          <div class="pricing-name">Multi-Agent System</div>
+          <div class="pricing-price">CHF 12'000</div>
+          <div class="pricing-note">– 25'000 depending on scope</div>
+          <ul class="pricing-features">
+            <li>2–4 coordinated agents</li>
+            <li>Unlimited tool integrations</li>
+            <li>Memory &amp; state management</li>
+            <li>Custom Streamlit or web UI</li>
+            <li>Railway deployment &amp; monitoring</li>
+            <li>Full documentation &amp; team training</li>
+            <li>4-week post-launch support</li>
+          </ul>
+          <a href="#cta" class="btn-primary magnetic" style="width:100%;justify-content:center">Get a Quote <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></a>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-name">Full AI Infrastructure</div>
+          <div class="pricing-price">CHF 25'000</div>
+          <div class="pricing-note">– 40'000+ custom scope</div>
+          <ul class="pricing-features">
+            <li>Full agent ecosystem</li>
+            <li>Multi-tenant SaaS architecture</li>
+            <li>Stripe billing integration</li>
+            <li>Custom branded UI</li>
+            <li>CI/CD &amp; full DevOps setup</li>
+            <li>Ongoing monthly retainer available</li>
+            <li>Dedicated support channel</li>
+          </ul>
+          <a href="#cta" class="btn-outline" style="width:100%;justify-content:center">Book a Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARE -->
+  <div class="compare-section" id="compare">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-num">03 — Compare</div>
+        <h2 class="section-h2">MEK LAB vs.<br/><em>alternatives</em></h2>
+      </div>
+      <table class="compare-table reveal">
+        <thead>
+          <tr>
+            <th>Factor</th>
+            <th>MEK LAB</th>
+            <th>Large IT Agency</th>
+            <th>Freelancer</th>
+            <th>No-Code Tool</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Delivery speed</td><td class="yes">2–3 weeks</td><td class="no">3–6 months</td><td>4–8 weeks</td><td class="yes">Days</td></tr>
+          <tr><td>Production-grade agents</td><td class="yes">✓ Yes</td><td class="yes">✓ Yes</td><td>Variable</td><td class="no">✗ No</td></tr>
+          <tr><td>Fixed CHF pricing</td><td class="yes">✓ Yes</td><td class="no">✗ Hourly</td><td>Variable</td><td class="yes">Subscription</td></tr>
+          <tr><td>Swiss market expertise</td><td class="yes">✓ Yes</td><td>Sometimes</td><td class="no">✗ Unlikely</td><td class="no">✗ No</td></tr>
+          <tr><td>Full documentation</td><td class="yes">✓ Always</td><td class="yes">✓ Yes</td><td>Variable</td><td class="no">✗ No</td></tr>
+          <tr><td>You own the code</td><td class="yes">✓ 100%</td><td class="yes">✓ Yes</td><td class="yes">✓ Yes</td><td class="no">✗ Vendor lock-in</td></tr>
+          <tr><td>Ongoing support</td><td class="yes">✓ Optional</td><td class="yes">✓ Yes</td><td>Variable</td><td class="yes">Included</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding:80px 0;border-top:1px solid var(--border)">
+    <div class="container">
+      <div class="faq-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:80px">
+        <div class="reveal">
+          <div class="section-num">04 — FAQ</div>
+          <h2 class="section-h2">Services<br/><em>FAQ</em></h2>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="faq-item"><div class="faq-q">What is the difference between an AI agent and workflow automation? <span class="faq-icon">+</span></div><div class="faq-a">Workflow automation (n8n, Make, Zapier) connects tools with predefined logic — if X happens, do Y. An AI agent uses an LLM to reason, handle unexpected inputs, and make decisions. Agents are better for complex, variable tasks; workflow automation is better for predictable, rule-based processes. MEK LAB builds both, and often combines them.</div></div>
+          <div class="faq-item"><div class="faq-q">How much does AI automation cost in Switzerland? <span class="faq-icon">+</span></div><div class="faq-a">MEK LAB prices all projects in CHF with fixed-scope pricing. A focused single-agent automation starts at CHF 4'000–8'000. Complex multi-agent systems range from CHF 12'000–40'000+. All prices are quoted upfront — no hourly billing, no surprises.</div></div>
+          <div class="faq-item"><div class="faq-q">Can you integrate AI into our existing software? <span class="faq-icon">+</span></div><div class="faq-a">Yes. We specialize in adding AI to existing stacks — QuickBooks, SAP, Salesforce, Slack, Notion — via REST APIs, webhooks, and custom connectors. You keep your existing software; we make it intelligent.</div></div>
+          <div class="faq-item"><div class="faq-q">Do we own the code after the project? <span class="faq-icon">+</span></div><div class="faq-a">Yes, 100%. You receive the full source code, deployment configs, and all documentation. No vendor lock-in, no ongoing platform fees unless you choose a support retainer.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="cta-band">
+    <div class="container">
+      <div class="cta-band-inner reveal">
+        <div class="cta-label">// Start your project</div>
+        <h2 class="cta-h2">Get a free<br/><em>workflow audit</em></h2>
+        <p class="cta-sub">Tell us your biggest operational bottleneck. We'll map out the top 3 automations and send you a fixed-price quote within 24 hours.</p>
+        <form class="cta-form">
+          <input type="email" class="cta-input" placeholder="your@company.ch" required />
+          <button type="submit" class="btn-primary magnetic">Get Free Audit <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></button>
+        </form>
+        <p class="cta-note">No sales call required · Quote in CHF within 24h 🇨🇭</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand"><a href="/" class="nav-logo" style="display:inline-flex"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>MEK<span>LAB</span></a><p>AI agents and automation for Swiss businesses. Priced in CHF.</p></div>
+        <div class="footer-col"><div class="footer-col-title">Services</div><ul><li><a href="/services.html">AI Agent Engineering</a></li><li><a href="/services.html">Workflow Automation</a></li><li><a href="/services.html">Software AI Integration</a></li><li><a href="/services.html">LLM Pipelines</a></li></ul></div>
+        <div class="footer-col"><div class="footer-col-title">Pages</div><ul><li><a href="/">Home</a></li><li><a href="/agents.html">Our Agents</a></li><li><a href="/use-cases.html">Use Cases</a></li><li><a href="/blog.html">Blog</a></li></ul></div>
+        <div class="footer-col"><div class="footer-col-title">Contact</div><ul><li><a href="#cta">Free Audit</a></li><li><a href="/de/services.html">Deutsch</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span class="footer-copy">© 2026 MEK LAB · Switzerland · AI Automation Services · KI Automatisierung</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/mek.js"></script>
+</body>
+</html>

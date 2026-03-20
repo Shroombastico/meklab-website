@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KI-Automatisierung Anwendungsfälle — Was wirklich möglich ist | MEK LAB Schweiz</title>
+  <meta name="description" content="Konkrete KI-Agenten Anwendungsfälle für Schweizer Unternehmen: Finanzen, Buchhaltung, Vertrieb, HR, Recht, Betrieb, Marketing. Echte Abläufe, echte Ergebnisse. Das können KI-Agenten wirklich leisten." />
+  <meta name="keywords" content="KI Automatisierung Anwendungsfälle Schweiz, KI Agenten Beispiele Unternehmen, was können KI Agenten, KI Workflow Automatisierung Beispiele, KI für KMU Schweiz, KI für Unternehmen Schweiz, KI Agenten reale Beispiele, KI Automatisierung Buchhaltung Zürich, Workflow Automatisierung Schweiz" />
+  <link rel="canonical" href="https://meklab.ai/de/use-cases.html" />
+  <link rel="alternate" hreflang="de-CH" href="https://meklab.ai/de/use-cases.html" />
+  <link rel="alternate" hreflang="en-CH" href="https://meklab.ai/use-cases.html" />
+  <link rel="alternate" hreflang="x-default" href="https://meklab.ai/use-cases.html" />
+
+  <!-- GEO: Dichte FAQ + HowTo-Schema für KI-Suchzitierungen -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Was können KI-Agenten für ein Unternehmen in der Schweiz wirklich leisten?",
+        "acceptedAnswer": {"@type": "Answer", "text": "KI-Agenten können im Jahr 2025 mehrstufige Geschäftsprozesse selbstständig ausführen: Rechnungen verarbeiten und buchen, Vertriebsleads recherchieren und qualifizieren, Kundensupport-Tickets beantworten und weiterleiten, Verträge auf Schlüsselklauseln prüfen, Berichte aus Rohdaten generieren, Lieferantenleistung überwachen, neue Mitarbeitende onboarden und Termine über komplexe Kalender hinweg koordinieren — alles ohne menschliche Eingriffe. Der entscheidende Unterschied zu einem Chatbot: Ein KI-Agent führt echte Aktionen in echten Systemen aus — er liest E-Mails, schreibt in Datenbanken, ruft APIs auf und sendet Nachrichten."}
+      },
+      {
+        "@type": "Question",
+        "name": "Welche Unternehmensfunktionen profitieren am meisten von KI-Automatisierung?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Die Unternehmensfunktionen mit dem höchsten ROI durch KI-Automatisierung sind: (1) Finanzen und Buchhaltung — Rechnungsverarbeitung, Bankabgleich, Spesenmanagement; (2) Vertrieb — Lead-Recherche, CRM-Anreicherung, personalisierte Kontaktaufnahme; (3) Kundensupport — Ticket-Klassifizierung, Antwortformulierung, Eskalationsrouting; (4) HR und Recruiting — Lebenslauf-Screening, Interviewplanung, Onboarding-Workflows; (5) Recht und Compliance — Vertragsprüfung, Klauselextraktion, Fristenüberwachung; (6) Betrieb — Lieferantenüberwachung, Lagerbestandsalarme, Berichtsgenerierung."}
+      },
+      {
+        "@type": "Question",
+        "name": "Lohnt sich KI-Automatisierung auch für Schweizer KMUs?",
+        "acceptedAnswer": {"@type": "Answer", "text": "KI-Automatisierung bringt in Schweizer KMUs einige der höchsten ROIs überhaupt, weil eine einzelne Person oft 3–4 Rollen übernimmt und jede gesparte Stunde unverhältnismässig viel wert ist. Ein Schweizer KMU mit 20 Mitarbeitenden kann einen fokussierten KI-Agenten für CHF 4'000–8'000 implementieren und diese Investition innerhalb von 4–6 Wochen allein durch Zeitersparnis zurückgewinnen. Typische Erstprojekte: Rechnungsverarbeitung, wöchentliche Berichtsgenerierung oder Kundenanfragen-Klassifizierung."}
+      },
+      {
+        "@type": "Question",
+        "name": "Was ist der Unterschied zwischen KI-Automatisierung und klassischer Workflow-Automatisierung?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Klassische Workflow-Automatisierung (Zapier, Make, n8n) folgt festen Wenn-Dann-Regeln: Wenn eine E-Mail eingeht, kopiere sie in eine Tabelle. Das System bricht zusammen, sobald Eingaben unerwartet sind. KI-Automatisierung nutzt ein Large Language Model (LLM), um variable Eingaben zu interpretieren — es kann eine unstrukturierte Rechnungs-PDF lesen, verstehen was sie bedeutet, entscheiden wie sie kategorisiert wird, und Ausnahmen handhaben. KI-Automatisierung meistert die unordentliche, variable Realität, die regelbasierte Systeme überfordert."}
+      },
+      {
+        "@type": "Question",
+        "name": "Wie kann KI-Automatisierung Treuhandbüros in der Schweiz helfen?",
+        "acceptedAnswer": {"@type": "Answer", "text": "KI-Agenten können Rechnungsverarbeitung, Bankabgleich, Spesenklassifizierung und MWST-Berichterstattung für Schweizer Treuhandbüros automatisieren. MEK LABs Agenten integrieren sich direkt in ABACUS, QuickBooks und SAP und automatisieren den gesamten Buchhaltungsworkflow. Schweizer Treuhänder sparen typischerweise 15–20 Stunden pro Mandat pro Monat, was bei 20 Mandaten bis zu 400 Stunden monatlich entspricht."}
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/mek.css" />
+
+  <style>
+    /* ── Intro callout ── */
+    .reality-check {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--radius-lg);
+      padding: 40px 48px;
+      margin-bottom: 80px;
+    }
+    .reality-check h2 {
+      font-family: var(--font-display); font-size: 22px; font-weight: 800;
+      letter-spacing: -.03em; margin-bottom: 16px; color: var(--amber);
+    }
+    .reality-check p {
+      font-family: var(--font-mono); font-size: 14px; color: var(--muted);
+      line-height: 1.85; max-width: 780px;
+    }
+    .reality-check p + p { margin-top: 12px; }
+
+    /* ── Function nav ── */
+    .function-nav {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 64px; position: sticky;
+      top: 72px; z-index: 10;
+      background: var(--bg); padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .fn-btn {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--dim);
+      border: 1px solid var(--border); padding: 8px 18px;
+      border-radius: 100px; cursor: none; background: none;
+      transition: color .2s, border-color .2s, background .2s;
+      white-space: nowrap;
+    }
+    .fn-btn:hover { color: var(--white); border-color: var(--border-h); }
+    .fn-btn.active { color: var(--amber); border-color: var(--amber); background: var(--amber-dim); }
+
+    /* ── Function sections ── */
+    .function-section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .function-section:last-child { border-bottom: none; }
+
+    .function-header {
+      display: grid; grid-template-columns: 280px 1fr;
+      gap: 60px; align-items: start; margin-bottom: 56px;
+    }
+    .function-sidebar { position: sticky; top: 140px; }
+    .function-icon {
+      width: 56px; height: 56px;
+      background: var(--amber-dim); border: 1px solid rgba(245,166,35,.25);
+      border-radius: var(--radius-lg); display: grid; place-items: center;
+      margin-bottom: 20px;
+    }
+    .function-icon svg { width: 26px; height: 26px; fill: var(--amber); }
+    .function-num {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--dim); margin-bottom: 10px;
+    }
+    .function-title {
+      font-family: var(--font-display); font-size: 32px; font-weight: 800;
+      letter-spacing: -.04em; line-height: .95; margin-bottom: 16px;
+    }
+    .function-title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--amber); }
+    .function-summary {
+      font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+      line-height: 1.75; margin-bottom: 24px;
+    }
+    .function-saving {
+      background: var(--bg-3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 20px;
+    }
+    .saving-num {
+      font-family: var(--font-display); font-size: 32px; font-weight: 800;
+      color: var(--amber); line-height: 1;
+    }
+    .saving-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--dim); margin-top: 4px;
+    }
+
+    /* ── Use case cards ── */
+    .usecase-list {
+      display: flex; flex-direction: column; gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .usecase-item {
+      background: var(--bg); padding: 0;
+      position: relative; overflow: hidden;
+      transition: background .2s;
+    }
+    .usecase-item:hover { background: var(--bg-3); }
+    .usecase-item::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; background: var(--amber);
+      transform: scaleY(0); transition: transform .25s var(--ease);
+    }
+    .usecase-item:hover::before { transform: scaleY(1); }
+
+    .usecase-trigger {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px; align-items: center;
+      padding: 28px 32px; cursor: none;
+    }
+    .usecase-name {
+      font-family: var(--font-display); font-size: 17px; font-weight: 700;
+      letter-spacing: -.02em; margin-bottom: 6px;
+    }
+    .usecase-hook {
+      font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.5;
+    }
+    .usecase-meta {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0;
+    }
+    .usecase-saving {
+      font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--amber);
+    }
+    .usecase-size {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--dim);
+      border: 1px solid var(--border); padding: 3px 8px; border-radius: 2px;
+    }
+    .usecase-expand {
+      display: none; padding: 0 32px 32px;
+      grid-template-columns: 1fr 1fr; gap: 40px;
+    }
+    .usecase-item.open .usecase-expand { display: grid; }
+    .usecase-expand-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--dim); margin-bottom: 14px;
+    }
+    .usecase-expand p {
+      font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.8;
+    }
+    .flow-steps {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .flow-step {
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .flow-n {
+      width: 22px; height: 22px; flex-shrink: 0;
+      background: var(--amber-dim); border: 1px solid rgba(245,166,35,.3);
+      border-radius: 50%; display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--amber);
+    }
+    .flow-text {
+      font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+      line-height: 1.6; padding-top: 2px;
+    }
+    .expand-icon {
+      color: var(--amber); font-size: 18px; flex-shrink: 0;
+      transition: transform .25s var(--ease); align-self: flex-start; padding-top: 4px;
+    }
+    .usecase-item.open .expand-icon { transform: rotate(45deg); }
+
+    /* ── Big insight banner ── */
+    .insight-banner {
+      background: var(--amber);
+      border-radius: var(--radius-lg);
+      padding: 48px 56px;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 40px; align-items: center;
+      margin: 80px 0;
+    }
+    .insight-banner h3 {
+      font-family: var(--font-display); font-size: 28px; font-weight: 800;
+      letter-spacing: -.04em; color: var(--bg); line-height: 1.1;
+    }
+    .insight-banner p {
+      font-family: var(--font-mono); font-size: 13px; color: rgba(8,8,8,.7);
+      line-height: 1.75; margin-top: 12px; max-width: 520px;
+    }
+
+    /* ── Before / After ── */
+    .before-after {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+      margin-top: 56px;
+    }
+    .ba-side { padding: 36px 40px; background: var(--bg); }
+    .ba-side.after { background: var(--bg-3); }
+    .ba-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
+      text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+    }
+    .ba-label.before { color: var(--dim); }
+    .ba-label.after { color: var(--green); }
+    .ba-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .before .ba-dot { background: var(--dim); }
+    .after .ba-dot { background: var(--green); }
+    .ba-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .ba-list li { font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: flex; gap: 10px; line-height: 1.5; }
+    .ba-list.before li::before { content: '✗'; color: var(--dim); flex-shrink: 0; }
+    .ba-list.after li::before { content: '✓'; color: var(--green); flex-shrink: 0; font-weight: 700; }
+
+    /* ── Stats strip ── */
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+      margin: 80px 0;
+    }
+    .strip-stat { background: var(--bg-2); padding: 32px 24px; text-align: center; }
+    .strip-num {
+      font-family: var(--font-display); font-size: 36px; font-weight: 800;
+      color: var(--amber); line-height: 1; margin-bottom: 8px;
+    }
+    .strip-label {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--dim); line-height: 1.4;
+    }
+
+    @media(max-width: 960px) {
+      .function-header { grid-template-columns: 1fr; gap: 32px; }
+      .function-sidebar { position: static; }
+      .function-nav { top: 60px; }
+      .usecase-expand { grid-template-columns: 1fr; }
+      .before-after { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .insight-banner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+  <nav id="nav">
+    <a href="/de/" class="nav-logo">
+      <div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>
+      MEK<span>LAB</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/de/services.html">Leistungen</a></li>
+      <li><a href="/de/agents.html">Agenten</a></li>
+      <li><a href="/de/use-cases.html" class="active">Anwendungsfälle</a></li>
+      <li><a href="/de/blog.html">Ressourcen</a></li>
+      <li><a href="/de/about.html">Über uns</a></li>
+      <li><div class="lang-switch"><a href="/use-cases.html">EN</a><span class="lang-sep">|</span><a href="/de/use-cases.html" class="active">DE</a></div></li>
+      <li><a href="#cta" class="nav-cta">Beratung buchen</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-glow"></div>
+    <div class="container">
+      <div class="breadcrumb"><a href="/de/">Home</a><span>→</span><span>Anwendungsfälle</span></div>
+      <div class="page-hero-tag">Was KI-Agenten wirklich tun</div>
+      <h1 class="page-hero-h1">KI ist keine<br/><em>Chat-Oberfläche.</em></h1>
+      <p class="page-hero-sub">Die meisten Führungskräfte kennen ChatGPT. Was sie noch nicht gesehen haben: ein KI-Agent, der um 6 Uhr morgens Ihre Inbox öffnet, 80 Rechnungen verarbeitet, Ihr Bankkonto abgleicht und Ihnen eine Slack-Zusammenfassung schickt, bevor Sie Ihren Kaffee getrunken haben. Darum geht es auf dieser Seite.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px">
+        <a href="#finanzen" class="btn-primary magnetic">Anwendungsfälle entdecken <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></a>
+        <a href="#cta" class="btn-ghost"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg> Kostenloses Audit</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:80px 0 0">
+    <div class="container">
+
+      <!-- Reality check callout -->
+      <div class="reality-check reveal">
+        <h2>Die Lücke, die die meisten Unternehmen übersehen</h2>
+        <p>Wenn Führungskräfte an KI denken, stellen sie sich eine Chat-Box vor. Frage stellen, Antwort erhalten. Nützlich, aber begrenzt. Was sie noch nicht sehen: die zweite Ebene — <strong style="color:var(--white)">KI-Agenten, die autonom in Ihrem Unternehmen operieren</strong> — Dokumente lesen, Entscheidungen treffen, APIs aufrufen, in Datenbanken schreiben, Nachrichten senden — ohne dass ein Mensch auf etwas klicken muss.</p>
+        <p>Ein Schweizer KMU mit 25 Mitarbeitenden hat wahrscheinlich 60–80 Stunden pro Woche an rein mechanischer Arbeit: Daten aus E-Mails in Tabellen kopieren, Kundendatensätze nachschlagen, wiederkehrende Berichte versenden, prüfen ob eine Rechnung mit der Bestellung übereinstimmt. Jede dieser Stunden ist ein Automatisierungskandidat. Die Frage ist nicht ob — sondern womit anfangen.</p>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="stats-strip reveal">
+        <div class="strip-stat"><div class="strip-num">80%</div><div class="strip-label">der Routineaufgaben<br/>automatisierbar</div></div>
+        <div class="strip-stat"><div class="strip-num">CHF 0</div><div class="strip-label">Grenzkosten<br/>nach Deployment</div></div>
+        <div class="strip-stat"><div class="strip-num">24/7</div><div class="strip-label">Agent läuft während<br/>Ihr Team schläft</div></div>
+        <div class="strip-stat"><div class="strip-num">2–3W</div><div class="strip-label">Von Briefing bis<br/>erstem Live-Agenten</div></div>
+        <div class="strip-stat"><div class="strip-num">4–6W</div><div class="strip-label">Typische<br/>Amortisationszeit</div></div>
+      </div>
+
+      <!-- Function nav -->
+      <div class="function-nav" id="fn-nav">
+        <button class="fn-btn active" data-target="finanzen">Finanzen &amp; Buchhaltung</button>
+        <button class="fn-btn" data-target="vertrieb">Vertrieb &amp; CRM</button>
+        <button class="fn-btn" data-target="support">Kundensupport</button>
+        <button class="fn-btn" data-target="hr">HR &amp; Recruiting</button>
+        <button class="fn-btn" data-target="recht">Recht &amp; Compliance</button>
+        <button class="fn-btn" data-target="betrieb">Betrieb</button>
+        <button class="fn-btn" data-target="marketing">Marketing</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       FINANZEN & BUCHHALTUNG
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="finanzen">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"/></svg></div>
+          <div class="function-num">Funktion 01</div>
+          <h2 class="function-title">Finanzen &amp;<br/><em>Buchhaltung</em></h2>
+          <p class="function-summary">Jeder Franken, der durch Ihr Unternehmen fliesst, berührt mindestens einmal einen Menschen. Die meisten dieser Berührungen sind rein mechanisch — eine Zahl lesen, sie irgendwo anders eintippen. Das ist der erste Automatisierungsschritt.</p>
+          <div class="function-saving">
+            <div class="saving-num">15–25h</div>
+            <div class="saving-label">gespart pro Woche, typisches Finanzteam</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Rechnungsverarbeitung &amp; -buchung</div>
+                  <div class="usecase-hook">Ein Agent liest jede eingehende Rechnung — PDF, E-Mail, Scan — extrahiert alle Felder, gleicht mit Bestellungen ab, bucht in Ihre Buchhaltungssoftware und markiert Ausnahmen. Kein Mensch öffnet eine einzige PDF.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">3h/Tag</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Agent überwacht E-Mail-Postfach und freigegebene Ordner auf neue Rechnungen (PDF, Bild, weitergeleitete E-Mail)</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">OCR + LLM extrahiert: Lieferant, IBAN, Betrag, MWST-Satz, Positionen, Fälligkeitsdatum, Kostenstelle</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Abgleich mit offenen Bestellungen und Lieferanten-Stammdaten</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Gematchte Rechnungen werden via API in ABACUS / QuickBooks / SAP gebucht. Abweichungen werden markiert.</div></div>
+                    <div class="flow-step"><div class="flow-n">5</div><div class="flow-text">Tägliche Zusammenfassung: X Rechnungen verarbeitet, Y Ausnahmen, bevorstehende Fälligkeiten</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Typische Ergebnisse</div>
+                  <p>Ein Zürcher Handelsunternehmen mit 80 Rechnungen pro Woche reduzierte den Finanzaufwand von 15 Stunden auf unter 2 Stunden wöchentlich. Die Fehlerquote sank von ~4% auf &lt;0,5%. ROI erreicht in Woche 3 nach Deployment.</p>
+                  <p style="margin-top:12px">Funktioniert mit: ABACUS, QuickBooks, SAP, Xero, Bexio und jedem Buchhaltungssystem mit API.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Bankabgleich (Reconciliation)</div>
+                  <div class="usecase-hook">Agent ruft täglich Ihren Kontoauszug ab, gleicht Transaktionen mit gebuchten Rechnungen und Zahlungen ab und liefert Ihnen einen sauberen Abgleichbericht — in Minuten, nicht Stunden.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">2h/Tag</div>
+                  <span class="usecase-size">KMU + Treuhand</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Täglicher Kontoauszug via Open Banking API (Schweizer Banken: PostFinance, UBS, ZKB, Raiffeisen)</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Fuzzy-Matching jeder Transaktion mit offenen Rechnungen (Betrag ± Toleranz, IBAN, Referenz)</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Gematchte Positionen werden automatisch als abgeglichen markiert</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Ungeklärte Positionen mit Vorschlägen zur Ein-Klick-Genehmigung durch Menschen</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Warum das wichtig ist</div>
+                  <p>Schweizer KMUs verlieren durchschnittlich 6–8 Stunden pro Monat mit manuellem Bankabgleich. Ein KI-Agent reduziert dies auf eine 15-minütige Prüfung der Ausnahmen. Für Treuhandbüros multipliziert sich dieser Effekt über alle Mandate.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Spesenabrechnung &amp; -verarbeitung</div>
+                  <div class="usecase-hook">Mitarbeitende reichen Belege per Foto, E-Mail oder App ein. Der Agent liest sie, kategorisiert nach Richtlinien, prüft Limits, markiert Verstösse und erstellt die Rückerstattungsdatei — ohne Buchhalter.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">5h/Woche</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Mitarbeitende senden Belegfoto via Telegram, Slack oder E-Mail — beliebiger Kanal</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent extrahiert Händler, Datum, Betrag, MWST via OCR + LLM</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Klassifiziert nach Unternehmens-Spesenkategorien und prüft Richtlinien-Limits</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Wöchentliche Rückerstattungs-Charge zusammenstellen, zur Genehmigung einreichen, in Buchhaltung buchen</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Reale Auswirkung</div>
+                  <p>Eine Dienstleistungsfirma mit 40 Mitarbeitenden eliminierte 3 volle Tage monatlichen Admin-Aufwands im Finanzteam. Die Einhaltung der Spesenrichtlinien verbesserte sich auf 99%, weil die KI Verstösse sofort meldet.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Automatische Finanzberichte</div>
+                  <div class="usecase-hook">Wöchentliche G&amp;V-Zusammenfassungen, Soll-Ist-Vergleiche, Cashflow-Prognosen — automatisch aus Ihren Buchhaltungsdaten generiert und jeden Montag um 7 Uhr in Ihrer Inbox.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">4h/Woche</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Agent verbindet sich planmässig mit Buchhaltungssoftware und ruft aktuelle Periodendaten ab</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">LLM generiert narrative Kommentierung mit Erklärung der Budget-Abweichungen</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Formatiert als PDF oder Google Slides und sendet per E-Mail an Verteiler</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Slack-Benachrichtigung mit den wichtigsten Kennzahlen für schnelle mobile Einsicht</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Wer das nutzt</div>
+                  <p>CFOs und Verwaltungsräte, die wöchentliche Transparenz wollen, ohne auf einen Finanzanalysten zu warten. Auch genutzt von Treuhandbüros, die monatliche Mandantenberichte erstellen — ein Agent bearbeitet alle Mandate gleichzeitig.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Before / After: Finance -->
+      <div class="before-after reveal">
+        <div class="ba-side before">
+          <div class="ba-label before"><div class="ba-dot"></div>Vor KI-Automatisierung</div>
+          <ul class="ba-list before">
+            <li>Finanzassistenz verbringt 3h/Tag damit, PDFs zu öffnen und Zahlen einzutippen</li>
+            <li>Bankabgleich wöchentlich, immer im Rückstand — Überraschungen zum Monatsende</li>
+            <li>Spesen häufen sich an, werden monatlich in Batches verarbeitet</li>
+            <li>Management-Report wird jeden Freitagnachmittag manuell zusammengestellt</li>
+            <li>Fehler werden Tage oder Wochen später entdeckt — dann schwerer zu korrigieren</li>
+            <li>Überstunden zum Quartalsende für den Abschluss</li>
+          </ul>
+        </div>
+        <div class="ba-side after">
+          <div class="ba-label after"><div class="ba-dot"></div>Nach KI-Automatisierung</div>
+          <ul class="ba-list after">
+            <li>Jede Rechnung innerhalb von 60 Sekunden nach Eingang verarbeitet, 24/7</li>
+            <li>Bankabgleich läuft nächtlich — immer aktuell, kein Rückstand</li>
+            <li>Spesen taggleich verarbeitet, Richtlinienverstösse sofort markiert</li>
+            <li>Management-Report jeden Montag um 7 Uhr automatisch in der Inbox</li>
+            <li>Ausnahmen sofort mit Kontext für schnelle Lösung aufgezeigt</li>
+            <li>Quartalsabschluss dauert Stunden, nicht Tage</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       VERTRIEB & CRM
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="vertrieb">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+          <div class="function-num">Funktion 02</div>
+          <h2 class="function-title">Vertrieb &amp;<br/><em>CRM</em></h2>
+          <p class="function-summary">Vertriebsteams verbringen weniger als 35% ihrer Zeit tatsächlich mit Verkaufen. Der Rest ist Recherche, Dateneingabe, Folgetermine und CRM-Pflege. KI-Agenten gewinnen diese Zeit zurück.</p>
+          <div class="function-saving">
+            <div class="saving-num">10–15h</div>
+            <div class="saving-label">gespart pro Vertriebsmitarbeiter pro Woche</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Lead-Recherche &amp; CRM-Anreicherung</div>
+                  <div class="usecase-hook">Geben Sie dem Agenten Ihr Ideal Customer Profile. Er durchsucht LinkedIn, Crunchbase, Unternehmens-Websites und Nachrichten — findet passende Interessenten, qualifiziert sie, extrahiert Kontaktdaten und schreibt strukturierte Datensätze in Ihr CRM — während Sie schlafen.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">40+ Leads/Tag</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">ICP definieren: Branche, Mitarbeiterzahl, Standort, Tech-Stack, Umsatzsignale</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent durchsucht LinkedIn Sales Navigator, Crunchbase, Apollo, Unternehmens-Websites</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">LLM qualifiziert jeden Interessenten, bewertet Eignung 1–10, extrahiert Entscheiderkontakte</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Deduplizierung mit bestehenden CRM-Einträgen, neue Leads mit vollständiger Anreicherung einpflegen</div></div>
+                    <div class="flow-step"><div class="flow-n">5</div><div class="flow-text">Täglicher Slack-Report: neue Leads, Top-5-Accounts mit höchster Eignung für heute</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Reale Ergebnisse</div>
+                  <p>Ein B2B-SaaS-Unternehmen, das Schweizer CFOs anspricht, stieg von 5 manuell recherchierten Leads pro Tag auf 40+ qualifizierte Leads täglich. Das Vertriebsteam investiert jetzt 100% der Recherchezeit in Outreach und Calls statt Listenaufbau.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Personalisierte Kontaktaufnahme in der Breite</div>
+                  <div class="usecase-hook">Agent liest LinkedIn, Website, aktuelle Neuigkeiten und Stellenausschreibungen jedes Interessenten — und schreibt dann eine wirklich personalisierte Erst-E-Mail. Ihr Vertriebler überprüft und sendet in 10 Sekunden pro Lead.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">3× Antwortrate</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Für jeden neuen Lead recherchiert Agent: aktuelle Unternehmensnachrichten, LinkedIn-Aktivität, Stellenanzeigen, Tech-Stack</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Identifiziert einen relevanten Aufhänger: Einstellungssignal, Finanzierungsrunde, Produktlaunch, Schmerzpunkt</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Entwirft personalisierte Erst-E-Mail mit Bezug auf den spezifischen Aufhänger — kein Template</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Reiht im CRM zur Ein-Klick-Prüfung und zum Senden durch den Vertriebler ein</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Warum Personalisierung wirkt</div>
+                  <p>Generische Kaltakquise-E-Mails erreichen 1–3% Antwortrate. Wirklich personalisierte E-Mails mit spezifischem Kontext erzielen 8–15%. Der Agent erledigt die Recherche, die Personalisierung erst möglich macht — was ein Mensch für 5 Leads täglich tun könnte, tut der Agent für 50.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">CRM-Datenpflege &amp; automatische Eingabe</div>
+                  <div class="usecase-hook">Nach jedem Call oder Meeting liest der Agent die Notizen, extrahiert Aktionspunkte, aktualisiert CRM-Felder, plant Follow-up-Aufgaben und entwirft die Folge-E-Mail. Null manuelle CRM-Eingabe.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">1h/Rep/Tag</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Vertriebsmitarbeiter sendet Meetingnotizen oder Call-Transkript via Slack an Agent</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent extrahiert: Deal-Phase, nächste Schritte, Einwände, erwähnte Stakeholder, Zeitplan</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">CRM-Eintrag aktualisieren, Follow-up-Tasks mit Fälligkeitsdaten anlegen, Deal in richtige Phase verschieben</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Follow-up-E-Mail zur Genehmigung des Vertrieblers entwerfen — mit Call-Kontext vorausgefüllt</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Der kumulative Effekt</div>
+                  <p>CRM-Datenqualität bestimmt direkt die Genauigkeit von Forecasts. Wenn Mitarbeitende Daten manuell eingeben, werden Felder übersprungen. Wenn ein KI-Agent nach jeder Interaktion handelt, wird Ihr CRM ein lebendiges, genaues Bild Ihrer Pipeline.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       KUNDENSUPPORT
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="support">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg></div>
+          <div class="function-num">Funktion 03</div>
+          <h2 class="function-title">Kunden-<br/><em>support</em></h2>
+          <p class="function-summary">70% aller Support-Tickets sind Variationen derselben 20 Fragen. Ein KI-Agent löst diese 70% sofort, rund um die Uhr, in jeder Sprache — und eskaliert nur, was wirklich einen Menschen braucht.</p>
+          <div class="function-saving">
+            <div class="saving-num">70%</div>
+            <div class="saving-label">Tickets automatisch gelöst, kein Mensch nötig</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Tier-1 Support-Automatisierung</div>
+                  <div class="usecase-hook">Agent liest eingehende Tickets, schlägt Kundenkonto und Bestellhistorie nach, entwirft und sendet eine Lösung für Standardprobleme und eskaliert komplexe Fälle mit bereits vollständig erstelltem Kontext.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">&lt;60s Antwort</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Ticket trifft via E-Mail, Chat oder Helpdesk ein (Zendesk, Freshdesk, Intercom)</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent klassifiziert Absicht und Dringlichkeit, schlägt Kundendatensatz und relevante Historie nach</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Bei Standardproblemen: Lösung entwerfen und senden, Ticket schliessen, Ergebnis protokollieren</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Bei komplexen Problemen: Eskalationszusammenfassung mit Kontext schreiben, an richtigen Agenten weiterleiten</div></div>
+                    <div class="flow-step"><div class="flow-n">5</div><div class="flow-text">Lernt aus Lösungen — Antwortqualität verbessert sich kontinuierlich</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Mehrsprachig für die Schweiz</div>
+                  <p>KI-Support-Agenten handhaben Deutsch, Französisch, Englisch und Italienisch nativ — entscheidend für Schweizer Unternehmen, die Kunden in allen Sprachregionen bedienen. Ein Agent, vier Sprachen, keine zusätzlichen Mitarbeitenden.</p>
+                  <p style="margin-top:12px">Ein E-Commerce-Unternehmen reduzierte die Ticket-Last des Support-Teams im ersten Monat um 68%. CSAT-Werte stiegen — Kunden erhielten Sofortantworten statt stundenlangem Warten.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Rücksendungen &amp; Rückerstattungen</div>
+                  <div class="usecase-hook">Agent bearbeitet Rückgabeanfragen von Anfang bis Ende: Berechtigung prüfen, Rücksendung einleiten, Bestellmanagementsystem aktualisieren, Rückerstattung auslösen, Kunden bestätigen — kein Mensch bei Standardfällen.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">100% automatisiert</div>
+                  <span class="usecase-size">E-Commerce</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Kunde sendet Rückgabeanfrage per E-Mail oder Chat</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent prüft: Bestelldatum, Rückgabefrist, Grund, Artikelzustand-Richtlinie</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Bei Berechtigung: Rücksendeetikett generieren, OMS aktualisieren, Rückerstattung im Zahlungssystem einleiten</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Bestätigung mit Tracking und Zeitplan senden. Alles im Helpdesk protokollieren.</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Die Zahlen</div>
+                  <p>Rücksendungen sind einer der volumenreichsten, regelbasiertsten Support-Workflows. Ein Schweizer Online-Händler mit 50 Rücksendungen pro Woche eliminierte 8 Stunden wöchentlichen Support-Aufwands und reduzierte die Wartezeit von 4 Stunden auf 3 Minuten.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       HR & RECRUITING
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="hr">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+          <div class="function-num">Funktion 04</div>
+          <h2 class="function-title">HR &amp;<br/><em>Recruiting</em></h2>
+          <p class="function-summary">Die Einstellung eines einzelnen Mitarbeitenden umfasst ein Dutzend manuelle Schritte. KI-Agenten übernehmen die mechanischen — Screening, Terminplanung, Follow-ups — damit sich Ihr HR-Team auf die Gespräche konzentriert, die wirklich zählen.</p>
+          <div class="function-saving">
+            <div class="saving-num">60%</div>
+            <div class="saving-label">Reduktion der Time-to-Hire</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Lebenslauf-Screening &amp; Kandidatenranking</div>
+                  <div class="usecase-hook">100 Bewerbungen gehen ein. Der Agent liest jeden Lebenslauf, bewertet Kandidaten nach Ihren Anforderungen, schreibt eine Zusammenfassung und präsentiert Ihrem HR-Team eine priorisierte Shortlist der Top 10.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">8h → 20min</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">HR definiert Bewertungskriterien: erforderliche Fähigkeiten, Erfahrungsniveau, Sprache, Standort</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent liest jeden Lebenslauf (PDF, Word, LinkedIn-Export), extrahiert strukturiertes Profil</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Bewertet jeden Kandidaten 1–100 nach Kriterien, markiert Grün/Gelb/Rot für jede Anforderung</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Priorisierte Shortlist mit Ein-Absatz-Zusammenfassung pro Kandidat an ATS oder E-Mail</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Was sich dadurch ändert</div>
+                  <p>Manuelles Lebenslauf-Screening ist einer der grössten Zeitfresser von HR und der am inkonsistentesten angewandte Prozess. Menschen werden müde und wenden für Lebenslauf Nr. 1 andere Massstäbe an als für Nr. 87. Ein KI-Agent wendet identische Kriterien auf jeden Kandidaten an — fairer und schneller.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Interview-Planung &amp; Koordination</div>
+                  <div class="usecase-hook">Das endlose Hin-und-Her bei der Terminplanung zwischen mehreren Interviewern und Kandidaten — vollständig vom Agenten übernommen. Er prüft Kalender, schlägt Zeiten vor, bestätigt, sendet Vorbereitungsunterlagen und managt Umplanungen.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">3h/Einstellung gespart</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">HR bestätigt Kandidatenfortschritt → Agent startet Interview-Workflow automatisch</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent liest Interviewer-Kalender (Google/Outlook), findet 3 verfügbare Slots bei allen Teilnehmern</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">E-Mail an Kandidaten mit Optionen, Antwort verarbeiten, Kalendereinladungen an alle senden</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">24h vorher: Vorbereitungs-E-Mail mit Unternehmensinfos, Interviewer-Biographien, Agenda senden</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Die versteckten Kosten schlechter Planung</div>
+                  <p>Jeden Tag, den ein starker Kandidat auf ein Interview wartet, könnte ein Mitbewerber schneller vorgehen. KI-automatisierte Terminplanung eliminiert das 3–5-tägige E-Mail-Hin-und-Her und bucht Kandidaten innerhalb von Stunden ein.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Mitarbeiter-Onboarding-Automatisierung</div>
+                  <div class="usecase-hook">Neuer Mitarbeiter nimmt Angebot an. Agent löst die gesamte Onboarding-Sequenz aus: IT-Provisioning, Dokumentensammlung, Willkommens-E-Mails, 30/60/90-Tage-Check-in-Planung — alles automatisch und nachverfolgt.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">5h/Einstellung gespart</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Angebot angenommen → Agent startet Onboarding-Workflow automatisch</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Dokumentencheckliste an neuen Mitarbeitenden senden, Vertrag, Ausweis, Bankdaten einsammeln</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">IT-Provisioning-Anfragen einreichen, Equipment bestellen, erstes Mittagessen mit Vorgesetztem buchen</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Tägliche Erinnerungen für ausstehende Punkte, Blocker an HR-Manager eskalieren</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Erster Eindruck zählt</div>
+                  <p>Schlechtes Onboarding ist einer der Hauptgründe, warum Mitarbeitende innerhalb der ersten 90 Tage das Unternehmen verlassen. KI-orchestriertes Onboarding stellt sicher, dass nichts durch den Raster fällt — jeder Schritt erfolgt pünktlich, jedes Dokument wird gesammelt.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       RECHT & COMPLIANCE
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="recht">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div>
+          <div class="function-num">Funktion 05</div>
+          <h2 class="function-title">Recht &amp;<br/><em>Compliance</em></h2>
+          <p class="function-summary">Rechtliche Prüfung ist teuer, weil sie langsam und manuell ist. KI-Agenten ersetzen keine Anwälte — sie eliminieren die mechanische Lesearbeit, damit Juristen ihre Zeit für Urteilsvermögen nutzen, nicht für Extraktion.</p>
+          <div class="function-saving">
+            <div class="saving-num">70%</div>
+            <div class="saving-label">schnellerer Vertragsprüfungszyklus</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Vertragsprüfung &amp; Klauselextraktion</div>
+                  <div class="usecase-hook">Agent liest Verträge und NDAs, extrahiert Zahlungsbedingungen, Haftungsgrenzen, Kündigungsklauseln, IP-Eigentum, anwendbares Recht — markiert alles Unübliche gegenüber Ihrem Standard-Template. Anwalt prüft die Markierungen, nicht das gesamte Dokument.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">3h → 20min</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Vertrag hochladen oder per E-Mail an Agent senden</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent extrahiert: Parteien, Inkrafttreten, Zahlungsbedingungen, Kündigungsfrist, Haftung, IP-Klauseln, automatische Verlängerung</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Vergleich jeder Klausel mit Ihren Standardpositionen — Abweichungen markieren</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Strukturierte Zusammenfassung + Risikomarkierungen liefern. Anwalt prüft in 20 statt 180 Minuten.</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Schweizer Recht berücksichtigt</div>
+                  <p>Alle Daten bleiben in der Schweiz (Schweizer Hosting verfügbar). Der Agent ist mit Schweizer Vertragssprache auf Deutsch und Französisch vertraut. Er erteilt keine Rechtsberatung — er extrahiert und markiert, rechtliches Urteil bleibt beim qualifizierten Juristen.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Fristen- &amp; Verpflichtungsüberwachung</div>
+                  <div class="usecase-hook">Agent liest alle aktiven Verträge, extrahiert jede Frist, Kündigungsfrist und Verlängerungsdatum, pflegt sie in einen zentralen Kalender ein und sendet 30/60/90 Tage vorher Warnmeldungen. Keine Verlängerung oder Frist wird mehr verpasst.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">Null verpasste Fristen</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Agent verarbeitet alle bestehenden und neuen Verträge, extrahiert Daten und Verpflichtungen</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Aufbau eines strukturierten Verpflichtungsregisters (Google Sheets, Notion oder eigene Datenbank)</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Slack-/E-Mail-Alarme 90, 60, 30, 14 Tage vor jeder Frist</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Automatische Verlängerung oder Markierung zur Entscheidung je nach konfigurierter Richtlinie</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Die Kosten einer verpassten Kündigungsfrist</div>
+                  <p>Eine verpasste 3-monatige Kündigungsfrist für einen CHF 60'000/Jahr-Softwarevertrag bedeutet, ein weiteres Jahr zu bezahlen, das man nicht wollte. Eine verhinderte Verfehlung rechnet die gesamte Automatisierung vielfach. Für Unternehmen mit 20+ Lieferantenverträgen ist das kritische Infrastruktur.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       BETRIEB & LIEFERKETTE
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="betrieb">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></div>
+          <div class="function-num">Funktion 06</div>
+          <h2 class="function-title">Betrieb &amp;<br/><em>Lieferkette</em></h2>
+          <p class="function-summary">Betriebsteams sind in Überwachungs-, Berichterstattungs- und Koordinationsarbeit vergraben, die keinen Wert schöpft — sie hält nur den Betrieb aufrecht. KI-Agenten überwachen die Systeme, melden Ausnahmen und automatisieren Routineantworten.</p>
+          <div class="function-saving">
+            <div class="saving-num">12h</div>
+            <div class="saving-label">gespart pro Woche allein bei Betriebsberichten</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Lieferantenleistungs-Überwachung</div>
+                  <div class="usecase-hook">Agent verfolgt Lieferpünktlichkeit, Qualitätsdaten und Preisgestaltung bei allen Lieferanten. Markiert Abweichungen, erstellt wöchentliche Scorecards und alarmiert den Einkauf, wenn die Leistung unter den Schwellenwert fällt.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">Echtzeit-Alarme</div>
+                  <span class="usecase-size">Industrie · Handel</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Agent verbindet sich mit ERP, liest Lieferbestätigungen, Qualitätsberichte, Rechnungen</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">KPIs pro Lieferant berechnen: Pünktlichkeit, Fehlerquote, Preisabweichung</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Wöchentliche automatisierte Scorecard per E-Mail an Einkaufsteam</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Sofortiger Alarm bei Unterschreitung eines Schwellenwerts — mit entworfener Ursachenanalyse</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Das Sichtbarkeitsproblem</div>
+                  <p>Die meisten Einkaufsteams entdecken Lieferantenprobleme erst, wenn etwas schiefläuft. Ein KI-Monitoring-Agent bietet kontinuierliche Transparenz — erkennt Verschlechterungen früh, bevor sie zum Produktionsstopp oder Kundenbeschwerden führen.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Automatische Betriebsberichte</div>
+                  <div class="usecase-hook">Tägliche/wöchentliche Betriebsberichte — Produktionsleistung, Lagerbestände, Auftragserfüllungsraten, SLA-Einhaltung — automatisch aus Ihren Systemen generiert und zur richtigen Zeit an die richtigen Personen geliefert.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">8h/Woche gespart</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Agent ruft planmässig Daten aus ERP, WMS oder Betriebsdatenbanken ab</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Alle KPIs berechnen, mit Zielen und Vorperioden vergleichen</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">LLM schreibt Narrativ: «Erfüllungsrate sank um 3% gegenüber Vorwoche aufgrund Lieferant-X-Verzögerung»</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Formatierter Bericht wird zur konfigurierten Zeit per E-Mail oder Slack geliefert — immer</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Der Wert von Konsistenz</div>
+                  <p>Wenn Berichte manuell erstellt werden, kommen sie zu spät, in verschiedenen Formaten, mit unterschiedlichem Detailgrad. Automatisierte Berichte sind jedes Mal identisch strukturiert — das macht Trendanalyse und Ausnahme-Erkennung für die Geschäftsleitung deutlich einfacher.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       MARKETING
+  ═══════════════════════════════════ -->
+  <div class="function-section" id="marketing">
+    <div class="container">
+      <div class="function-header reveal">
+        <div class="function-sidebar">
+          <div class="function-icon"><svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></div>
+          <div class="function-num">Funktion 07</div>
+          <h2 class="function-title">Marketing &amp;<br/><em>Content</em></h2>
+          <p class="function-summary">Marketing ist Content in der Breite. KI-Agenten ersetzen keine kreative Strategie — sie eliminieren den Produktionsengpass, damit Ihr Team 10× mehr mit derselben Mannschaftsgrösse produziert.</p>
+          <div class="function-saving">
+            <div class="saving-num">10×</div>
+            <div class="saving-label">Content-Output, gleiche Teamgrösse</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="usecase-list">
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Wettbewerbs- &amp; Marktbeobachtung</div>
+                  <div class="usecase-hook">Agent überwacht wöchentlich Websites, LinkedIn, Stellenausschreibungen, Pressemitteilungen und Preisseiten der Konkurrenz. Liefert ein Briefing: Was hat sich geändert, was bedeutet es, was sollten Sie wissen.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">5h/Woche gespart</div>
+                  <span class="usecase-size">KMU + Konzern</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Definieren: welche Wettbewerber, welche Signale (Preisgestaltung, Einstellungen, Produkt, Messaging)</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent scrapet definierte Quellen wöchentlich, vergleicht mit Vorstand</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">LLM schreibt Analyse: was sich geändert hat, was es wahrscheinlich bedeutet, empfohlene Reaktion</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Montagmorgen-Briefing an Marketing- und Produktleitung</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Warum das wichtig ist</div>
+                  <p>Die meisten Teams betreiben Wettbewerbsbeobachtung inkonsistent — jemand schaut einmal im Monat auf eine Wettbewerber-Website. Ein automatisierter Agent verfolgt jede Änderung und liefert ein strukturiertes Briefing. Sie hören auf, überrascht zu werden.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="usecase-item">
+              <div class="usecase-trigger">
+                <div>
+                  <div class="usecase-name">Mehrsprachige Content-Produktion</div>
+                  <div class="usecase-hook">Einmal in Ihrer Hauptsprache erstellen. Agent adaptiert für Deutsch, Französisch, Italienisch und Englisch — nicht nur Übersetzung, sondern kulturelle und regionale Lokalisierung. Für Schweizer Unternehmen, die alle Sprachregionen bedienen.</div>
+                </div>
+                <div class="usecase-meta">
+                  <div class="usecase-saving">4 Sprachen gleichzeitig</div>
+                  <span class="usecase-size">Schweizer Markt</span>
+                  <span class="expand-icon">+</span>
+                </div>
+              </div>
+              <div class="usecase-expand">
+                <div>
+                  <div class="usecase-expand-label">So funktioniert es</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><div class="flow-n">1</div><div class="flow-text">Content in Primärsprache erstellen (DE, EN oder FR)</div></div>
+                    <div class="flow-step"><div class="flow-n">2</div><div class="flow-text">Agent adaptiert für jede Zielsprache: korrektes Register, regionales Vokabular, kultureller Kontext</div></div>
+                    <div class="flow-step"><div class="flow-n">3</div><div class="flow-text">Für jeden Kanal formatieren (Website, E-Mail, LinkedIn, Print) mit passender Länge und Ton</div></div>
+                    <div class="flow-step"><div class="flow-n">4</div><div class="flow-text">Mensch überprüft und genehmigt — Aufwand sinkt von 4 Stunden auf 30 Minuten</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="usecase-expand-label">Die Schweizer Marktchance</div>
+                  <p>Die meisten Schweizer Unternehmen publizieren hauptsächlich auf Deutsch und lassen die Westschweizer und Tessiner Märkte unterversorgt. Ein KI-Content-Agent, der korrekt über alle vier Landessprachen lokalisiert, kann Ihren adressierbaren Markt zu minimalen Zusatzkosten erweitern.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insight banner -->
+  <div style="padding:0 0 80px">
+    <div class="container">
+      <div class="insight-banner reveal">
+        <div>
+          <h3>Die Frage ist nicht «sollen wir automatisieren?» — sondern «mit welchen 3 Dingen fangen wir an?»</h3>
+          <p>Jedes Schweizer Unternehmen hat 40–80 Stunden pro Woche an rein mechanischer Arbeit. Unser kostenloses Workflow-Audit identifiziert Ihre höchstwertigen Automatisierungsmöglichkeiten und gibt Ihnen einen konkreten Plan mit festen CHF-Preisen.</p>
+        </div>
+        <div style="flex-shrink:0">
+          <a href="#cta" class="btn-primary magnetic" style="background:var(--bg);color:var(--amber);border:1px solid rgba(8,8,8,0.2)">Kostenloses Audit <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section id="cta" class="cta-band">
+    <div class="container">
+      <div class="cta-band-inner reveal">
+        <div class="cta-label">// Ihr nächster Schritt</div>
+        <h2 class="cta-h2">Welcher dieser Punkte ist<br/><em>Ihr grösster Engpass?</em></h2>
+        <p class="cta-sub">Teilen Sie uns Ihre Funktion und Ihren grössten manuellen Schmerzpunkt mit. Wir skizzieren den genauen Automatisierungsansatz und liefern ein fixes CHF-Angebot innerhalb von 24 Stunden. Kein Verkaufsgespräch nötig.</p>
+        <form class="cta-form">
+          <input type="email" class="cta-input" placeholder="ihre@firma.ch" required />
+          <button type="submit" class="btn-primary magnetic">Kostenloses Audit <svg viewBox="0 0 24 24"><path d="M13.5 4.5L21 12l-7.5 7.5M3 12h18"/></svg></button>
+        </form>
+        <p class="cta-note">Kostenloses Audit · Festes CHF-Angebot in 24h · Keine Verpflichtung 🇨🇭</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="/de/" class="nav-logo" style="display:inline-flex"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>MEK<span>LAB</span></a>
+          <p>KI-Automatisierung für jede Unternehmensfunktion. Gebaut für Schweizer Unternehmen.</p>
+        </div>
+        <div class="footer-col"><div class="footer-col-title">Nach Funktion</div><ul><li><a href="#finanzen">Finanzen &amp; Buchhaltung</a></li><li><a href="#vertrieb">Vertrieb &amp; CRM</a></li><li><a href="#support">Kundensupport</a></li><li><a href="#hr">HR &amp; Recruiting</a></li><li><a href="#recht">Recht &amp; Compliance</a></li><li><a href="#betrieb">Betrieb</a></li></ul></div>
+        <div class="footer-col"><div class="footer-col-title">Leistungen</div><ul><li><a href="/de/services.html">Alle Leistungen</a></li><li><a href="/de/agents.html">Unsere Agenten</a></li><li><a href="/de/blog.html">Ressourcen</a></li></ul></div>
+        <div class="footer-col"><div class="footer-col-title">Sprache</div><ul><li><a href="/use-cases.html">🇬🇧 English</a></li><li><a href="#cta">Kostenloses Audit</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 MEK LAB · KI-Automatisierung Anwendungsfälle · AI Automation Use Cases Switzerland</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/mek.js"></script>
+  <script>
+    // Function nav active state on scroll
+    const sections = ['finanzen','vertrieb','support','hr','recht','betrieb','marketing'];
+    const btns = document.querySelectorAll('.fn-btn');
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          btns.forEach(b => b.classList.remove('active'));
+          const btn = document.querySelector(`[data-target="${e.target.id}"]`);
+          if (btn) btn.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+
+    // Smooth scroll on nav click
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Expand/collapse use case items
+    document.querySelectorAll('.usecase-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.usecase-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.usecase-item.open').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>
