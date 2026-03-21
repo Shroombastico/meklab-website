@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/meklab-website/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MekQuick — QuickBooks Automation Agent via Telegram & Slack | MEK LAB</title>
+  <meta name="description" content="Automate your QuickBooks via Telegram, Slack, or Email. Create clients, quotes, and invoices by just sending a message. Built for CPAs and accountants." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #0f0f0f;
+      --bg-3: #141414;
+      --surface: #1a1a1a;
+      --border: rgba(255,255,255,.08);
+      --white: #f5f5f0;
+      --muted: #888;
+      --dim: #444;
+      --accent: #2AABEE;
+      --accent-dim: rgba(42,171,238,0.08);
+      --accent-mid: rgba(42,171,238,0.18);
+      --accent-glow: rgba(42,171,238,0.35);
+      --green: #4ade80;
+      --green-dim: rgba(74,222,128,.08);
+      --red: #f87171;
+      --red-dim: rgba(248,113,113,.08);
+      --yellow: #fbbf24;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-serif: 'Instrument Serif', serif;
+      --ease: cubic-bezier(.16,1,.3,1);
+      --radius: 8px;
+      --radius-lg: 16px;
+    }
+
+    body { background: var(--bg); color: var(--white); font-family: var(--font-mono); line-height: 1.6; overflow-x: hidden; cursor: none; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: none; }
+
+    #cursor-dot { position: fixed; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform .1s; }
+    #cursor-ring { position: fixed; width: 32px; height: 32px; border: 1px solid rgba(42,171,238,0.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: transform .18s var(--ease), width .25s var(--ease), height .25s var(--ease), border-color .25s; }
+    body:has(a:hover) #cursor-ring, body:has(button:hover) #cursor-ring { width: 48px; height: 48px; border-color: var(--accent); }
+
+    .grid-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%); }
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    @media(max-width:768px){ .container { padding: 0 24px; } }
+
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #0a0a0a; font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: -.01em; padding: 14px 28px; border-radius: var(--radius); border: none; transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow); background: #4dbef5; }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--white); font-family: var(--font-display); font-size: 14px; font-weight: 600; padding: 14px 28px; border-radius: var(--radius); border: 1px solid var(--border); transition: border-color .2s, background .2s, transform .2s var(--ease); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.04); transform: translateY(-2px); }
+
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(42,171,238,0.25); padding: 6px 14px; border-radius: 100px; }
+    .badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse-dot 2s ease-in-out infinite; }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+    .section-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .section-label::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
+    .section-title { font-family: var(--font-display); font-size: clamp(32px,4vw,52px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-bottom: 20px; }
+    .section-sub { font-family: var(--font-mono); font-size: 14px; color: var(--muted); line-height: 1.8; max-width: 560px; }
+
+    .fade-up { opacity: 0; transform: translateY(32px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up-d1 { transition-delay: .1s; } .fade-up-d2 { transition-delay: .2s; } .fade-up-d3 { transition-delay: .3s; } .fade-up-d4 { transition-delay: .4s; }
+
+    .glow-orb { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; opacity: .18; animation: orb-drift 14s ease-in-out infinite alternate; }
+    .orb-a { background: var(--accent); }
+    .orb-b { background: #1a7ab5; opacity: .1; animation-delay: -7s; }
+    @keyframes orb-drift { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,20px) scale(1.06); } }
+
+    /* NAV */
+    #nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 0 48px; height: 68px; display: flex; align-items: center; justify-content: space-between; background: rgba(10,10,10,.72); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: var(--font-display); font-size: 15px; font-weight: 800; letter-spacing: -.02em; display: flex; align-items: center; gap: 4px; }
+    .nav-logo-mark { width: 28px; height: 28px; background: var(--accent); border-radius: 6px; display: grid; place-items: center; margin-right: 10px; }
+    .nav-logo-mark svg { width: 16px; height: 16px; fill: #0a0a0a; }
+    .nav-product { font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #0a0a0a; background: var(--accent); padding: 10px 20px; border-radius: var(--radius); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px var(--accent-glow); }
+    @media(max-width:768px){ #nav { padding: 0 24px; } .nav-links { display: none; } }
+
+    /* HERO */
+    #hero { min-height: 100vh; position: relative; z-index: 1; display: flex; align-items: center; overflow: hidden; padding-top: 68px; }
+    .hero-orb-1 { width: 800px; height: 800px; top: -300px; right: -200px; }
+    .hero-orb-2 { width: 500px; height: 500px; bottom: -150px; left: -150px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding: 80px 48px; max-width: 1200px; margin: 0 auto; width: 100%; }
+    @media(max-width:960px){ .hero-grid { grid-template-columns: 1fr; padding: 60px 24px; gap: 48px; } .hero-right { display: none; } }
+    .hero-left { position: relative; z-index: 2; }
+    .hero-badge { margin-bottom: 36px; opacity: 0; animation: fade-up-anim .8s var(--ease) .2s forwards; }
+    .hero-h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(48px,6.5vw,88px); line-height: .92; letter-spacing: -.04em; margin-bottom: 32px; }
+    .hero-h1 .line { display: block; overflow: hidden; }
+    .hero-h1 .line-inner { display: block; opacity: 0; transform: translateY(105%); animation: line-reveal .9s var(--ease) forwards; }
+    .hero-h1 .line:nth-child(1) .line-inner { animation-delay: .35s; }
+    .hero-h1 .line:nth-child(2) .line-inner { animation-delay: .5s; }
+    .hero-h1 .line:nth-child(3) .line-inner { animation-delay: .65s; }
+    @keyframes line-reveal { to { opacity: 1; transform: translateY(0); } }
+    .hero-h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--accent); }
+    .hero-sub { font-family: var(--font-mono); font-size: 14px; color: var(--muted); max-width: 480px; line-height: 1.8; margin-bottom: 48px; opacity: 0; animation: fade-up-anim .8s var(--ease) .95s forwards; }
+    .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fade-up-anim .8s var(--ease) 1.1s forwards; }
+    .hero-trust { margin-top: 56px; display: flex; align-items: center; gap: 24px; opacity: 0; animation: fade-up-anim .8s var(--ease) 1.3s forwards; flex-wrap: wrap; }
+    .hero-trust-line { width: 1px; height: 28px; background: var(--border); }
+    .hero-trust-item { font-family: var(--font-mono); font-size: 11px; color: var(--dim); letter-spacing: .06em; }
+    .hero-trust-item strong { color: var(--muted); font-weight: 500; }
+    @keyframes fade-up-anim { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Chat mockup */
+    .hero-right { position: relative; z-index: 2; }
+    .chat-window { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 32px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04); opacity: 0; animation: fade-up-anim .9s var(--ease) .7s forwards; }
+    .chat-bar { background: var(--surface); padding: 14px 18px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+    .chat-avatar { width: 36px; height: 36px; background: var(--accent); border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+    .chat-avatar svg { width: 20px; height: 20px; fill: white; }
+    .chat-title { flex: 1; }
+    .chat-title-name { font-family: var(--font-display); font-size: 13px; font-weight: 700; }
+    .chat-title-status { font-family: var(--font-mono); font-size: 10px; color: var(--green); display: flex; align-items: center; gap: 5px; }
+    .chat-status-dot { width: 5px; height: 5px; background: var(--green); border-radius: 50%; }
+    .chat-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; min-height: 380px; }
+    .chat-msg { max-width: 82%; }
+    .chat-msg.from-user { align-self: flex-end; }
+    .chat-msg.from-bot { align-self: flex-start; }
+    .chat-bubble { padding: 11px 15px; border-radius: 16px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; }
+    .from-user .chat-bubble { background: var(--accent); color: #0a0a0a; border-bottom-right-radius: 4px; }
+    .from-bot .chat-bubble { background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .chat-time { font-family: var(--font-mono); font-size: 9px; color: var(--dim); margin-top: 4px; }
+    .from-user .chat-time { text-align: right; }
+    .chat-code { background: var(--bg-3); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font-family: var(--font-mono); font-size: 11px; line-height: 1.7; margin-top: 8px; }
+    .c-green { color: var(--green); }
+    .c-acc { color: var(--accent); }
+    .c-muted { color: var(--muted); }
+    .c-yellow { color: var(--yellow); }
+    .chat-confirm { background: var(--accent-dim); border: 1px solid rgba(42,171,238,0.25); border-radius: var(--radius); padding: 10px 14px; margin-top: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    .chat-confirm svg { width: 14px; height: 14px; fill: var(--accent); flex-shrink: 0; }
+    .chat-input-bar { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+    .chat-input-fake { flex: 1; background: var(--bg-3); border: 1px solid var(--border); border-radius: 20px; padding: 8px 14px; font-family: var(--font-mono); font-size: 11px; color: var(--dim); }
+    .chat-send-btn { width: 32px; height: 32px; background: var(--accent); border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+    .chat-send-btn svg { width: 14px; height: 14px; fill: white; }
+
+    /* HOW IT WORKS */
+    #how { padding: 120px 0; background: var(--bg-2); border-top: 1px solid var(--border); }
+    .how-steps { margin-top: 72px; display: grid; grid-template-columns: repeat(3,1fr); position: relative; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .how-step { background: var(--bg-2); padding: 48px 40px; position: relative; overflow: hidden; transition: background .3s var(--ease); }
+    .how-step::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--accent-dim), transparent 60%); opacity: 0; transition: opacity .3s; }
+    .how-step:hover { background: var(--bg-3); }
+    .how-step:hover::before { opacity: 1; }
+    .how-step-num { font-family: var(--font-display); font-size: 72px; font-weight: 800; color: rgba(42,171,238,0.08); letter-spacing: -.04em; line-height: 1; margin-bottom: 32px; position: relative; z-index: 1; }
+    .how-step-icon { width: 48px; height: 48px; background: var(--accent-dim); border: 1px solid rgba(42,171,238,0.2); border-radius: var(--radius); display: grid; place-items: center; margin-bottom: 24px; transition: background .3s, transform .3s var(--ease); position: relative; z-index: 1; }
+    .how-step:hover .how-step-icon { background: var(--accent-mid); transform: scale(1.08) rotate(-3deg); }
+    .how-step-icon svg { width: 22px; height: 22px; fill: var(--accent); }
+    .how-step-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 14px; line-height: 1.2; position: relative; z-index: 1; }
+    .how-step-desc { font-family: var(--font-mono); font-size: 13px; color: var(--muted); line-height: 1.75; position: relative; z-index: 1; }
+    .how-step-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; position: relative; z-index: 1; }
+    .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 100px; transition: color .2s, border-color .2s; }
+    .how-step:hover .tag { color: var(--accent); border-color: rgba(42,171,238,0.25); }
+    .how-connector { position: absolute; top: 50%; right: -1px; width: 24px; height: 24px; background: var(--accent); border-radius: 50%; transform: translateY(-50%) translateX(50%); display: grid; place-items: center; z-index: 2; }
+    .how-connector svg { width: 12px; height: 12px; fill: none; stroke: #0a0a0a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    @media(max-width:960px){ .how-steps { grid-template-columns: 1fr; } }
+
+    /* FEATURES */
+    #features { padding: 120px 0; background: var(--bg); }
+    .features-grid { margin-top: 72px; display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .feature-card { background: var(--bg); padding: 40px 36px; position: relative; overflow: hidden; transition: background .3s var(--ease); }
+    .feature-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+    .feature-card:hover { background: var(--bg-3); }
+    .feature-card:hover::after { transform: scaleX(1); }
+    .feature-icon { width: 44px; height: 44px; background: var(--accent-dim); border: 1px solid rgba(42,171,238,0.2); border-radius: var(--radius); display: grid; place-items: center; margin-bottom: 24px; transition: transform .3s var(--ease), background .3s; }
+    .feature-card:hover .feature-icon { transform: rotate(-6deg) scale(1.1); background: var(--accent-mid); }
+    .feature-icon svg { width: 20px; height: 20px; fill: var(--accent); }
+    .feature-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 12px; line-height: 1.2; }
+    .feature-desc { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); line-height: 1.75; }
+    @media(max-width:960px){ .features-grid { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:600px){ .features-grid { grid-template-columns: 1fr; } }
+
+    /* WORKFLOW DEMO */
+    #demo { padding: 120px 0; background: var(--bg-2); border-top: 1px solid var(--border); }
+    .workflow-tabs { display: flex; gap: 4px; margin-top: 48px; margin-bottom: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; width: fit-content; }
+    .wf-tab { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 20px; border-radius: 6px; color: var(--dim); cursor: none; transition: color .2s, background .2s; }
+    .wf-tab.active { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(42,171,238,0.2); }
+    .workflow-panel { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .wf-header { background: var(--surface); padding: 14px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+    .wf-title { font-family: var(--font-mono); font-size: 12px; color: var(--muted); flex: 1; }
+    .wf-badge { background: var(--accent-dim); border: 1px solid rgba(42,171,238,0.25); color: var(--accent); font-size: 10px; padding: 3px 10px; border-radius: 100px; font-family: var(--font-mono); }
+    .wf-body { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .wf-msg { display: flex; gap: 12px; align-items: flex-start; }
+    .wf-msg.right { flex-direction: row-reverse; }
+    .wf-icon { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: 14px; }
+    .wf-icon.cpa { background: var(--surface); border: 1px solid var(--border); font-size: 12px; }
+    .wf-icon.bot { background: var(--accent); }
+    .wf-icon.bot svg { width: 16px; height: 16px; fill: white; }
+    .wf-bubble { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; max-width: 75%; }
+    .wf-msg.right .wf-bubble { background: rgba(42,171,238,0.1); border-color: rgba(42,171,238,0.2); }
+    .wf-label { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+    .wf-steps { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .wf-step-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+    .wf-step-item svg { width: 14px; height: 14px; fill: var(--green); flex-shrink: 0; }
+
+    /* STACK */
+    #stack { padding: 80px 0; background: var(--bg); border-top: 1px solid var(--border); }
+    .stack-pills { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
+    .stack-pill { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; padding: 8px 16px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); transition: border-color .2s, color .2s, transform .2s var(--ease); }
+    .stack-pill:hover { border-color: rgba(42,171,238,0.3); color: var(--accent); transform: translateY(-2px); }
+    .stack-pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    /* CTA */
+    #cta { padding: 140px 0; background: var(--bg-2); border-top: 1px solid var(--border); position: relative; overflow: hidden; }
+    .cta-orb { width: 600px; height: 600px; background: var(--accent); top: -200px; left: 50%; transform: translateX(-50%); opacity: .1; }
+    .cta-inner { position: relative; z-index: 2; text-align: center; max-width: 680px; margin: 0 auto; }
+    .cta-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 32px; }
+    .cta-h2 { font-family: var(--font-display); font-size: clamp(36px,5vw,64px); font-weight: 800; letter-spacing: -.04em; line-height: 1.0; margin-bottom: 24px; }
+    .cta-h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--accent); }
+    .cta-sub { font-family: var(--font-mono); font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 52px; }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* FOOTER */
+    #footer { padding: 48px 0; background: var(--bg); border-top: 1px solid var(--border); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { font-family: var(--font-display); font-size: 14px; font-weight: 800; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+    .footer-logo-mark { width: 24px; height: 24px; background: var(--accent); border-radius: 5px; display: grid; place-items: center; }
+    .footer-logo-mark svg { width: 13px; height: 13px; fill: #0a0a0a; }
+    .footer-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .footer-links a { font-family: var(--font-mono); font-size: 12px; color: var(--dim); transition: color .2s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy { font-family: var(--font-mono); font-size: 11px; color: var(--dim); }
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>
+      MEK<span>LAB</span>
+    </a>
+    <div class="nav-product">/ <span style="color:var(--accent)">MekQuick</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="agents.html">All Agents</a></li>
+      <li><a href="https://github.com/Shroombastico/MekQuick" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Get Early Access</a>
+  </nav>
+
+  <section id="hero">
+    <div class="glow-orb orb-a hero-orb-1"></div>
+    <div class="glow-orb orb-b hero-orb-2"></div>
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <span class="badge"><span class="badge-dot"></span>QuickBooks · Telegram · Slack</span>
+        </div>
+        <h1 class="hero-h1">
+          <span class="line"><span class="line-inner">QuickBooks,</span></span>
+          <span class="line"><span class="line-inner">run by <em>message.</em></span></span>
+        </h1>
+        <p class="hero-sub">Type a message on Telegram or Slack. MekQuick creates the client, builds the quote, and asks before sending anything. No browser. No clicking. Just talk.</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn-primary">Request Access — It's Free</a>
+          <a href="#demo" class="btn-ghost">See it in action →</a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item"><strong>QuickBooks Online</strong><br>OAuth 2.0</div>
+          <div class="hero-trust-line"></div>
+          <div class="hero-trust-item"><strong>Telegram · Slack</strong><br>Any channel</div>
+          <div class="hero-trust-line"></div>
+          <div class="hero-trust-item"><strong>Confirm gate</strong><br>Nothing sent without you</div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="chat-window">
+          <div class="chat-bar">
+            <div class="chat-avatar">
+              <!-- Telegram plane icon -->
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            </div>
+            <div class="chat-title">
+              <div class="chat-title-name">MekQuick</div>
+              <div class="chat-title-status"><span class="chat-status-dot"></span>online</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="chat-msg from-user">
+              <div class="chat-bubble">Create a quote for Acme Corp:<br>– 5h Consulting @ CHF 200/h<br>– 2x Monthly License @ CHF 500<br>30 days expiry</div>
+              <div class="chat-time">09:14</div>
+            </div>
+            <div class="chat-msg from-bot">
+              <div class="chat-bubble">
+                <div class="wf-label">Quote created ✓</div>
+                <div class="chat-code">
+                  <span class="c-acc">EST-2026-042</span><br>
+                  ├── 5h Consulting @ <span class="c-green">CHF 200/h</span> = <span class="c-green">CHF 1,000</span><br>
+                  ├── 2x Monthly License @ <span class="c-green">CHF 500</span> = <span class="c-green">CHF 1,000</span><br>
+                  └── Total: <span class="c-acc">CHF 2,000</span> <span class="c-muted">(excl. VAT)</span><br>
+                  Expiry: <span class="c-yellow">2026-04-20</span>
+                </div>
+                <div class="chat-confirm">
+                  <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+                  Send to hans@acme.com? Reply <strong>yes</strong> / <strong>no</strong>
+                </div>
+              </div>
+              <div class="chat-time">09:14</div>
+            </div>
+            <div class="chat-msg from-user">
+              <div class="chat-bubble">yes</div>
+              <div class="chat-time">09:15</div>
+            </div>
+            <div class="chat-msg from-bot">
+              <div class="chat-bubble"><span class="c-green">✓ Sent to hans@acme.com via QuickBooks</span></div>
+              <div class="chat-time">09:15</div>
+            </div>
+          </div>
+          <div class="chat-input-bar">
+            <div class="chat-input-fake">Message MekQuick...</div>
+            <div class="chat-send-btn"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="container">
+      <div class="fade-up">
+        <div class="section-label">How it works</div>
+        <h2 class="section-title">Message it. It handles the rest.</h2>
+        <p class="section-sub">MekQuick sits between your messaging app and QuickBooks. You talk, it works, it asks before touching anything client-facing.</p>
+      </div>
+      <div class="how-steps fade-up fade-up-d2">
+        <div class="how-step">
+          <div class="how-step-num">01</div>
+          <div class="how-step-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <div class="how-step-title">You send a message</div>
+          <div class="how-step-desc">Type a natural instruction on Telegram, Slack, or forward an email with a short note. MekQuick reads it and extracts intent — client name, services, amounts, due dates.</div>
+          <div class="how-step-tags"><span class="tag">Telegram</span><span class="tag">Slack</span><span class="tag">Email Forward</span></div>
+          <div class="how-connector"><svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4"/></svg></div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">02</div>
+          <div class="how-step-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <div class="how-step-title">Agent runs the QB operations</div>
+          <div class="how-step-desc">MekQuick autonomously checks for existing clients, creates new ones if needed, builds line items, calculates totals, and creates the quote or invoice in QuickBooks — all in one step.</div>
+          <div class="how-step-tags"><span class="tag">QuickBooks API</span><span class="tag">Tool-use loop</span><span class="tag">Claude</span></div>
+          <div class="how-connector"><svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4"/></svg></div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">03</div>
+          <div class="how-step-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg></div>
+          <div class="how-step-title">You confirm before it sends</div>
+          <div class="how-step-desc">Before anything reaches your client, MekQuick shows you a full breakdown and asks for confirmation. Reply "yes" and QB sends it. Reply "no" and nothing happens. No exceptions.</div>
+          <div class="how-step-tags"><span class="tag">Confirmation gate</span><span class="tag">24h timeout</span><span class="tag">Audit log</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="fade-up">
+        <div class="section-label">Features</div>
+        <h2 class="section-title">Built for CPAs who bill<br>by the hour.</h2>
+        <p class="section-sub">Every feature is designed around the workflow of a practicing CPA or accountant — not a generic SaaS demo.</p>
+      </div>
+      <div class="features-grid fade-up fade-up-d2">
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <div class="feature-title">Multi-channel brain</div>
+          <div class="feature-desc">Same agent, any channel. Telegram for personal use, Slack for your firm, email forward-and-instruct for the "I'm on my phone" moment. The agent doesn't care how it received the message.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+          <div class="feature-title">Forward & instruct</div>
+          <div class="feature-desc">Forward a client email to MekQuick with a short instruction like "create client and quote." It reads the email, extracts the client details, and asks for any prices that weren't specified.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+          <div class="feature-title">Proactive overdue alerts</div>
+          <div class="feature-desc">MekQuick scans QuickBooks every morning and messages you when invoices go overdue. Reply "yes" to send all payment reminders. Reply "snooze 7 days" to skip a client.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <div class="feature-title">Confirmation gate</div>
+          <div class="feature-desc">Internal QB operations (creating records) run automatically. External-facing actions (sending to clients) are always held for your explicit "yes". Nothing ever surprises a client.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="feature-title">Full audit trail</div>
+          <div class="feature-desc">Every agent action is logged to SQLite — what was created, when, from which channel, with what result. The Streamlit admin UI shows the full trail in real time.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg></div>
+          <div class="feature-title">All QB operations</div>
+          <div class="feature-desc">Customers, estimates, invoices, payments, reports — 17 QuickBooks tools, all accessible by natural language. From "create a client" to "show me revenue for Q1".</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="container">
+      <div class="fade-up">
+        <div class="section-label">Live workflow</div>
+        <h2 class="section-title">From forwarded email<br>to sent quote in 60 seconds.</h2>
+        <p class="section-sub">The most powerful workflow: forward a client email, add one line of instruction, and MekQuick handles everything else.</p>
+      </div>
+      <div class="workflow-panel fade-up fade-up-d2" style="margin-top:48px;">
+        <div class="wf-header">
+          <div class="t-dot" style="width:10px;height:10px;border-radius:50%;background:#ff5f57;"></div>
+          <div class="t-dot" style="width:10px;height:10px;border-radius:50%;background:#febc2e;"></div>
+          <div class="t-dot" style="width:10px;height:10px;border-radius:50%;background:#28c840;"></div>
+          <div class="wf-title">Telegram · Forward + Instruct workflow</div>
+          <div class="wf-badge">Live demo</div>
+        </div>
+        <div class="wf-body">
+          <div class="wf-msg right">
+            <div class="wf-icon cpa">👤</div>
+            <div class="wf-bubble">
+              <div class="wf-label">CPA forwards client email + instruction</div>
+              <em style="color:var(--dim);font-size:11px;">--- Forwarded from sarah@startup.ch ---</em><br>
+              "Hi Marko, great meeting. As discussed: website redesign, 3 months support, setup fee. Looking forward to the quote. Best, Sarah"<br><br>
+              <strong>New client, please create and send quote</strong>
+            </div>
+          </div>
+          <div class="wf-msg">
+            <div class="wf-icon bot"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg></div>
+            <div class="wf-bubble">
+              I found a new client: <strong>Sarah @ startup.ch</strong><br><br>
+              I need prices for the quote:<br>
+              – Website redesign (flat fee): CHF ___?<br>
+              – Monthly support rate: CHF ___/month?<br>
+              – One-time setup fee: CHF ___?
+            </div>
+          </div>
+          <div class="wf-msg right">
+            <div class="wf-icon cpa">👤</div>
+            <div class="wf-bubble">Redesign 4500, support 800/month, setup 500</div>
+          </div>
+          <div class="wf-msg">
+            <div class="wf-icon bot"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg></div>
+            <div class="wf-bubble">
+              <div class="wf-steps">
+                <div class="wf-step-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>Client created: startup.ch (QB ID: cust_089)</div>
+                <div class="wf-step-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>EST-2026-043 created — CHF 7,400 total</div>
+              </div>
+              <div class="chat-code" style="margin-top:12px;">
+                EST-2026-043<br>
+                ├── Website Redesign: <span class="c-green">CHF 4,500</span><br>
+                ├── 3x Monthly Support @ <span class="c-green">CHF 800</span> = <span class="c-green">CHF 2,400</span><br>
+                ├── Setup Fee: <span class="c-green">CHF 500</span><br>
+                └── Total: <span class="c-acc">CHF 7,400</span> <span class="c-muted">(excl. VAT)</span>
+              </div>
+              <div class="chat-confirm" style="margin-top:10px;">
+                <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+                Send to sarah@startup.ch? Reply <strong>yes</strong> / <strong>no</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="container">
+      <div class="fade-up">
+        <div class="section-label">Stack</div>
+        <h2 class="section-title">Pure Python. Zero magic.</h2>
+        <p class="section-sub">Built on standard libraries and the Claude API. Self-hosted, auditable, and yours to deploy.</p>
+      </div>
+      <div class="stack-pills fade-up fade-up-d1">
+        <div class="stack-pill"><div class="stack-pill-dot"></div>Python 3.11+</div>
+        <div class="stack-pill"><div class="stack-pill-dot"></div>Anthropic Claude API</div>
+        <div class="stack-pill"><div class="stack-pill-dot"></div>QuickBooks Online API</div>
+        <div class="stack-pill"><div class="stack-pill-dot"></div>python-telegram-bot</div>
+        <div class="stack-pill"><div class="stack-pill-dot"></div>Slack Bolt SDK</div>
+        <div class="stack-pill"><div class="stack-pill-dot"></div>APScheduler</div>
+        <div class="stack-pill"><div class="stack-pill-dot"></div>SQLite</div>
+        <div class="stack-pill"><div class="stack-pill-dot"></div>Streamlit</div>
+        <div class="stack-pill"><div class="stack-pill-dot"></div>Railway</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="glow-orb cta-orb"></div>
+    <div class="container">
+      <div class="cta-inner fade-up">
+        <div class="cta-eyebrow"><span class="badge-dot"></span>For CPAs & accountants</div>
+        <h2 class="cta-h2">Stop logging into QB.<br><em>Just message it.</em></h2>
+        <p class="cta-sub">MekQuick is deployed for your firm by MEK LAB. You interact exclusively through Telegram or Slack — no code, no dashboards, no browser. Just a message and a confirmation.</p>
+        <div class="cta-actions">
+          <a href="https://github.com/Shroombastico/MekQuick" target="_blank" rel="noopener" class="btn-primary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.933.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+            View on GitHub
+          </a>
+          <a href="index.html#cta" class="btn-ghost magnetic">Book a deployment call →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="index.html" class="footer-logo">
+          <div class="footer-logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.8 2.8L8 8.8 3.2 6 8 3.2zM2.5 7.1L7 9.6v4.2l-4.5-2.6V7.1zm6 6.7V9.6l4.5-2.5v4.1L8.5 13.8z"/></svg></div>
+          MEK<span style="color:var(--accent)">LAB</span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="agents.html">All Agents</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="index.html#cta">Contact</a></li>
+          <li><a href="https://github.com/Shroombastico/MekQuick" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+        <span class="footer-copy">© 2026 MEK LAB</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/mek.js"></script>
+  <script>
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: .1 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
