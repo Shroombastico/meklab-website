@@ -5,6 +5,7 @@
 
 /* ── Custom Cursor ── */
 (function() {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
   const dot = document.getElementById('cursor-dot');
   const ring = document.getElementById('cursor-ring');
   if (!dot || !ring) return;
